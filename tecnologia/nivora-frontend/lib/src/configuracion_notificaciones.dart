@@ -14,7 +14,10 @@ class ConfiguracionNotificaciones extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controlador;
     final ocupada =
-        c.configurandoNotificaciones || c.saliendo || c.ocupadaRecepcionAndroid;
+        c.configurandoNotificaciones ||
+        c.saliendo ||
+        c.ocupadaRecepcionAndroid ||
+        c.ocupadaRecepcionWindows;
     final preferencia = c.preferenciaNotificaciones;
     final concedido = c.permisoDispositivo == PermisoNotificaciones.concedido;
     final etiquetaEstado = c.configuracionConfirmada
@@ -175,10 +178,77 @@ class ConfiguracionNotificaciones extends StatelessWidget {
               ],
             ),
           ],
-          if (defaultTargetPlatform == TargetPlatform.windows)
+          if (c.admiteRecepcionWindows) ...[
+            const Divider(height: 28),
             const Text(
-              'La recepción de avisos con el proceso de Windows cerrado está pendiente de integración nativa.',
+              'Recepción en este equipo Windows',
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
+            const SizedBox(height: 8),
+            const Text(
+              'Registra este dispositivo para recibir avisos nuevos mediante Windows, incluso con Nivora en segundo plano o cerrada normalmente. Requiere conexión y permiso del sistema.',
+            ),
+            if (c.estadoRecepcionWindows case final estado?) ...[
+              const SizedBox(height: 8),
+              Text(
+                !estado.servicioDisponible
+                    ? 'El servidor aún no tiene habilitada la recepción Windows.'
+                    : estado.registrada
+                    ? 'Receptor registrado en el servidor.'
+                    : 'No hay un receptor vigente registrado.',
+              ),
+              if (estado.registradaEn != null)
+                Text('Registro: ${fechaLima(estado.registradaEn!)}'),
+              const Text(
+                'El registro no confirma que un aviso haya aparecido en pantalla.',
+              ),
+            ],
+            if (c.ocupadaRecepcionWindows) const LinearProgressIndicator(),
+            if (c.errorRecepcionWindows != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(c.errorRecepcionWindows!),
+              ),
+            if (c.mensajeRecepcionWindows != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(c.mensajeRecepcionWindows!),
+              ),
+            const Text(
+              'Para probar: comprueba el receptor y envía un aviso de prueba. '
+              'Luego cierra la ventana de Nivora y revisa el panel de notificaciones. Máximo un envío por minuto.',
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton(
+                  onPressed: c.puedeRegistrarRecepcionWindows
+                      ? () => c.operarRecepcionWindows(registrar: true)
+                      : null,
+                  child: const Text('Registrar recepción Windows'),
+                ),
+                TextButton(
+                  onPressed: ocupada || c.idDispositivo == null
+                      ? null
+                      : () => c.operarRecepcionWindows(),
+                  child: const Text('Comprobar recepción'),
+                ),
+                OutlinedButton(
+                  onPressed: c.puedeProbarRecepcionWindows
+                      ? () => c.operarRecepcionWindows(probar: true)
+                      : null,
+                  child: const Text('Enviar aviso de prueba'),
+                ),
+                TextButton(
+                  onPressed: ocupada || c.idDispositivo == null
+                      ? null
+                      : () => c.operarRecepcionWindows(retirar: true),
+                  child: const Text('Retirar recepción'),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 12),
           const Text(
             'La bandeja sigue disponible aunque desactives esta preferencia. '

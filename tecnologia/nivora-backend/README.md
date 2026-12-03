@@ -868,3 +868,11 @@ descrito en su documentacion utiliza un progreso persistido y separado.
 
 Ver [recepcion-android.md](documentacion/recepcion-android.md) para FCM, contrato,
 migración 23 y configuración. No requiere configurar el Web Push del navegador.
+
+## Recepción nativa Windows
+
+Ver [recepcion-windows.md](documentacion/recepcion-windows.md) para WNS, contrato
+autenticado, migración 25 y arranque que conserva FCM Android.
+El receptor aislado y el bundle integrado se compilaron en el PC. La prueba
+integrada `c0a63d3a` apareció con ambos procesos cerrados antes del envío. La
+apertura por clic y la retirada también quedaron confirmadas.

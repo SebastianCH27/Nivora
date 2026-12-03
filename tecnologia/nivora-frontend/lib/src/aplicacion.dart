@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api_nivora.dart';
 import 'recepcion_android.dart';
+import 'recepcion_windows.dart';
 
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
@@ -26,9 +27,11 @@ class NivoraApp extends StatefulWidget {
     required this.api,
     this.dispositivo,
     this.recepcionAndroid,
+    this.recepcionWindows,
   });
   final DispositivoNotificaciones? dispositivo;
   final RecepcionAndroid? recepcionAndroid;
+  final RecepcionWindows? recepcionWindows;
   final ServicioNivora api;
 
   @override
@@ -47,6 +50,11 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
           widget.recepcionAndroid ??
           (defaultTargetPlatform == TargetPlatform.android
               ? const RecepcionAndroidNativa()
+              : null),
+      recepcionWindows:
+          widget.recepcionWindows ??
+          (defaultTargetPlatform == TargetPlatform.windows
+              ? const RecepcionWindowsNativa()
               : null),
       dispositivo:
           widget.dispositivo ?? const DispositivoNotificacionesNativo(),

@@ -2997,6 +2997,297 @@
         "x-max-body-bytes": 4096,
         "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidController#probar"
       }
+    },
+    "/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-windows": {
+      "get": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "consultarRecepcionWindows",
+        "summary": "Consultar la recepción nativa Windows",
+        "description": "Recepción nativa Windows con Microsoft WNS. El suministro proviene de la sesión de consulta y el UUID de la instalación. Un canal puede atender varios suministros del mismo UUID; no puede asociarse a otro UUID. La aceptación por WNS no confirma entrega visual. El alta requiere preferencia habilitada y permiso concedido. La baja funciona aunque el emisor esté deshabilitado.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "200": {
+            "description": "Estado del registro del servidor; no confirma recepción visual.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoRecepcionWindows"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsController#consultar"
+      },
+      "put": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "registrarRecepcionWindows",
+        "summary": "Registrar o renovar el canal WNS de esta instalación",
+        "description": "Recepción nativa Windows con Microsoft WNS. El suministro proviene de la sesión de consulta y el UUID de la instalación. Un canal puede atender varios suministros del mismo UUID; no puede asociarse a otro UUID. La aceptación por WNS no confirma entrega visual. El alta requiere preferencia habilitada y permiso concedido. La baja funciona aunque el emisor esté deshabilitado.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operacion completada sin cuerpo.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Objeto JSON UTF-8 de hasta 4096 bytes. Rechaza campos adicionales, duplicados y contenido despues del objeto. Los tipos no se convierten implicitamente.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarRecepcionWindowsSolicitud"
+              }
+            }
+          }
+        },
+        "x-max-body-bytes": 4096,
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsController#registrar"
+      },
+      "delete": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "retirarRecepcionWindows",
+        "summary": "Retirar la recepción nativa del suministro",
+        "description": "Recepción nativa Windows con Microsoft WNS. El suministro proviene de la sesión de consulta y el UUID de la instalación. Un canal puede atender varios suministros del mismo UUID; no puede asociarse a otro UUID. La aceptación por WNS no confirma entrega visual. El alta requiere preferencia habilitada y permiso concedido. La baja funciona aunque el emisor esté deshabilitado.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operacion completada sin cuerpo.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsController#retirar"
+      }
+    },
+    "/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-windows/prueba": {
+      "post": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "probarRecepcionWindows",
+        "summary": "Enviar un aviso técnico de prueba a esta instalación Windows",
+        "description": "Requiere receptor vigente, preferencia activa y permiso concedido. Alcance por sesión y UUID. Cuerpo {}. Máximo un intento por receptor cada 60 segundos, incluso si el proveedor falla. Envía datos PRUEBA por Microsoft WNS raw, con identidad única y TTL de 60 segundos. No genera recibos, lecturas, alertas ni entradas en la bandeja. 204 confirma aceptación por WNS; no confirma presentación visual. No reintenta automáticamente.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Microsoft WNS aceptó el aviso de prueba; comprobar visualmente el celular.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "410": {
+            "description": "Canal Windows caducado: volver a registrar.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Microsoft WNS rechazó la solicitud. Comprobar que app y credenciales usan el mismo proyecto.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Límite de un envío por minuto. Respetar Retry-After.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              },
+              "Retry-After": {
+                "description": "Segundos hasta el próximo intento permitido.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Objeto JSON UTF-8 vacío: {}. No admite destino, canal ni campos adicionales.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "x-max-body-bytes": 4096,
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsController#probar"
+      }
     }
   },
   "components": {
@@ -6960,6 +7251,57 @@
             "maxLength": 4096,
             "pattern": "^[A-Za-z0-9_:.\\-]+$",
             "writeOnly": true
+          }
+        }
+      },
+      "EstadoRecepcionWindows": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "idDispositivo",
+          "servicioDisponible",
+          "registrada",
+          "registradaEn"
+        ],
+        "properties": {
+          "idDispositivo": {
+            "$ref": "#/components/schemas/UuidCanonico"
+          },
+          "servicioDisponible": {
+            "type": "boolean"
+          },
+          "registrada": {
+            "type": "boolean"
+          },
+          "registradaEn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-java-types": [
+          "pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsController$EstadoRecepcionWindows"
+        ]
+      },
+      "RegistrarRecepcionWindowsSolicitud": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "canal"
+        ],
+        "properties": {
+          "canal": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 4096,
+            "writeOnly": true,
+            "description": "URI privada HTTPS de Microsoft WNS, sin usuario, fragmento ni puerto ajeno a 443; requiere consulta no vacía. No se devuelve ni se registra en diagnósticos."
           }
         }
       }

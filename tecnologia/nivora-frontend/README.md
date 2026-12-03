@@ -207,5 +207,13 @@ aplicaron en un entorno, consulta su documentación antes de probarla.
 
 La integración FCM y su configuración se describen en
 [recepcion-nativa.md](documentacion/recepcion-nativa.md). Requiere proyecto Firebase,
-configuración Android y la nueva migración del backend. La recepción con el proceso
-Windows cerrado permanece pendiente de su integración nativa.
+configuración Android y la nueva migración del backend.
+
+## Recepción nativa Windows
+
+Ver [recepcion-windows.md](documentacion/recepcion-windows.md) para la integración
+WNS, migración 25, compilación del receptor y prueba con Nivora cerrada.
+El receptor aislado y el bundle integrado se compilaron en el PC. La prueba
+integrada `c0a63d3a` apareció con ambos procesos cerrados antes del envío. La
+apertura por clic y la retirada también se confirmaron; la evidencia está en
+[validacion-recepcion-windows.md](documentacion/validacion-recepcion-windows.md).

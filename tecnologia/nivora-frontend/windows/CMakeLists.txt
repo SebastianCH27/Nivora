@@ -58,6 +58,14 @@ add_subdirectory("runner")
 include(flutter/generated_plugins.cmake)
 
 
+# Receptor nativo activado por WNS cuando la interfaz Flutter esta cerrada.
+add_custom_target(nivora_receptor_wns ALL
+  COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File
+    "${CMAKE_CURRENT_SOURCE_DIR}/../herramientas/CompilarReceptorWindows.ps1"
+  VERBATIM
+)
+add_dependencies(${BINARY_NAME} nivora_receptor_wns)
+
 # === Installation ===
 # Support files are copied into place next to the executable, so that it can
 # run in place. This is done instead of making a separate bundle (as on Linux)
@@ -106,3 +114,8 @@ install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
 install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
   CONFIGURATIONS Profile;Release
   COMPONENT Runtime)
+
+# El ejecutable y sus dependencias app-local viajan en el mismo bundle que Flutter.
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../build/wns-receptor/bin/"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}" COMPONENT Runtime
+  PATTERN "*.pdb" EXCLUDE PATTERN "*.lib" EXCLUDE PATTERN "*.exp" EXCLUDE)

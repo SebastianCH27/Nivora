@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'modelos_recepcion_android.dart';
+import 'modelos_recepcion_windows.dart';
 import 'modelos_costos.dart';
 import 'modelos_proyeccion.dart';
 import 'modelos_comparacion.dart';
@@ -11,6 +12,7 @@ import 'modelos_estadisticas.dart';
 import 'modelos_notificaciones.dart';
 import 'modelos_configuracion_notificaciones.dart';
 export 'modelos_recepcion_android.dart';
+export 'modelos_recepcion_windows.dart';
 export 'modelos_configuracion_notificaciones.dart';
 export 'modelos_costos.dart';
 export 'modelos_proyeccion.dart';
@@ -206,7 +208,25 @@ abstract interface class ServicioRecepcionAndroid {
   Future<void> probarRecepcionAndroid(SesionConsulta sesion, String id);
 }
 
-class ApiNivora implements ServicioNivora, ServicioRecepcionAndroid {
+abstract interface class ServicioRecepcionWindows {
+  Future<EstadoRecepcionWindows> consultarRecepcionWindows(
+    SesionConsulta sesion,
+    String id,
+  );
+  Future<void> registrarRecepcionWindows(
+    SesionConsulta sesion,
+    String id,
+    String canal,
+  );
+  Future<void> retirarRecepcionWindows(SesionConsulta sesion, String id);
+  Future<void> probarRecepcionWindows(SesionConsulta sesion, String id);
+}
+
+class ApiNivora
+    implements
+        ServicioNivora,
+        ServicioRecepcionAndroid,
+        ServicioRecepcionWindows {
   ApiNivora(
     this.base, {
     bool desarrollo = false,
@@ -399,6 +419,99 @@ class ApiNivora implements ServicioNivora, ServicioRecepcionAndroid {
           'Espera ${e.reintentarEn?.inSeconds ?? 60} segundos antes de enviar otro aviso de prueba.',
         502 => 'Firebase rechazó el aviso. Comprueba que la app y el servidor usan el mismo proyecto Firebase.',
         503 => 'No se pudo enviar el aviso a Firebase. Comprueba la conexión y la configuración del servidor.',
+        _ => e.mensaje,
+      };
+      throw FalloApi(mensaje, estado: e.estado, reintentarEn: e.reintentarEn);
+    }
+  }
+
+  String _rutaRecepcionWindows(String id) {
+    if (!idDispositivoValido(id)) {
+      throw const FalloApi('No se pudo identificar este dispositivo.');
+    }
+    return '/notificaciones/dispositivos/$id/recepcion-windows';
+  }
+
+  @override
+  Future<EstadoRecepcionWindows> consultarRecepcionWindows(
+    SesionConsulta sesion,
+    String id,
+  ) async {
+    try {
+      return EstadoRecepcionWindows.desdeJson(
+        await _pedir('GET', _rutaRecepcionWindows(id), 200, sesion: sesion),
+        id,
+      );
+    } on FormatException {
+      throw const FalloApi(
+        'No pudimos interpretar el registro de recepción Windows.',
+      );
+    }
+  }
+
+  @override
+  Future<void> registrarRecepcionWindows(
+    SesionConsulta sesion,
+    String id,
+    String canal,
+  ) async {
+    if (!canalWindowsValido(canal)) {
+      throw const FalloApi('El receptor Windows no es válido.');
+    }
+    try {
+      await _pedir(
+        'PUT',
+        _rutaRecepcionWindows(id),
+        204,
+        sesion: sesion,
+        datos: {'canal': canal},
+      );
+    } on FalloApi catch (e) {
+      if (e.estado == 503) {
+        throw const FalloApi(
+          'La recepción Windows no está disponible. Comprueba la configuración Microsoft WNS del servidor.',
+          estado: 503,
+        );
+      }
+      if (e.estado == 409) {
+        throw const FalloApi(
+          'No se pudo registrar el receptor. Comprueba la activación y que corresponde a esta instalación.',
+          estado: 409,
+        );
+      }
+      if (e.estado == 400 || e.estado == 413) {
+        throw FalloApi(
+          'El servidor no aceptó el receptor Windows.',
+          estado: e.estado,
+        );
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> retirarRecepcionWindows(SesionConsulta sesion, String id) async {
+    await _pedir('DELETE', _rutaRecepcionWindows(id), 204, sesion: sesion);
+  }
+
+  @override
+  Future<void> probarRecepcionWindows(SesionConsulta sesion, String id) async {
+    try {
+      await _pedir(
+        'POST',
+        '${_rutaRecepcionWindows(id)}/prueba',
+        204,
+        sesion: sesion,
+        datos: const {},
+      );
+    } on FalloApi catch (e) {
+      final mensaje = switch (e.estado) {
+        409 => 'Comprueba el receptor y activa las notificaciones con permiso concedido.',
+        410 => 'El receptor caducó. Registra de nuevo la recepción Windows.',
+        429 =>
+          'Espera ${e.reintentarEn?.inSeconds ?? 60} segundos antes de enviar otro aviso de prueba.',
+        502 => 'Microsoft WNS rechazó el aviso. Comprueba la identidad de la app y las credenciales WNS del servidor.',
+        503 => 'No se pudo enviar el aviso a Microsoft WNS. Comprueba la conexión y la configuración del servidor.',
         _ => e.mensaje,
       };
       throw FalloApi(mensaje, estado: e.estado, reintentarEn: e.reintentarEn);

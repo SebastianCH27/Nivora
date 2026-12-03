@@ -170,6 +170,18 @@ void PrepararAcceso(const char*& etapa) {
   ValorPropiedad app_id;
   winrt::check_hresult(InitPropVariantFromString(kAppId, &app_id.valor));
   winrt::check_hresult(propiedades->SetValue(PKEY_AppUserModel_ID, app_id.valor));
+  // Conservar el activador que el receptor WNS registra para esta misma identidad.
+  wchar_t activador[64] = {};
+  DWORD bytesActivador = sizeof(activador);
+  const LSTATUS lecturaActivador = RegGetValueW(HKEY_CURRENT_USER, kRegistroEmisor,
+      L"CustomActivator", RRF_RT_REG_SZ, nullptr, activador, &bytesActivador);
+  if (lecturaActivador == ERROR_SUCCESS) {
+    GUID clsid{};
+    winrt::check_hresult(CLSIDFromString(activador, &clsid));
+    ValorPropiedad propiedadActivador;
+    winrt::check_hresult(InitPropVariantFromCLSID(clsid, &propiedadActivador.valor));
+    winrt::check_hresult(propiedades->SetValue(PKEY_AppUserModel_ToastActivatorCLSID, propiedadActivador.valor));
+  }
   winrt::check_hresult(propiedades->Commit());
 
   etapa = "GUARDAR_ACCESO";
