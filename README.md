@@ -104,6 +104,17 @@ nueva del binario actual ni una certificación de un despliegue público.
 La base de Node.js y el boilerplate se conservan como material
 de los laboratorios iniciales.
 
+## Documentación y automatización
+
+El [punto 4](docs/06-documentacion-automatizacion/README.md) reúne la
+[guía de ejecución](docs/06-documentacion-automatizacion/guia-ejecucion.md),
+el [manual de uso](docs/06-documentacion-automatizacion/manual-usuario.md)
+y la [verificación local/Jenkins](docs/06-documentacion-automatizacion/automatizacion.md).
+El orquestador comprueba los tres componentes y permite builds debug opcionales;
+su preparación tiene pruebas con herramientas falsas. La primera ejecución real
+en Windows/Jenkins permanece pendiente de registrar. Distribución y diseño final
+se mantienen como etapas posteriores y separadas.
+
 ## Dependencias instaladas
 
 - **Express 5.3.0:** dependencia de producción para el servidor web.

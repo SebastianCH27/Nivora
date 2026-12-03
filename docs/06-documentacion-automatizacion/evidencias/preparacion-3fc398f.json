@@ -1,0 +1,71 @@
+{
+  "base": "3fc398f668a5237dc7ac13b977d2570994dad319",
+  "fecha": "2026-12-03",
+  "zona_horaria": "America/Lima",
+  "bloque": "4. Documentacion y automatizacion",
+  "estado": "PREPARADO_PENDIENTE_WINDOWS_JENKINS",
+  "reglas_negocio_modificadas": false,
+  "contratos_modificados": false,
+  "dependencias_modificadas": false,
+  "migraciones_modificadas": false,
+  "recursos_graficos_modificados": false,
+  "prueba_orquestador": {
+    "entorno": "Linux, PowerShell 7.6.6",
+    "herramientas": "Falsas, dentro de un proyecto temporal con rutas que contienen espacios",
+    "casos": [
+      "Preparacion sin ejecutar suites",
+      "Flujo completo y rutas con espacios",
+      "Seleccion Empresa",
+      "Seleccion Backend",
+      "Seleccion Frontend",
+      "Fallo Empresa corta el flujo",
+      "Fallo Backend corta Flutter",
+      "Fallo pub corta analyze",
+      "Fallo analyze corta test",
+      "Crear informe anterior",
+      "Rechaza informe Java ausente o antiguo",
+      "Crear LCOV anterior",
+      "Rechaza LCOV ausente o antiguo",
+      "Rechaza LCOV incoherente",
+      "Compilacion APK explicita",
+      "Rechaza compilacion en componente ajeno",
+      "Rechaza bundle Windows en Linux"
+    ],
+    "aprobados": 17,
+    "fallos": 0,
+    "codigo_salida": 0,
+    "sha256_log": "a13f8be7d283e86c64ccabf13304e684c75ffe7d0b3eebbc7b80f3385395a013",
+    "aplicaciones_compiladas": false,
+    "bases_reales_consultadas": false,
+    "notificaciones_enviadas": false,
+    "limite": "No constituye otra ejecucion de las 1580 pruebas de negocio. Windows ejecuta 16 casos: no incluye el rechazo de build Windows en Linux."
+  },
+  "controles": {
+    "parser_powershell": "Dos archivos sin errores de sintaxis en PowerShell 7.6.6; no equivale a ejecucion nativa Windows PowerShell 5.1.",
+    "jenkins": "Sintaxis Groovy revisada por separado; no se ejecuto el motor declarativo ni un job real.",
+    "enlaces_documentacion": "Revisados por el control del paquete.",
+    "git_diff_check": "Sin errores.",
+    "groovy_version": "4.0.24"
+  },
+  "pruebas_previas_conservadas": {
+    "empresa": 75,
+    "backend": 831,
+    "flutter": 674,
+    "total": 1580,
+    "referencia": "../../05-validacion-final/evidencias/regresion-796ce4e.json"
+  },
+  "pendiente": [
+    "Preparacion real mediante -SoloComprobar en Windows.",
+    "Guardar los archivos en Git por el responsable para que Jenkins obtenga el Jenkinsfile.",
+    "Configurar nodo etiquetado windows y ejecutar un trabajo completo; conservar resultados reales."
+  ],
+  "siguientes_bloques_separados": [
+    "5. Distribucion",
+    "6. Diseno final: logo, icono definitivo y presentacion general"
+  ],
+  "huellas_automatizacion": {
+    "Jenkinsfile": "10767a27619abf1c6ee93dce65ec6ff361239fcec7ed1c7ef5ab4096a9b514e0",
+    "tecnologia/herramientas/VerificarProyecto.ps1": "92150611eac9ec433b1c888a0776dc19eeed5e22d37c95347d37ca43be46d89e",
+    "tecnologia/herramientas/pruebas/VerificarProyecto.Tests.ps1": "7010ebebf73986dc49085487cf5bdc6900eaf73ddfa3ebeaef1809b6e5fce1d6"
+  }
+}
