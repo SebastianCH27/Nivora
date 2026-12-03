@@ -668,7 +668,8 @@ mutaciones. Las cuentas nuevas deben cambiar su clave inicial; todos los
 cambios efectivos revocan las sesiones de la cuenta afectada. Se conserva
 al menos un gestor activo sin cambio de clave pendiente, incluso ante
 modificaciones concurrentes. No requiere SQL adicional a los scripts 01-08.
-La pantalla administrativa llegara con la interfaz.
+La aplicación Flutter incorpora la pantalla administrativa; ver
+[Interfaz administrativa](../nivora-frontend/documentacion/interfaz-administracion.md).
 
 La preparacion, los limites de entrada y los comandos estan en
 [Cuentas administrativas](documentacion/cuentas-administrativas.md).
@@ -682,7 +683,7 @@ Las rutas, reglas y recorrido de otra persona estan en
 Las cuentas con `CONSULTAR_ACCESOS` pueden listar los suministros que
 Nivora ha verificado y consultar por suministro el historial de sesiones
 de consulta. El historial muestra las fechas de apertura, vencimiento y
-revocación, junto con un DNI enmascarado. Los datos se leen de las tablas
+revocación, junto con el DNI completo del consultante, reservado a esta consulta administrativa autorizada. Los datos se leen de las tablas
 creadas por los scripts 02 y 09. Consulta el contrato y la prueba en
 [Suministros y registros de acceso](documentacion/registros-acceso.md).
 
@@ -876,3 +877,10 @@ autenticado, migración 25 y arranque que conserva FCM Android.
 El receptor aislado y el bundle integrado se compilaron en el PC. La prueba
 integrada `c0a63d3a` apareció con ambos procesos cerrados antes del envío. La
 apertura por clic y la retirada también quedaron confirmadas.
+
+## Interfaz de administración Flutter
+
+La aplicación consume el contrato administrativo existente con sesiones y permisos
+independientes del acceso de consulta. La guía de instalación y prueba está en
+[Interfaz administrativa](../nivora-frontend/documentacion/interfaz-administracion.md).
+Esta entrega de interfaz conserva las migraciones y servicios de `fd390b4`.

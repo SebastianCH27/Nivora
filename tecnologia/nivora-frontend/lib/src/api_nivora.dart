@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'modelos_administracion.dart';
+export 'modelos_administracion.dart';
+
 import 'modelos_recepcion_android.dart';
 import 'modelos_recepcion_windows.dart';
 import 'modelos_costos.dart';
@@ -226,7 +229,8 @@ class ApiNivora
     implements
         ServicioNivora,
         ServicioRecepcionAndroid,
-        ServicioRecepcionWindows {
+        ServicioRecepcionWindows,
+        ServicioAdministracion {
   ApiNivora(
     this.base, {
     bool desarrollo = false,
@@ -260,7 +264,9 @@ class ApiNivora
     String ruta,
     int esperado, {
     SesionConsulta? sesion,
-    Map<String, Object>? datos,
+    Map<String, Object?>? datos,
+    String? credencialAdministrativa,
+    bool rutaAdministrativa = false,
   }) async {
     if (!configuracionValida) {
       throw const FalloApi('No se pudo configurar la conexión con Nivora.');
@@ -271,14 +277,14 @@ class ApiNivora
       return await (() async {
         final peticion = await cliente.openUrl(
           metodo,
-          base.resolve('$_ruta$ruta'),
+          base.resolve(rutaAdministrativa ? ruta : '$_ruta$ruta'),
         );
         peticion.followRedirects = false;
         peticion.headers.set(HttpHeaders.acceptHeader, 'application/json');
-        if (sesion != null) {
+        if (sesion != null || credencialAdministrativa != null) {
           peticion.headers.set(
             HttpHeaders.authorizationHeader,
-            'Bearer ${sesion.token}',
+            'Bearer ${credencialAdministrativa ?? sesion!.token}',
           );
         }
         if (datos != null) {
@@ -331,6 +337,126 @@ class ApiNivora
       _clientes.remove(cliente);
     }
   }
+
+  Future<T> _administracion<T>(Future<T> Function() trabajo) async {
+    try {
+      return await trabajo();
+    } on FalloApi catch (e) {
+      final mensaje = switch (e.estado) {
+        400 => 'Revisa los datos del formulario y vuelve a intentarlo.',
+        401 => 'El acceso administrativo no es válido o la sesión terminó.',
+        403 => 'Tu cuenta no tiene permiso para esta operación. Actualiza tu sesión.',
+        404 =>
+          'No encontramos la cuenta, el suministro o la revisión solicitada.',
+        409 => 'Los datos cambiaron o la operación entra en conflicto. Actualiza la consulta antes de repetirla.',
+        413 => 'El formulario supera el tamaño permitido. Reduce la cantidad de tramos o texto.',
+        429 => 'Se alcanzó el límite de intentos. Espera el plazo indicado.',
+        503 => 'La administración no está disponible en este momento. Inténtalo más tarde.',
+        _ => e.mensaje,
+      };
+      throw FalloApi(mensaje, estado: e.estado, reintentarEn: e.reintentarEn);
+    } on FormatException {
+      throw const FalloApi(
+        'No se pudo comprobar la respuesta administrativa. Actualiza la consulta.',
+      );
+    }
+  }
+
+  @override
+  Future<SesionAdministrativa> ingresarAdministracion(
+    String usuario,
+    String clave,
+  ) => _administracion(() async {
+    if (!usuarioAdministrativoValido(usuario) ||
+        clave.isEmpty ||
+        clave.runes.length > 128 ||
+        utf8.encode(jsonEncode({'usuario': usuario, 'clave': clave})).length >
+            4096) {
+      throw const FalloApi('Revisa tu usuario y clave administrativa.');
+    }
+    final nueva = SesionAdministrativa.inicio(
+      await _pedir(
+        'POST',
+        '/api/v1/acceso/administradores/sesiones',
+        201,
+        rutaAdministrativa: true,
+        datos: {'usuario': usuario, 'clave': clave},
+      ),
+    );
+    if (nueva.usuario != usuario.toLowerCase()) throw const FormatException();
+    return nueva;
+  });
+  @override
+  Future<SesionAdministrativa> verificarAdministracion(
+    SesionAdministrativa sesion,
+  ) => _administracion(() async {
+    final nueva = SesionAdministrativa.actual(
+      sesion.token,
+      await _pedir(
+        'GET',
+        '/api/v1/acceso/administradores/sesion',
+        200,
+        rutaAdministrativa: true,
+        credencialAdministrativa: sesion.token,
+      ),
+    );
+    if (nueva.id != sesion.id || nueva.usuario != sesion.usuario) {
+      throw const FormatException();
+    }
+    return nueva;
+  });
+  @override
+  Future<void> cerrarAdministracion(SesionAdministrativa sesion) =>
+      _administracion(() async {
+        await _pedir(
+          'DELETE',
+          '/api/v1/acceso/administradores/sesion',
+          204,
+          rutaAdministrativa: true,
+          credencialAdministrativa: sesion.token,
+        );
+      });
+  @override
+  Future<DocumentoAdministrativo> ejecutarAdministracion(
+    SesionAdministrativa sesion,
+    SolicitudAdministrativa solicitud, {
+    Map<String, Object?>? datos,
+  }) => _administracion(() async {
+    if (!solicitud.autorizada(sesion)) {
+      throw const FalloApi(
+        'Tu cuenta no tiene permiso para esta operación.',
+        estado: 403,
+      );
+    }
+    if (solicitud.contrato['request'] case final Map<String, dynamic> esquema) {
+      if (!validarContratoAdmin(datos, esquema) ||
+          utf8.encode(jsonEncode(datos)).length > 4096) {
+        throw const FalloApi('Revisa los datos del formulario.');
+      }
+    } else if (datos != null) {
+      throw const FalloApi('Esta operación no admite un formulario.');
+    }
+    final resultado = DocumentoAdministrativo.desdeJson(
+      await _pedir(
+        solicitud.metodo,
+        solicitud.ruta,
+        solicitud.estado,
+        datos: datos,
+        rutaAdministrativa: true,
+        credencialAdministrativa: sesion.token,
+      ),
+      solicitud,
+    );
+    if (resultado.datos['cuenta'] case final Map<String, dynamic> cuenta) {
+      final esperado = solicitud.operacion == 'crearAdministrador'
+          ? (datos!['usuario'] as String).toLowerCase()
+          : solicitud.operacion == 'cambiarClavePropia'
+          ? sesion.usuario
+          : solicitud.usuario.toLowerCase();
+      if (cuenta['usuario'] != esperado) throw const FormatException();
+    }
+    return resultado;
+  });
 
   String _rutaRecepcionAndroid(String id) {
     if (!idDispositivoValido(id)) {

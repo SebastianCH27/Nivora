@@ -80,7 +80,7 @@ de usar funciones protegidas por un permiso. Las respuestas de gestion indican
 |---|---|
 | `ROLE_ADMIN` | Consultar/cerrar la propia sesion y cambiar su clave |
 | `GESTIONAR_ADMINISTRADORES` | Listar/consultar cuentas y auditoria; crear cuentas, cambiar estado, permiso y clave temporal |
-| `CONSULTAR_ACCESOS` | Listar suministros y sesiones de consulta con DNI enmascarado |
+| `CONSULTAR_ACCESOS` | Listar suministros y sesiones de consulta con DNI completo; requiere una sesión administrativa válida |
 | `GESTIONAR_TARIFAS` | Consultar historial/revisiones y publicar tarifas |
 | `GESTIONAR_PERIODOS` | Consultar calendario y publicar reglas futuras |
 | `GESTIONAR_ALERTAS` | Consultar o modificar la evaluacion de alertas de consumo |

@@ -1799,7 +1799,7 @@
         ],
         "operationId": "consultarAccesosSuministro",
         "summary": "Listar sesiones de consulta de un suministro",
-        "description": "Devuelve fechas y DNI enmascarado; no devuelve tokens ni el DNI completo.",
+        "description": "Devuelve fechas y DNI completo del consultante, exclusivamente a una sesión administrativa válida con CONSULTAR_ACCESOS. No devuelve tokens ni claves.",
         "security": [
           {
             "sesionAdministrativa": []
@@ -3957,7 +3957,15 @@
             "$ref": "#/components/schemas/RevisionTexto"
           },
           "actorUsuario": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Usuario actor registrado; null en la creación inicial, que no tiene un actor autenticado."
           },
           "afectadoUsuario": {
             "type": "string"
@@ -4070,14 +4078,16 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "dniEnmascarado",
+          "dni",
           "creadaEn",
           "expiraEn",
           "revocadaEn"
         ],
         "properties": {
-          "dniEnmascarado": {
-            "type": "string"
+          "dni": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$",
+            "description": "DNI completo utilizado en este acceso. Conserva ceros iniciales; solo se entrega en la consulta administrativa autorizada."
           },
           "creadaEn": {
             "type": "string",

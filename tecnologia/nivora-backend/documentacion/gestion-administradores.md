@@ -155,6 +155,11 @@ publica de claves en esta parte.
 
 ## Auditoria y limites
 
+El evento `CREACION_INICIAL` no tiene un actor autenticado: `actorUsuario` se
+serializa como `null`. El campo se conserva en la respuesta y el contrato
+OpenAPI permite texto o null. Los clientes deben presentar ese registro sin
+inventar un usuario actor ni modificar los datos históricos.
+
 | Operacion registrada | Significado |
 |---|---|
 | `CREACION_ADMINISTRADOR` | Alta posterior realizada por un gestor autenticado. |

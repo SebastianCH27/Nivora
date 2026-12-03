@@ -40,7 +40,7 @@ contrato actualizado de identidad. Se puede repetir con los pasos de
 administrativa se describen en [Sesiones administrativas](sesiones-administrativas.md).
 
 El conjunto de integración también comprueba los permisos, la paginación
-y el enmascarado de DNI en las rutas de
+y la entrega de DNI completo solo a la sesión administrativa autorizada en las rutas de
 [suministros y registros de acceso](registros-acceso.md).
 La comprobación posterior de EQ-06 está en
 [despliegue de pruebas con HTTPS](verificacion-https.md).

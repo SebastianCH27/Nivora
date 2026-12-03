@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'api_nivora.dart';
+import 'controlador_administracion.dart';
+import 'pantalla_administracion.dart';
 import 'recepcion_android.dart';
 import 'recepcion_windows.dart';
 
@@ -40,6 +42,8 @@ class NivoraApp extends StatefulWidget {
 
 class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
   late final ControladorConsulta controlador;
+  ControladorAdministracion? administracion;
+  bool modoAdministracion = false;
 
   @override
   void initState() {
@@ -59,19 +63,29 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
       dispositivo:
           widget.dispositivo ?? const DispositivoNotificacionesNativo(),
     );
+    if (widget.api is ServicioAdministracion) {
+      administracion = ControladorAdministracion(
+        widget.api as ServicioAdministracion,
+      );
+    }
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      controlador.revisarPermisoAlVolver();
+      if (modoAdministracion) {
+        administracion?.actualizarSesion();
+      } else {
+        controlador.revisarPermisoAlVolver();
+      }
     }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    administracion?.dispose();
     controlador.dispose();
     super.dispose();
   }
@@ -104,10 +118,26 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
       ),
     ),
     home: ListenableBuilder(
-      listenable: controlador,
-      builder: (context, _) => controlador.sesion == null
-          ? Acceso(controlador: controlador)
-          : ResumenConsumo(controlador: controlador),
+      listenable: Listenable.merge([controlador, ?administracion]),
+      builder: (context, _) {
+        final admin = administracion;
+        if (modoAdministracion && admin != null) {
+          return admin.sesion == null
+              ? AccesoAdministrativo(
+                  controlador: admin,
+                  volver: () => setState(() => modoAdministracion = false),
+                )
+              : PanelAdministracion(controlador: admin);
+        }
+        return controlador.sesion == null
+            ? Acceso(
+                controlador: controlador,
+                abrirAdministracion: admin == null
+                    ? null
+                    : () => setState(() => modoAdministracion = true),
+              )
+            : ResumenConsumo(controlador: controlador);
+      },
     ),
   );
 }
@@ -152,8 +182,13 @@ class Marca extends StatelessWidget {
 }
 
 class Acceso extends StatefulWidget {
-  const Acceso({super.key, required this.controlador});
+  const Acceso({
+    super.key,
+    required this.controlador,
+    this.abrirAdministracion,
+  });
   final ControladorConsulta controlador;
+  final VoidCallback? abrirAdministracion;
   @override
   State<Acceso> createState() => _AccesoState();
 }
@@ -287,6 +322,13 @@ class _AccesoState extends State<Acceso> {
                           : 'Ingresar',
                     ),
             ),
+            if (widget.abrirAdministracion != null) ...[
+              const SizedBox(height: 12),
+              TextButton(
+                onPressed: bloqueado ? null : widget.abrirAdministracion,
+                child: const Text('Acceso de administración'),
+              ),
+            ],
             const SizedBox(height: 22),
             const Row(
               crossAxisAlignment: CrossAxisAlignment.start,

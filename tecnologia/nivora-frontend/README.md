@@ -192,8 +192,8 @@ servidor de publicación y la firma de distribución antes de publicar la aplica
 
 Esta entrega conecta el acceso, el resumen, el historial, los costos, la proyección,
 la comparación, las estadísticas, los recibos y la bandeja de notificaciones al
-backend existente. Las pantallas de administración y las notificaciones nativas
-se incorporarán en entregas siguientes. El ícono sigue siendo
+backend existente. Las pantallas administrativas y la recepción nativa se describen en las
+secciones siguientes. El ícono sigue siendo
 el de Flutter; el nombre visible de la aplicación ahora es Nivora.
 
 Las pruebas usan respuestas controladas, incluidas peticiones HTTP locales reales.
@@ -217,3 +217,30 @@ El receptor aislado y el bundle integrado se compilaron en el PC. La prueba
 integrada `c0a63d3a` apareció con ambos procesos cerrados antes del envío. La
 apertura por clic y la retirada también se confirmaron; la evidencia está en
 [validacion-recepcion-windows.md](documentacion/validacion-recepcion-windows.md).
+
+## Interfaz administrativa
+
+El acceso inicial incorpora **Acceso de administración**, con sesiones propias,
+cambio obligatorio de clave y secciones según permisos. Incluye cuentas/auditoría,
+suministros/accesos, tarifas, calendario, alertas y supervisión con reintentos.
+Ver [interfaz-administracion.md](documentacion/interfaz-administracion.md) para
+compilar y probar, y [validacion-interfaz-administracion.md](documentacion/validacion-interfaz-administracion.md)
+para la evidencia de desarrollo, el recorrido confirmado en Windows y sus límites.
+
+La revisión 1 de la interfaz corrige la auditoría histórica sin actor y los
+rótulos de suministro heredados en consultas de cuentas. Ver
+[Corrección de auditoría](documentacion/correccion-auditoria-administrativa.md).
+
+La revisión 2 presenta el DNI completo en los accesos autorizados del panel de
+administración. Requiere recompilar y reiniciar también el backend. Consulta
+[DNI administrativo](documentacion/dni-administrativo.md).
+
+La revisión 3 corrige la consulta de incidencias en Supervisión. Si ya aplicaste
+la revisión 2, basta con volver a compilar Flutter; los servicios pueden seguir
+activos. Consulta [la corrección de incidencias](documentacion/correccion-consulta-incidencias.md).
+
+El cierre documental del 3 de diciembre registra las pruebas de tarifas,
+calendario, alertas y ciclo de la cuenta administrativa de prueba en Windows.
+Sobre la revisión 3 ya instalada solo se copian los documentos; no requiere
+recompilación ni reinicio de servicios. La interfaz administrativa nueva sigue
+pendiente de comprobación física en Android.

@@ -23,9 +23,12 @@ en `antesDe` en el historial. `hayMas: false` indica el final del listado.
 Los códigos se tratan como texto para conservar los ceros iniciales.
 Los accesos de la misma fecha se ordenan por el identificador de sesión.
 
-Cada registro del historial muestra `dniEnmascarado`, con los dos últimos
-dígitos visibles, y los instantes UTC `creadaEn`, `expiraEn` y `revocadaEn`.
-El historial omite el DNI completo, el nombre del consultante y las
+Cada registro del historial muestra `dni`, el DNI completo de ocho dígitos
+utilizado en ese acceso, y los instantes UTC `creadaEn`, `expiraEn` y `revocadaEn`.
+Se conserva como texto para mantener los ceros iniciales. Solo una sesión
+administrativa válida con `CONSULTAR_ACCESOS` recibe este dato. Una sesión de
+consulta, una cuenta desactivada o una cuenta con cambio de clave pendiente
+no puede obtenerlo. El historial omite el nombre del consultante y las
 credenciales. `revocadaEn` es nulo si la sesión carece de una revocación
 registrada.
 
@@ -52,3 +55,14 @@ powershell -NoProfile -Command "& { $ErrorActionPreference = 'Stop'; $usuario = 
 
 Con un código ya usado para consultar Nivora, el historial devuelve las
 sesiones exitosas, incluidas las ya vencidas o cerradas.
+
+## Revisión 2 de la interfaz administrativa
+
+El contrato sustituye `dniEnmascarado` por `dni`. Actualiza conjuntamente el
+backend y el frontend de esta revisión y reinicia el backend compilado. Un
+cliente anterior con validación estricta no es compatible con esta respuesta.
+No requiere cambios de esquema ni reingresar datos: se consulta el DNI que ya
+está almacenado en `sesiones_consulta.dni_utilizado`. El permiso existente
+`CONSULTAR_ACCESOS` sigue verificándose en el backend; no se asignan roles nuevos.
+El detalle de aplicación está en
+[la guía de DNI administrativo](../../nivora-frontend/documentacion/dni-administrativo.md).

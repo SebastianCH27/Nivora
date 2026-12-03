@@ -57,7 +57,7 @@ public class RegistrosAccesoController {
             "El codigo indicado no corresponde a un suministro almacenado.");
         var contenido = pagina.orElseThrow();
         var accesos = contenido.elementos().stream().map(acceso -> new AccesoListado(
-            acceso.dniEnmascarado(), acceso.cursor().creadaEn(), acceso.expiraEn(), acceso.revocadaEn())).toList();
+            acceso.dni().valor(), acceso.cursor().creadaEn(), acceso.expiraEn(), acceso.revocadaEn())).toList();
         var siguiente = contenido.siguiente();
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(
             new ListadoAccesos(codigo, accesos, siguiente != null,
@@ -98,7 +98,7 @@ public class RegistrosAccesoController {
 
     public record ListadoSuministros(List<SuministroListado> suministros, boolean hayMas, String siguienteDespuesDe) {}
 
-    public record AccesoListado(String dniEnmascarado, Instant creadaEn, Instant expiraEn, Instant revocadaEn) {}
+    public record AccesoListado(String dni, Instant creadaEn, Instant expiraEn, Instant revocadaEn) {}
 
     public record ListadoAccesos(String codigoSuministro, List<AccesoListado> accesos, boolean hayMas,
             String siguienteAntesDe) {}

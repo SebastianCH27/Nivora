@@ -442,7 +442,7 @@ class AccesoConsultaIntegradoTests {
     }
 
     @Test
-    void paginaAccesosPorSuministroYProtegeElDni() throws Exception {
+    void paginaAccesosPorSuministroConDniCompletoParaAdministracion() throws Exception {
         var consulta = token(enviar("POST", CONSULTA + "/sesiones", SOLICITUD, null, 201));
         identidad.set(new Respuesta(200, "application/json", IDENTIDAD_OK.cuerpo().replace(DNI, "00000042")));
         token(enviar("POST", CONSULTA + "/sesiones", SOLICITUD.replace(DNI, "00000042"), null, 201));
@@ -457,7 +457,7 @@ class AccesoConsultaIntegradoTests {
         var primera = consultarJson(ACCESOS + "?limite=1", admin);
         assertEquals("000101", primera.path("codigoSuministro").stringValue());
         assertEquals(AHORA.plusSeconds(1).toString(), primera.at("/accesos/0/creadaEn").stringValue());
-        assertEquals("******01", primera.at("/accesos/0/dniEnmascarado").stringValue());
+        assertEquals(DNI, primera.at("/accesos/0/dni").stringValue());
         assertTrue(primera.path("hayMas").booleanValue());
         var segunda = consultarJson(ACCESOS + "?limite=1&antesDe="
             + primera.path("siguienteAntesDe").stringValue(), admin);
@@ -468,15 +468,35 @@ class AccesoConsultaIntegradoTests {
         assertTrue(tercera.path("siguienteAntesDe").isNull());
 
         var accesos = List.of(segunda.at("/accesos/0"), tercera.at("/accesos/0"));
-        assertEquals(List.of("******01", "******42"), accesos.stream()
-            .map(acceso -> acceso.path("dniEnmascarado").stringValue()).sorted().toList());
+        assertEquals(List.of(DNI, "00000042"), accesos.stream()
+            .map(acceso -> acceso.path("dni").stringValue()).sorted().toList());
         var revocada = accesos.stream().filter(acceso -> !acceso.path("revocadaEn").isNull()).findFirst().orElseThrow();
         assertEquals(AHORA.plusSeconds(1).toString(), revocada.path("revocadaEn").stringValue());
         var historial = enviar("GET", ACCESOS, null, admin, 200);
         assertEquals(3, json.readTree(historial.body()).path("accesos").size());
-        assertFalse(historial.body().contains(DNI));
+        assertTrue(historial.body().contains(DNI));
+        assertFalse(historial.body().contains("dniEnmascarado"));
         assertFalse(historial.body().contains(consulta));
         assertFalse(historial.body().contains("Persona Ficticia"));
+    }
+
+    @Test
+    void dniCompletoSoloSeEntregaConSesionAdministrativaYPermisoDeAccesos() throws Exception {
+        var consulta = token(enviar("POST", CONSULTA + "/sesiones", SOLICITUD, null, 201));
+        var admin = iniciarAdminTarifas();
+        comprobarProblema(enviar("GET", ACCESOS, null, null, 401), 401);
+        comprobarProblema(enviar("GET", ACCESOS, null, consulta, 401), 401);
+        jdbc.update("UPDATE administradores SET cambio_clave_requerido = TRUE WHERE usuario = 'admin'");
+        comprobarProblema(enviar("GET", ACCESOS, null, admin, 403), 403);
+        jdbc.update("UPDATE administradores SET cambio_clave_requerido = FALSE WHERE usuario = 'admin'");
+        var autorizada = enviar("GET", ACCESOS, null, admin, 200);
+        assertEquals(DNI, json.readTree(autorizada.body()).at("/accesos/0/dni").stringValue());
+        assertEquals("no-store", autorizada.headers().firstValue("Cache-Control").orElseThrow());
+        assertFalse(autorizada.body().contains(consulta));
+        assertFalse(autorizada.body().contains(admin));
+        assertFalse(autorizada.body().contains(CLAVE_ADMIN));
+        jdbc.update("UPDATE administradores SET activa = FALSE WHERE usuario = 'admin'");
+        comprobarProblema(enviar("GET", ACCESOS, null, admin, 401), 401);
     }
 
     @Test
@@ -1512,8 +1532,7 @@ class AccesoConsultaIntegradoTests {
         assertEquals("2026-12-05T05:00:00Z", calendario.at("/actual/finMesExclusivo").stringValue());
         assertEquals("000101", consultarJson(REGISTROS, admin).at("/suministros/0/codigoSuministro").stringValue());
         var accesos = enviar("GET", ACCESOS, null, admin, 200);
-        assertEquals("******01", json.readTree(accesos.body()).at("/accesos/0/dniEnmascarado").stringValue());
-        assertFalse(accesos.body().contains(DNI));
+        assertEquals(DNI, json.readTree(accesos.body()).at("/accesos/0/dni").stringValue());
         assertFalse(accesos.body().contains(consulta));
 
         var reloj = new RelojPrueba(ZoneOffset.UTC);

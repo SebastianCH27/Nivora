@@ -13,6 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import pe.nivora.backend.acceso.dominio.CodigoSuministro;
+import pe.nivora.backend.acceso.dominio.Dni;
 import pe.nivora.backend.acceso.dominio.Suministro;
 import pe.nivora.backend.acceso.dominio.SuministroVerificado;
 import pe.nivora.backend.acceso.dominio.contratos.ConsultaRegistrosAcceso;
@@ -24,7 +25,7 @@ public class ConsultaRegistrosAccesoJdbc implements ConsultaRegistrosAcceso {
         FROM suministros
         """;
     private static final String ACCESOS = """
-        SELECT c.id_sesion, RIGHT(c.dni_utilizado, 2) AS dni_final,
+        SELECT c.id_sesion, c.dni_utilizado,
                c.creada_en_utc, c.expira_en_utc, c.revocada_en_utc
         FROM suministros s
         LEFT JOIN sesiones_consulta c ON c.codigo_suministro = s.codigo
@@ -87,7 +88,7 @@ public class ConsultaRegistrosAccesoJdbc implements ConsultaRegistrosAcceso {
         var creada = fila.getObject("creada_en_utc", LocalDateTime.class).toInstant(ZoneOffset.UTC);
         var expira = fila.getObject("expira_en_utc", LocalDateTime.class).toInstant(ZoneOffset.UTC);
         var revocada = fila.getObject("revocada_en_utc", LocalDateTime.class);
-        return new Acceso(new Cursor(creada, UUID.fromString(id)), "******" + fila.getString("dni_final"),
+        return new Acceso(new Cursor(creada, UUID.fromString(id)), new Dni(fila.getString("dni_utilizado")),
             expira, revocada == null ? null : revocada.toInstant(ZoneOffset.UTC));
     }
 }

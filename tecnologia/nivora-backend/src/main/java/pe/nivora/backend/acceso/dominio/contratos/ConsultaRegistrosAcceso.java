@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import pe.nivora.backend.acceso.dominio.CodigoSuministro;
+import pe.nivora.backend.acceso.dominio.Dni;
 import pe.nivora.backend.acceso.dominio.SuministroVerificado;
 
 public interface ConsultaRegistrosAcceso {
@@ -15,7 +16,7 @@ public interface ConsultaRegistrosAcceso {
 
     record Cursor(Instant creadaEn, UUID id) {}
 
-    record Acceso(Cursor cursor, String dniEnmascarado, Instant expiraEn, Instant revocadaEn) {}
+    record Acceso(Cursor cursor, Dni dni, Instant expiraEn, Instant revocadaEn) {}
 
     class NoDisponible extends RuntimeException {
         public NoDisponible(Throwable causa) {
