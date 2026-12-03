@@ -1,0 +1,967 @@
+{
+  "revision": "796ce4ed13fecac54c93d6f9c1a0119608810744",
+  "tree": "2295f8e8b700d7a4e3b8c46af2ae995c2d452c52",
+  "fecha_revision": "2026-12-03",
+  "zona_horaria": "America/Lima",
+  "fase": "Regresion aprobada y revision funcional acordada cerrada; reservas de alcance conservadas.",
+  "resultados": [
+    {
+      "modulo": "empresa-agua",
+      "comando_logico": "mvnw clean verify",
+      "tests": 75,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "clases": [
+        {
+          "clase": "pe.nivora.empresaagua.EmpresaAguaApplicationTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.empresaagua.TransporteHttpsTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.empresaagua.api.CorteLecturasApiTests",
+          "tests": 25,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.empresaagua.api.LecturasApiTests",
+          "tests": 22,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.empresaagua.api.SuministrosApiTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.empresaagua.api.TarifasApiTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.empresaagua.simulacion.LecturasContinuasTests",
+          "tests": 14,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "sha256_log": "f9c0c8a63b73d46338b2045547f07c7402dfccb60d30e0c9bc58c4c172fab393",
+      "compilacion": "Java 21, Eclipse ECJ 3.38.0, POM temporal de validacion; POM entregado sin cambios",
+      "persistencia_pruebas": "H2, fuentes HTTP locales controladas",
+      "credenciales_usuario": false
+    },
+    {
+      "modulo": "nivora-backend",
+      "comando_logico": "mvnw clean verify",
+      "tests": 831,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "clases": [
+        {
+          "clase": "pe.nivora.backend.NivoraBackendApplicationTests",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.administradores.ClavesAdministrativasTests",
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.administradores.GestionAdministradoresApiTests",
+          "tests": 43,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.administradores.InicializacionAdministrativaTests",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.administradores.InicializadorAdministrativoConfiguracionTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.aplicacion.ActualizarSuministroTests",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.infraestructura.empresaagua.FuenteSuministrosHttpTests",
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.infraestructura.identidad.AccesoConsultaIntegradoTests",
+          "tests": 129,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.infraestructura.identidad.FuenteIdentidadApisPeruTests",
+          "tests": 29,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.infraestructura.identidad.SustitucionAdaptadoresTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.infraestructura.identidad.TransporteHttpsTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.infraestructura.persistencia.RepositorioSuministrosJdbcTests",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.sesiones.SesionesAdministrativasApiTests",
+          "tests": 31,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.acceso.sesiones.SesionesConsultaApiTests",
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.documentacion.DocumentacionApiTests",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.integracion.contratos.ContratosEmpresaAguaTests",
+          "tests": 78,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.integracion.contratos.DependenciasArquitecturaTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.aplicacion.ImportarPaginaLecturasTests",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.aplicacion.RecuperacionConCorteTests",
+          "tests": 36,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.aplicacion.RecuperarLecturasTests",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.dominio.ConsumoIntervalosTests",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.dominio.ConsumoPeriodoTests",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.infraestructura.empresaagua.FuenteLecturasHttpTests",
+          "tests": 74,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.infraestructura.persistencia.LecturasIntervaloJdbcTests",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.infraestructura.persistencia.RepositorioLecturasJdbcTests",
+          "tests": 28,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.infraestructura.persistencia.RepositorioRecuperacionLecturasJdbcTests",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.sincronizacion.PoliticaSincronizacionTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.sincronizacion.ProgramacionSincronizacionTests",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.sincronizacion.SincronizarLecturasTests",
+          "tests": 14,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.lecturas.supervision.SupervisionLecturasApiTests",
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.infraestructura.ColaWebPushTests",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.infraestructura.EmisorFcmHttpTests",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.infraestructura.EmisorWebPushHttpTests",
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.infraestructura.EmisorWnsHttpTests",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.infraestructura.RecepcionFcmJdbcTests",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.infraestructura.RecepcionWnsJdbcTests",
+          "tests": 15,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidHttpTests",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsHttpTests",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.periodos.dominio.CalendarioMensualTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.recibos.infraestructura.AlmacenamientoRecibosTests",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.recibos.infraestructura.FuenteRecibosHttpTests",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.tarifas.ComparacionCostosTests",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.tarifas.CostoEstimadoTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.tarifas.ProyeccionMensualTests",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.tarifas.SincronizacionTarifasTests",
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.tarifas.TarifasAutomaticasTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "clase": "pe.nivora.backend.tarifas.TarifasIntegracionTests",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "sha256_log": "6ff5498388f1e21ac37e7542d3ae3c61a71ed2e8e9a0cc8edee4b142aac3bf9d",
+      "compilacion": "Java 21, Eclipse ECJ 3.38.0, POM temporal de validacion; POM entregado sin cambios",
+      "persistencia_pruebas": "H2, fuentes HTTP locales controladas",
+      "credenciales_usuario": false
+    },
+    {
+      "modulo": "nivora-frontend",
+      "comando": "flutter test --no-pub --coverage",
+      "tests": 674,
+      "fallos": 0,
+      "flutter_analyze": "sin observaciones",
+      "flutter": "3.50.0",
+      "dart": "3.14.0",
+      "sha256_log_tests": "bf4350fcc3c1e334e66c2d15a2a299d6397ec09fea216dd4bfb43371a60add1e",
+      "sha256_log_analyze": "89582500685414dc2e74f1f7c0a163178527fc8cb45604888dbb958a54e7221b"
+    }
+  ],
+  "total_pruebas": 1580,
+  "cobertura_flutter": {
+    "alcance": "Lineas Dart incluidas en LCOV; no mide Java, Kotlin, C++ ni archivos ausentes del informe",
+    "archivos": 31,
+    "lineas": 4431,
+    "cubiertas": 4189,
+    "no_cubiertas": 242,
+    "porcentaje_lineas": 94.5385,
+    "archivo": "cobertura-flutter-796ce4e.lcov.info",
+    "sha256_lcov": "4730118c885d85546a2cf5acc4c81cc2311466cc9d74601114f63a4ed004ab3a",
+    "por_archivo": [
+      {
+        "archivo": "lib/src/api_nivora.dart",
+        "lineas": 395,
+        "cubiertas": 386,
+        "no_cubiertas": [
+          358,
+          478,
+          548,
+          571,
+          641,
+          684,
+          695,
+          696,
+          735
+        ]
+      },
+      {
+        "archivo": "lib/src/controlador_consulta.dart",
+        "lineas": 650,
+        "cubiertas": 629,
+        "no_cubiertas": [
+          134,
+          308,
+          309,
+          416,
+          417,
+          418,
+          426,
+          427,
+          428,
+          531,
+          532,
+          533,
+          534,
+          548,
+          549,
+          550,
+          551,
+          645,
+          646,
+          647,
+          648
+        ]
+      },
+      {
+        "archivo": "lib/src/modelos_administracion.dart",
+        "lineas": 201,
+        "cubiertas": 194,
+        "no_cubiertas": [
+          39,
+          253,
+          258,
+          263,
+          345,
+          346,
+          349
+        ]
+      },
+      {
+        "archivo": "lib/src/modelos_recepcion_android.dart",
+        "lineas": 17,
+        "cubiertas": 17,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_recepcion_windows.dart",
+        "lineas": 28,
+        "cubiertas": 28,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_costos.dart",
+        "lineas": 153,
+        "cubiertas": 152,
+        "no_cubiertas": [
+          149
+        ]
+      },
+      {
+        "archivo": "lib/src/modelos_proyeccion.dart",
+        "lineas": 132,
+        "cubiertas": 132,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_comparacion.dart",
+        "lineas": 105,
+        "cubiertas": 105,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_recibos.dart",
+        "lineas": 122,
+        "cubiertas": 122,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_estadisticas.dart",
+        "lineas": 181,
+        "cubiertas": 181,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_notificaciones.dart",
+        "lineas": 115,
+        "cubiertas": 115,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/modelos_configuracion_notificaciones.dart",
+        "lineas": 20,
+        "cubiertas": 20,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/contrato_administracion.dart",
+        "lineas": 1,
+        "cubiertas": 1,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/recepcion_android.dart",
+        "lineas": 20,
+        "cubiertas": 17,
+        "no_cubiertas": [
+          14,
+          27,
+          31
+        ]
+      },
+      {
+        "archivo": "lib/src/recepcion_windows.dart",
+        "lineas": 42,
+        "cubiertas": 19,
+        "no_cubiertas": [
+          39,
+          40,
+          45,
+          46,
+          47,
+          49,
+          54,
+          55,
+          60,
+          61,
+          62,
+          63,
+          64,
+          66,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          80
+        ]
+      },
+      {
+        "archivo": "lib/src/dispositivo_notificaciones.dart",
+        "lineas": 28,
+        "cubiertas": 26,
+        "no_cubiertas": [
+          15,
+          45
+        ]
+      },
+      {
+        "archivo": "lib/src/configuracion_notificaciones.dart",
+        "lineas": 104,
+        "cubiertas": 87,
+        "no_cubiertas": [
+          103,
+          137,
+          139,
+          142,
+          144,
+          156,
+          163,
+          168,
+          175,
+          208,
+          210,
+          213,
+          215,
+          227,
+          234,
+          239,
+          246
+        ]
+      },
+      {
+        "archivo": "lib/src/formatos_consulta.dart",
+        "lineas": 13,
+        "cubiertas": 13,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/controlador_administracion.dart",
+        "lineas": 158,
+        "cubiertas": 128,
+        "no_cubiertas": [
+          9,
+          14,
+          15,
+          69,
+          121,
+          122,
+          123,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          142,
+          143,
+          144,
+          146,
+          147,
+          148,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          239,
+          240,
+          241
+        ]
+      },
+      {
+        "archivo": "lib/src/pantalla_administracion.dart",
+        "lineas": 375,
+        "cubiertas": 312,
+        "no_cubiertas": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          83,
+          84,
+          97,
+          106,
+          114,
+          115,
+          116,
+          122,
+          123,
+          124,
+          125,
+          136,
+          313,
+          314,
+          315,
+          360,
+          361,
+          362,
+          407,
+          409,
+          414,
+          417,
+          423,
+          426,
+          431,
+          433,
+          436,
+          441,
+          443,
+          444,
+          450,
+          506,
+          507,
+          517,
+          520,
+          547,
+          589,
+          598,
+          644,
+          645,
+          646,
+          650,
+          652,
+          654,
+          655,
+          656,
+          657,
+          658,
+          686,
+          688,
+          690,
+          691,
+          692,
+          702,
+          703,
+          704,
+          707
+        ]
+      },
+      {
+        "archivo": "lib/src/formulario_administrativo.dart",
+        "lineas": 248,
+        "cubiertas": 204,
+        "no_cubiertas": [
+          97,
+          144,
+          146,
+          149,
+          150,
+          157,
+          158,
+          232,
+          236,
+          237,
+          239,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          255,
+          256,
+          261,
+          283,
+          284,
+          285,
+          286,
+          312,
+          320,
+          365,
+          403,
+          404,
+          406,
+          407,
+          408,
+          409,
+          411,
+          422,
+          427,
+          428,
+          429,
+          430,
+          448,
+          472
+        ]
+      },
+      {
+        "archivo": "lib/src/vista_datos_administrativos.dart",
+        "lineas": 76,
+        "cubiertas": 71,
+        "no_cubiertas": [
+          104,
+          203,
+          204,
+          216,
+          218
+        ]
+      },
+      {
+        "archivo": "lib/src/navegacion_retroceso.dart",
+        "lineas": 20,
+        "cubiertas": 20,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/aplicacion.dart",
+        "lineas": 404,
+        "cubiertas": 391,
+        "no_cubiertas": [
+          79,
+          131,
+          277,
+          284,
+          322,
+          688,
+          691,
+          771,
+          796,
+          863,
+          956,
+          962,
+          964
+        ]
+      },
+      {
+        "archivo": "lib/src/pantalla_costos.dart",
+        "lineas": 117,
+        "cubiertas": 117,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/pantalla_proyeccion.dart",
+        "lineas": 115,
+        "cubiertas": 115,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/pantalla_comparacion.dart",
+        "lineas": 124,
+        "cubiertas": 124,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/pantalla_recibos.dart",
+        "lineas": 84,
+        "cubiertas": 83,
+        "no_cubiertas": [
+          107
+        ]
+      },
+      {
+        "archivo": "lib/src/pantalla_estadisticas.dart",
+        "lineas": 66,
+        "cubiertas": 66,
+        "no_cubiertas": []
+      },
+      {
+        "archivo": "lib/src/pantalla_notificaciones.dart",
+        "lineas": 100,
+        "cubiertas": 97,
+        "no_cubiertas": [
+          85,
+          86,
+          88
+        ]
+      },
+      {
+        "archivo": "lib/src/grafico_mensual.dart",
+        "lineas": 217,
+        "cubiertas": 217,
+        "no_cubiertas": []
+      }
+    ]
+  },
+  "contrato_openapi": {
+    "rutas": 38,
+    "operaciones": 50,
+    "incluye_salud": true,
+    "operaciones_sin_salud": 49,
+    "sha256": "a188a49a80f79d92b045fabc3cf9a9feaff1242651ba5698644a6d8a44feb4f6",
+    "esquemas": 108
+  },
+  "huellas_fuentes_y_dependencias": {
+    "empresa-agua": {
+      "archivos": 47,
+      "sha256_conjunto": "173f371aadb255bb2ab1f146c8869b22876acf4ec92bcf2e20007f0aee6ec2a5"
+    },
+    "nivora-backend": {
+      "archivos": 260,
+      "sha256_conjunto": "7a6d825d58ce0191ba8591129d9f26892497ed12285248b140821b6111004951"
+    },
+    "nivora-frontend": {
+      "archivos": 49,
+      "sha256_conjunto": "f8d46920fa63711a51dd8d7d8257220eaac4447f5dac408cbfdb5481f4fabfca"
+    }
+  },
+  "evidencias_fisicas": {
+    "android_recepcion_tecnica": "Confirmada 2026-12-02: primer plano, segundo plano y proceso ausente; avisos PRUEBA",
+    "windows_recepcion_tecnica": "Confirmada 2026-12-03: app y receptor ausentes antes del envio, apertura al pulsar y baja consultada",
+    "administracion_windows": "Recorrido confirmado y cuenta de prueba cerrada",
+    "administracion_samsung": "Ingreso, incidencias y formulario confirmados; Atras conserva sesion tras actualizar APK",
+    "windows_compilacion_796ce4e": "Confirmada por el usuario: build correcto en 41,5 s y aplicacion abierta.",
+    "windows_receptor_actual": "Captura del 3/12 a las 14:57 Lima: permiso concedido, preferencia activa, receptor registrado desde 03:13 Lima.",
+    "windows_aviso_automatico": {
+      "resultado": "APROBADO_RECIBO_AUTOMATICO_WINDOWS",
+      "registro_lima": "2026-12-03T15:27:10.599345-05:00",
+      "estado_wns": "ACEPTADA",
+      "intentos": 1,
+      "aviso_visible": "15:27 en Win+A",
+      "detalle": "aviso-automatico-windows-2026-12-03.json",
+      "limpieza": "COMPLETADA"
+    }
+  },
+  "decision_usabilidad": {
+    "alcance_elegido": "Revision funcional por el responsable",
+    "evaluacion_cinco_participantes": "No realizada; el responsable decidio no incorporarla a esta revision",
+    "criterio_4_de_5_acreditado": false,
+    "requisito_original_modificado": false
+  },
+  "pendientes": [],
+  "carga": {
+    "estado": "Evidencia historica del montaje de 2026-11-19, no reejecutada ni atribuida al binario actual",
+    "usuarios": 5000,
+    "segundos": 1800,
+    "solicitudes": 3437894,
+    "p95_ms_min": 1953,
+    "p95_ms_max": 1998,
+    "errores": 0
+  },
+  "limites": [
+    "No se accedio a MySQL ni al backend de la laptop desde el entorno de desarrollo.",
+    "No se enviaron notificaciones reales durante esta regresion.",
+    "Las pruebas fisicas previas tienen su propio alcance y fecha.",
+    "No es una certificacion de usabilidad con participantes ni de despliegue publico.",
+    "Las huellas agrupan rutas ordenadas, NUL y SHA-256 binario de cada archivo."
+  ],
+  "evidencia_historica_recuperada": {
+    "pc_samsung_octubre_2026": {
+      "litros": "5637",
+      "metros_cubicos": "5.637",
+      "fuente": "Registros de conversacion previos recuperados: Windows confirmado por el usuario, S22 descrito a partir de captura en la conversacion",
+      "alcance": "Coincidencia de un mes; no cotejo completo de todos los valores ni nueva captura en 796ce4e"
+    },
+    "reintentos": "Ejecucion, recuperacion y duplicados cubiertos en las pruebas integradas aprobadas; programacion manual confirmada; captura operativa correlacionada no localizada."
+  },
+  "reservas_de_alcance": [
+    "Evaluacion propuesta con cinco participantes no realizada; no se acredita 4/5.",
+    "Equivalencia visual parcial con evidencia historica; no cotejo fisico nuevo de todos los campos.",
+    "Reintento: programacion manual y pruebas integradas existentes; no se repitio captura del ciclo posterior.",
+    "Aviso automatico fisico nuevo acreditado para recibo por WNS; no otra presentacion automatica de alerta o FCM.",
+    "Carga historica no reejecutada ni atribuida al binario actual.",
+    "Instalacion firmada, distribucion y despliegue publico fuera del alcance de esta revision."
+  ],
+  "cierre_acordado": {
+    "estado": "CERRADO",
+    "alcance": "Revision funcional del responsable, conservando evidencias existentes y reservas expresas.",
+    "recorridos_adicionales_solicitados": [],
+    "cambios_entrega": "Documentacion y evidencias; sin cambio de fuentes, dependencias o migraciones."
+  }
+}

@@ -10,6 +10,8 @@ se ejecutan por separado, conforme a ADR-003.
 La [revisión final del backend, bloque 9](../../tecnologia/nivora-backend/documentacion/verificacion-final-backend.md)
 y su [matriz RF/EQ](../../tecnologia/nivora-backend/documentacion/matriz-requisitos-backend.md)
 consolidan la cobertura y las reservas al 19 de noviembre de 2026.
+La [matriz integrada del 3 de diciembre](../05-validacion-final/matriz-validacion-integrada.md)
+actualiza el estado sobre `796ce4e` sin modificar las medidas originales.
 
 ## EQ-01. Rendimiento: consultas simultáneas
 
@@ -144,8 +146,10 @@ La configuración local habitual utiliza HTTP en loopback. El perfil optativo
 | **Trazabilidad** | AC07; DA04 y DA07; RC04, RC05 y RC07; RF02, RF05, RF23–RF27 y RF38. |
 
 RENIEC se contempla como integración de identidad del sistema futuro.
-La demostración actual utiliza una API de identidad simulada
-con personas ficticias.
+Las pruebas automatizadas utilizan una API de identidad controlada con personas
+ficticias. La ejecución local del responsable utiliza la API de identidad
+configurada en el backend mediante el adaptador APIsPERU; no implementa una
+conexión directa a RENIEC.
 
 Las pruebas con servicios simulados comprueban los contratos definidos
 para la demostración. La compatibilidad con los servicios reales
@@ -163,7 +167,7 @@ deberá verificarse al implementar esas conexiones.
 | **Respuesta esperada** | La interfaz presenta información legible, unidades y fechas identificables, y controles accesibles en ambas vistas. Permite distinguir el consumo, el costo estimado, la proyección y el importe definitivo del recibo. Los mensajes explican los errores de datos y los fallos de comunicación. |
 | **Medida** | Como propuesta inicial, al menos 4 de 5 participantes deben completar las tareas definidas sin ayuda del observador e interpretar correctamente los importes y mensajes evaluados. En ambas vistas deben permanecer visibles o accesibles todos los controles necesarios, sin contenido esencial cortado ni desplazamiento horizontal de la página. |
 | **Verificación** | Solicitar que los participantes accedan, consulten el consumo, distingan los importes, localicen un recibo y su vencimiento, y consulten un aviso. Presentar casos de datos inválidos y fallos de comunicación. Registrar tareas completadas, ayudas solicitadas, interpretaciones y dificultades en cada vista. |
-| **Estado** | Pendiente de realizar la prueba con participantes y documentar los resultados. |
+| **Estado** | Revisión funcional realizada por el responsable en PC y Samsung. El 3 de diciembre decidió no incorporar a esta revisión la evaluación propuesta con cinco participantes. No se acredita una tasa 4/5 ni una prueba con participantes completada; las medidas originales se conservan. Ver [balance integrado](../05-validacion-final/revision-796ce4e.md). |
 | **Trazabilidad** | AC08; RC01; RF01, RF02, RF11, RF16, RF18, RF25 y RF28. |
 
 La muestra de cinco participantes y los tamaños de pantalla

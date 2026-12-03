@@ -1,5 +1,12 @@
 # Matriz de revisión de requisitos del backend
 
+**Documento histórico del backend.** El estado integrado posterior a las interfaces
+y recepción nativa está en la [matriz vigente del sistema](../../../docs/05-validacion-final/matriz-validacion-integrada.md),
+revisada sobre `796ce4e` el 3 de diciembre de 2026. Los estados y totales de este
+documento conservan su corte original. La referencia a DNI enmascarado corresponde
+al contrato anterior; el DNI administrativo completo bajo permiso se documenta en
+[DNI administrativo](../../nivora-frontend/documentacion/dni-administrativo.md).
+
 Bloque 9, parte 5. Revisión original del 19 de noviembre de 2026 (America/Lima),
 con el contenido de `6cc8260` informado por el responsable del repositorio.
 La fuente de alcance es [RF01–RF39](../../../docs/01-analisis-de-sistema/03-requisitos-funcionales.md)

@@ -1,5 +1,10 @@
 # Validación de recepción Windows
 
+Los resultados siguientes conservan las pruebas técnicas y su estado histórico.
+El receptor volvió a registrarse a las 03:13 Lima y su estado activo se confirmó
+posteriormente. El aviso automático de recibo se presentó a las 15:27 Lima,
+según el [registro del caso](../../../docs/05-validacion-final/aviso-automatico-windows-2026-12-03.md).
+
 Fecha de la entrega: 3 de diciembre de 2026. Base del repositorio: `16da9e7`.
 
 ## Evidencia física recibida
@@ -87,7 +92,7 @@ interfaz de bandeja. No prueba por sí sola la ausencia de presentación de un
 mensaje que ya estuviera en tránsito; ese caso tiene guardas locales en el
 receptor y cobertura de código, sin comprobación física adicional en esta sesión.
 
-## Estado al cerrar estas comprobaciones
+## Estado al cerrar la prueba técnica de las 03:08
 
 | Comportamiento en este Windows | Resultado |
 | --- | --- |
@@ -96,19 +101,34 @@ receptor y cobertura de código, sin comprobación física adicional en esta ses
 | Apertura al pulsar el aviso | Confirmada por el usuario |
 | Retirada del receptor del suministro | Confirmada por consulta y captura |
 | Bandeja después de retirar recepción | Interfaz disponible |
-| Reactivación al terminar | Acción pendiente del usuario: registrar y comprobar recepción |
+| Reactivación | Pendiente en ese corte; registro posterior a las 03:13 Lima confirmado en la revisión final |
 
 La recepción integrada de la prueba con la app cerrada queda **confirmada en este
-equipo**. Para dejarla operativa después de la baja de prueba, se debe pulsar
-**Registrar recepción Windows** y **Comprobar recepción**. No requiere cambiar
-fuentes, repetir la migración ni recompilar.
+equipo**. El responsable registró nuevamente el receptor a las 03:13 Lima; la
+captura de las 14:57 muestra permiso concedido, preferencia activa y registro
+vigente. No se solicita repetir ese registro ni el aviso técnico.
 
 ## Alcance de la validación final
 
-En la validación final del sistema se debe confirmar un aviso de negocio nuevo
-de la cola WNS sin alterar datos históricos de facturación. La prueba técnica
-no acredita por sí sola ese evento real. Su contrato, cola, concurrencia y
-despacho tienen pruebas automatizadas, que son evidencia distinta de la física.
+La validación final añadió un recibo controlado de septiembre, ausente de ambas
+bases, con número `DEMO-AUTO-202609-13100390` e importes cero. Solo se insertó el
+recibo en Nivora; el planificador generó el aviso y la cola sin inserciones
+manuales de notificaciones. La consulta posterior devolvió una fila con registro
+`2026-12-03 15:27:10.599345` Lima, estado WNS `ACEPTADA` e intentos `1`.
+
+La captura Win+A muestra «Tu recibo está disponible» a las 15:27, emisor
+`Nivora_wns_receptor`, separada del antiguo aviso técnico del receptor aislado.
+Queda **confirmada la generación automática desde recibo almacenado y la
+presentación Windows**. El nuevo caso siguió la instrucción de cerrar con la X;
+no repitió la lista de procesos ni la apertura al pulsar, ya comprobadas en la
+prueba técnica anterior. No vuelve a probar importación desde Empresa de Agua
+ni acredita otra recepción automática física en Android.
+
+El responsable retiró después exclusivamente el recibo DEMO, su aviso y sus
+entregas: una WNS, una FCM y cero Web Push; sin errores tras seleccionar `nivora`.
+Conservó los recibos originales de octubre y noviembre y los receptores vigentes.
+El [registro del caso](../../../docs/05-validacion-final/aviso-automatico-windows-2026-12-03.md)
+separa la evidencia física, la consulta SQL y la limpieza.
 
 No se certifican aún instalación firmada/MSIX, distribución a otros equipos,
 disponibilidad continua del backend ni entrega garantizada bajo todas las

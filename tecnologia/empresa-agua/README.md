@@ -26,8 +26,10 @@ inteligentes de una empresa real.
   configurable de cinco minutos. Omite contadores sin cambios y conserva
   una lectura de referencia al cerrar cada mes.
 
-Este servicio representa al proveedor de datos. El backend propio
-de Nivora se implementará por separado y consumirá esta API.
+Este servicio representa al proveedor de datos. El [backend propio de
+Nivora](../nivora-backend/README.md) ya está implementado por separado y consume
+esta API. La [validación integrada](../../docs/05-validacion-final/revision-796ce4e.md)
+de 796ce4e conserva las 75 pruebas aprobadas de este servicio.
 
 ## Requisitos
 

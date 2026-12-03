@@ -1,0 +1,82 @@
+{
+  "revision_fuentes": "796ce4ed13fecac54c93d6f9c1a0119608810744",
+  "fecha": "2026-12-03",
+  "zona_horaria": "America/Lima",
+  "caso": "VF-01",
+  "resultado": "APROBADO_RECIBO_AUTOMATICO_WINDOWS",
+  "limpieza": "COMPLETADA",
+  "origen_evidencia": "Salida MySQL y captura compartidas por el responsable; no acceso remoto al MySQL del usuario.",
+  "suministro": "13100390",
+  "recibo_demo": {
+    "numero": "DEMO-AUTO-202609-13100390",
+    "periodo": "2026-09-01",
+    "tabla_insertada": "nivora.recibos",
+    "consumo_litros": "0.000",
+    "cargo_fijo": "0.00",
+    "importe_consumo": "0.00",
+    "importe_total": "0.00",
+    "fecha_disponibilidad": "2026-12-03",
+    "fecha_vencimiento": "2026-12-10",
+    "codigo_tarifa": "DEMO-AUTO",
+    "version_tarifa": 1,
+    "filas_insertadas": 1,
+    "duplicados": 0,
+    "advertencias": 0
+  },
+  "generacion": {
+    "tipo": "RECIBO_DISPONIBLE",
+    "registrada_lima": "2026-12-03T15:27:10.599345-05:00",
+    "registrada_utc": "2026-12-03T20:27:10.599345Z",
+    "insercion_manual_aviso": false,
+    "insercion_manual_cola": false,
+    "filas_consulta_correlacionada": 1
+  },
+  "windows": {
+    "estado_cola": "ACEPTADA",
+    "intentos": 1,
+    "presentacion_visual": true,
+    "hora_mostrada": "15:27",
+    "emisor": "Nivora_wns_receptor",
+    "titulo": "Tu recibo esta disponible",
+    "texto": "Abre Nivora para consultar el detalle.",
+    "cierre_app": "Se indico cerrar con X; no se repitio la lista de procesos para el nuevo evento.",
+    "apertura_al_pulsar": "No repetida para este evento; conservada de la prueba tecnica previa."
+  },
+  "captura": {
+    "archivo_original": "image(20261203-202850).webp",
+    "library_file_id": "libfile_ea25963790348191ade25b427c1df993",
+    "sha256": "9ae7ee4f280bfaff541723c27ef8a9877b3ad97f9fdfe6ab0de066ea55be9ed8",
+    "incluida_en_repositorio": false,
+    "motivo": "El fondo contiene navegador y conversaciones; se conserva solo la referencia y la huella."
+  },
+  "limpieza_detalle": {
+    "backend": "Se indico detenerlo antes de limpiar.",
+    "recibos_borrados": 1,
+    "avisos_borrados": 1,
+    "marcas_lectura_borradas": 0,
+    "entregas_wns_borradas": 1,
+    "entregas_fcm_borradas": 1,
+    "entregas_web_push_borradas": 0,
+    "incidencia_inicial": "Tres DELETE de colas devolvieron MySQL 1046 sin base seleccionada; los otros cambios se confirmaron.",
+    "correccion": "USE nivora y DELETE acotados por suministro, tipo, periodo y fecha UTC del aviso; tres Query OK sin errores.",
+    "receptores_modificados": false,
+    "preferencias_modificadas": false
+  },
+  "recibos_nivora_tras_retirar_demo": [
+    {
+      "periodo": "2026-10-01",
+      "numero_recibo": "EA-202610-13100390"
+    },
+    {
+      "periodo": "2026-11-01",
+      "numero_recibo": "EA-202611-13100390"
+    }
+  ],
+  "limites": [
+    "El recibo se inserto como dato controlado; no acredita otra importacion desde Empresa de Agua.",
+    "El aviso visual no contiene el periodo; la correlacion usa la consulta y la coincidencia horaria.",
+    "Una entrega FCM retirada no demuestra presentacion en Android; no se obtuvo captura de este evento en Samsung.",
+    "No se repitio una alerta automatica de consumo ni se infiere de la prueba de recibo.",
+    "El caso nuevo no repitio lista de procesos ni apertura al pulsar; conservan evidencia tecnica anterior."
+  ]
+}

@@ -253,3 +253,18 @@ el APK corregido, el usuario confirmó en el Samsung que la sesión se mantiene 
 usar Atrás. El cierre posterior solo registra ese resultado en documentación; no
 requiere otro APK ni cambia el backend.
 Consulta [correccion-boton-atras.md](documentacion/correccion-boton-atras.md).
+
+## Validación final integrada
+
+La auditoría de `796ce4e` vuelve a aprobar **674 pruebas Flutter**, con análisis
+limpio y cobertura de líneas LCOV **94,54 %**. Las fuentes, pruebas y dependencias
+no cambian en esta actualización documental. La
+[matriz del sistema](../../docs/05-validacion-final/matriz-validacion-integrada.md)
+y el [balance de regresión](../../docs/05-validacion-final/revision-796ce4e.md)
+reúnen los resultados de las tres suites, la evidencia física y los límites.
+El [registro de cierre](../../docs/05-validacion-final/recorridos-pendientes.md)
+confirma la compilación Windows actual y el aviso automático de recibo visible
+el 3/12 a las 15:27 Lima. La limpieza retiró el recibo y las entregas DEMO.
+La revisión funcional acordada queda cerrada; no requiere reinstalar el APK ni
+repetir los recorridos existentes. Conserva las reservas de evidencia indicadas
+en la matriz y no se presenta como una evaluación con cinco participantes.

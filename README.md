@@ -56,7 +56,32 @@ Sus instrucciones se encuentran en
 El [backend propio de Nivora](tecnologia/nivora-backend/README.md) también
 está implementado con Java 21, Spring Boot y MySQL. Incorpora sesiones de
 consulta y administrativas, almacenamiento local, cálculos de consumo,
-tarifas, proyecciones, recibos, alertas y Web Push.
+tarifas, proyecciones, recibos, alertas y entrega por Web Push, FCM y WNS.
+
+La [aplicación Flutter](tecnologia/nivora-frontend/README.md) para Android y
+Windows ya está implementada, con las vistas de consulta y administración.
+El responsable comprobó la recepción técnica en Samsung/Windows y el recorrido
+administrativo, incluida la conservación de sesión con Atrás en el Samsung.
+
+La revisión integrada del 3 de diciembre de 2026 sobre `796ce4e` aprobó:
+
+| Componente | Regresión nueva |
+| --- | ---: |
+| Empresa de Agua | 75 pruebas |
+| Backend de Nivora | 831 pruebas |
+| Flutter | 674 pruebas; análisis limpio |
+
+La cobertura de líneas Dart incluida en LCOV es **94,54 %** (4.189/4.431).
+El [balance integrado](docs/05-validacion-final/revision-796ce4e.md) y la
+[matriz vigente RF/EQ/RC](docs/05-validacion-final/matriz-validacion-integrada.md)
+conservan el alcance de esos resultados. La evaluación propuesta con cinco
+participantes no se realizó; se registra la revisión funcional del responsable.
+El [registro de cierre](docs/05-validacion-final/recorridos-pendientes.md) confirma
+el bundle Windows actual y el [aviso automático de recibo en Windows](docs/05-validacion-final/aviso-automatico-windows-2026-12-03.md),
+visible a las 15:27 Lima y aceptado por WNS en un intento. El recibo DEMO y sus
+entregas se retiraron después. La revisión funcional acordada queda cerrada con
+las evidencias existentes y los límites expresos de usabilidad, equivalencia y
+rendimiento; no requiere repetir los recorridos ya comprobados.
 
 La [revisión del bloque 9](tecnologia/nivora-backend/documentacion/verificacion-final-backend.md)
 consolidó la regresión de 562 pruebas y la evidencia de carga con 5000
@@ -71,8 +96,10 @@ incorpora y refresca automáticamente las tarifas de los suministros registrados
 conserva los historiales ante fallos y eleva la regresión a 656 pruebas aprobadas.
 El [cierre de validación previo al frontend](tecnologia/nivora-backend/documentacion/cierre-validacion-backend.md)
 comprueba HTTPS, contratos externos, sustitución de adaptadores y escalabilidad
-controlada con ocho consultas. La regresión vigente tiene 760 pruebas del
-backend y 75 de la Empresa de Agua aprobadas. El frontend está previsto con Flutter.
+controlada con ocho consultas. Ese cierre histórico tuvo 760 pruebas del
+backend y 75 de la Empresa de Agua aprobadas, antes de implementar el frontend.
+Las mediciones de carga conservan su versión y entorno; no son una medición
+nueva del binario actual ni una certificación de un despliegue público.
 
 La base de Node.js y el boilerplate se conservan como material
 de los laboratorios iniciales.

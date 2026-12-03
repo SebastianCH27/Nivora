@@ -1,10 +1,12 @@
 # Guia de la API de Nivora
 
-La API actual incorpora [lecturas de intervalo](lecturas-intervalo.md) y
-[comparación de consumo y costos](comparacion-costos.md), ampliación sobre
-`cf2f699`. Tiene 41 operaciones de negocio y una de salud, con 104 esquemas,
-64 registros y 16 enums Java enlazados. Los detalles de consumo identifican
-`tipoMedicion` y la comparación informa cobertura, duración y tarifas.
+La API actual incorpora lecturas de intervalo, comparación de consumo/costos y
+recepción nativa Android/Windows, además de las operaciones de consulta y
+administración. El corte `796ce4e` tiene **49 operaciones de negocio y una de
+salud**, en 38 rutas, con **108 esquemas** en OpenAPI. Los detalles de consumo
+identifican `tipoMedicion` y la comparación informa cobertura, duración y tarifas.
+Las pruebas de documentación comparan el contrato con los controladores y DTO
+reales; esta actualización documental no modifica las rutas ni sus cuerpos.
 
 La documentación comenzó en el bloque 9, parte 4, sobre `4fd156a` y se
 actualiza junto con el código.
@@ -128,6 +130,14 @@ detalladas en la descripcion de cada operacion de OpenAPI.
 | PUT | `/api/v1/acceso/consulta/notificaciones/{id}/leida` | `CONSULTA` | 204 | Sin cuerpo |
 | GET | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}` | `CONSULTA` | 200 | `PreferenciaDispositivo` |
 | PUT | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}` | `CONSULTA` | 200 | `PreferenciaDispositivo` |
+| GET | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-android` | `CONSULTA` | 200 | `EstadoRecepcionAndroid` |
+| PUT | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-android` | `CONSULTA` | 204 | Sin cuerpo |
+| DELETE | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-android` | `CONSULTA` | 204 | Sin cuerpo |
+| POST | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-android/prueba` | `CONSULTA` | 204 | Sin cuerpo |
+| GET | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-windows` | `CONSULTA` | 200 | `EstadoRecepcionWindows` |
+| PUT | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-windows` | `CONSULTA` | 204 | Sin cuerpo |
+| DELETE | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-windows` | `CONSULTA` | 204 | Sin cuerpo |
+| POST | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-windows/prueba` | `CONSULTA` | 204 | Sin cuerpo |
 | GET | `/api/v1/acceso/consulta/notificaciones/web-push/clave-publica` | `CONSULTA` | 200 | `ClavePublicaVapid` |
 | PUT | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/suscripcion` | `CONSULTA` | 204 | Sin cuerpo |
 | DELETE | `/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/suscripcion` | `CONSULTA` | 204 | Sin cuerpo |
@@ -151,6 +161,10 @@ contenido puede ser `application/vnd.spring-boot.actuator.v3+json` o
 La especificacion lista los metodos explicitos de negocio; los metodos que
 el framework atienda implicitamente se evalúan segun su comportamiento HTTP.
 Los archivos de la pagina Web Push son recursos estaticos, no operaciones REST.
+
+La recepción [Android/FCM](recepcion-android.md) y [Windows/WNS](recepcion-windows.md)
+comparten el alcance del suministro y UUID de la sesión de consulta. Sus avisos
+técnicos PRUEBA no se incorporan como eventos a la bandeja de negocio.
 
 ## Paginacion
 

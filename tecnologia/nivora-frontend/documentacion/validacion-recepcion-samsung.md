@@ -81,5 +81,8 @@ y preferencia activa. No constituyen una garantía de entrega bajo cualquier
 condición. La generación automática de avisos de negocio se valida por separado;
 estas pruebas físicas no recorrieron su cola ni generaron un recibo real.
 
-La recepción nativa con el proceso de Windows cerrado continúa pendiente. No se
-midió un porcentaje de cobertura nuevo para este incremento.
+En este corte del 2 de diciembre la recepción nativa Windows seguía pendiente.
+Se confirmó posteriormente el 3 de diciembre; véase el
+[registro Windows](validacion-recepcion-windows.md). No se midió una cobertura
+nueva para aquel incremento; la medición de 796ce4e está en el
+[balance integrado](../../../docs/05-validacion-final/revision-796ce4e.md).

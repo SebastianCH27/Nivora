@@ -7,8 +7,8 @@ Clean Architecture.
 ## Documentacion de la API
 
 La [guia de la API](documentacion/api.md) centraliza autenticacion, permisos,
-formatos, paginacion, errores y el inventario de 41 operaciones de negocio
-y una consulta de salud. El contrato importable esta en
+formatos, paginacion, errores y el inventario de 49 operaciones de negocio
+y una consulta de salud (50 operaciones en 38 rutas). El contrato importable esta en
 [OpenAPI 3.1](documentacion/openapi.json).
 Los [controles de documentacion](documentacion/verificacion-documentacion-api.md)
 comparan las rutas, parametros y DTO reales con la especificacion versionada.
@@ -28,8 +28,17 @@ La [matriz RF/EQ](documentacion/matriz-requisitos-backend.md) identifica
 la cobertura del backend y las comprobaciones de interfaz pendientes.
 El [cierre sobre 890db94](documentacion/cierre-validacion-backend.md) completa
 HTTPS, contratos, sustitución de adaptadores y ampliación controlada de CPU.
-La regresión vigente tiene **760 pruebas aprobadas**; la Empresa de Agua, 75.
-Las tareas P03/P08 pertenecen a la implementación y validación del frontend.
+Ese cierre histórico tuvo **760 pruebas aprobadas**; la Empresa de Agua, 75.
+La revisión integrada de `796ce4e`, del 3 de diciembre, vuelve a aprobar **831
+pruebas del backend**, 75 del proveedor y 674 de Flutter, con análisis limpio.
+El frontend de consulta/administración ya está implementado. La
+[matriz integrada vigente](../../docs/05-validacion-final/matriz-validacion-integrada.md)
+actualiza P03/P08 y distingue los resultados físicos y sus límites.
+El [balance](../../docs/05-validacion-final/revision-796ce4e.md) conserva el alcance
+de esta regresión; las evidencias históricas anteriores mantienen su fecha.
+El [aviso automático de recibo en Windows](../../docs/05-validacion-final/aviso-automatico-windows-2026-12-03.md)
+quedó confirmado el 3/12 a las 15:27 Lima: generación desde recibo almacenado,
+cola WNS aceptada en un intento y aviso visible. El dato DEMO se retiró después.
 
 ## Servicios del entorno local
 
