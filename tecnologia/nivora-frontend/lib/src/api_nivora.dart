@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'modelos_recepcion_android.dart';
 import 'modelos_costos.dart';
 import 'modelos_proyeccion.dart';
 import 'modelos_comparacion.dart';
@@ -9,6 +10,7 @@ import 'modelos_recibos.dart';
 import 'modelos_estadisticas.dart';
 import 'modelos_notificaciones.dart';
 import 'modelos_configuracion_notificaciones.dart';
+export 'modelos_recepcion_android.dart';
 export 'modelos_configuracion_notificaciones.dart';
 export 'modelos_costos.dart';
 export 'modelos_proyeccion.dart';
@@ -190,7 +192,21 @@ abstract class ServicioNivora {
   void cerrar();
 }
 
-class ApiNivora implements ServicioNivora {
+abstract interface class ServicioRecepcionAndroid {
+  Future<EstadoRecepcionAndroid> consultarRecepcionAndroid(
+    SesionConsulta sesion,
+    String id,
+  );
+  Future<void> registrarRecepcionAndroid(
+    SesionConsulta sesion,
+    String id,
+    String token,
+  );
+  Future<void> retirarRecepcionAndroid(SesionConsulta sesion, String id);
+  Future<void> probarRecepcionAndroid(SesionConsulta sesion, String id);
+}
+
+class ApiNivora implements ServicioNivora, ServicioRecepcionAndroid {
   ApiNivora(
     this.base, {
     bool desarrollo = false,
@@ -293,6 +309,99 @@ class ApiNivora implements ServicioNivora {
     } finally {
       cliente.close(force: true);
       _clientes.remove(cliente);
+    }
+  }
+
+  String _rutaRecepcionAndroid(String id) {
+    if (!idDispositivoValido(id)) {
+      throw const FalloApi('No se pudo identificar este dispositivo.');
+    }
+    return '/notificaciones/dispositivos/$id/recepcion-android';
+  }
+
+  @override
+  Future<EstadoRecepcionAndroid> consultarRecepcionAndroid(
+    SesionConsulta sesion,
+    String id,
+  ) async {
+    try {
+      return EstadoRecepcionAndroid.desdeJson(
+        await _pedir('GET', _rutaRecepcionAndroid(id), 200, sesion: sesion),
+        id,
+      );
+    } on FormatException {
+      throw const FalloApi(
+        'No pudimos interpretar el registro de recepción Android.',
+      );
+    }
+  }
+
+  @override
+  Future<void> registrarRecepcionAndroid(
+    SesionConsulta sesion,
+    String id,
+    String token,
+  ) async {
+    if (!RegExp(r'^[A-Za-z0-9_:.\-]{20,4096}$').hasMatch(token)) {
+      throw const FalloApi('El receptor Android no es válido.');
+    }
+    try {
+      await _pedir(
+        'PUT',
+        _rutaRecepcionAndroid(id),
+        204,
+        sesion: sesion,
+        datos: {'token': token},
+      );
+    } on FalloApi catch (e) {
+      if (e.estado == 503) {
+        throw const FalloApi(
+          'La recepción Android no está disponible. Comprueba la configuración Firebase del servidor.',
+          estado: 503,
+        );
+      }
+      if (e.estado == 409) {
+        throw const FalloApi(
+          'No se pudo registrar el receptor. Comprueba la activación y que corresponde a esta instalación.',
+          estado: 409,
+        );
+      }
+      if (e.estado == 400 || e.estado == 413) {
+        throw FalloApi(
+          'El servidor no aceptó el receptor Android.',
+          estado: e.estado,
+        );
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> retirarRecepcionAndroid(SesionConsulta sesion, String id) async {
+    await _pedir('DELETE', _rutaRecepcionAndroid(id), 204, sesion: sesion);
+  }
+
+  @override
+  Future<void> probarRecepcionAndroid(SesionConsulta sesion, String id) async {
+    try {
+      await _pedir(
+        'POST',
+        '${_rutaRecepcionAndroid(id)}/prueba',
+        204,
+        sesion: sesion,
+        datos: const {},
+      );
+    } on FalloApi catch (e) {
+      final mensaje = switch (e.estado) {
+        409 => 'Comprueba el receptor y activa las notificaciones con permiso concedido.',
+        410 => 'El receptor caducó. Registra de nuevo la recepción Android.',
+        429 =>
+          'Espera ${e.reintentarEn?.inSeconds ?? 60} segundos antes de enviar otro aviso de prueba.',
+        502 => 'Firebase rechazó el aviso. Comprueba que la app y el servidor usan el mismo proyecto Firebase.',
+        503 => 'No se pudo enviar el aviso a Firebase. Comprueba la conexión y la configuración del servidor.',
+        _ => e.mensaje,
+      };
+      throw FalloApi(mensaje, estado: e.estado, reintentarEn: e.reintentarEn);
     }
   }
 

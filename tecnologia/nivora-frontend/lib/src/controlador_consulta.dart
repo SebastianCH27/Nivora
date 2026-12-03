@@ -3,12 +3,36 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'api_nivora.dart';
+import 'recepcion_android.dart';
 import 'dispositivo_notificaciones.dart';
 
 class ControladorConsulta extends ChangeNotifier {
-  ControladorConsulta(this.api, {DateTime Function()? reloj, this.dispositivo})
-    : reloj = reloj ?? DateTime.now;
+  ControladorConsulta(
+    this.api, {
+    DateTime Function()? reloj,
+    this.dispositivo,
+    this.recepcionAndroid,
+  }) : reloj = reloj ?? DateTime.now;
   final ServicioNivora api;
+  final RecepcionAndroid? recepcionAndroid;
+  EstadoRecepcionAndroid? estadoRecepcionAndroid;
+  bool ocupadaRecepcionAndroid = false;
+  String? errorRecepcionAndroid;
+  String? mensajeRecepcionAndroid;
+  bool get admiteRecepcionAndroid =>
+      recepcionAndroid != null && api is ServicioRecepcionAndroid;
+  bool get puedeRegistrarRecepcionAndroid =>
+      admiteRecepcionAndroid &&
+      !ocupadaRecepcionAndroid &&
+      !configurandoNotificaciones &&
+      !saliendo &&
+      configuracionConfirmada &&
+      preferenciaNotificaciones?.habilitadas == true &&
+      permisoDispositivo == PermisoNotificaciones.concedido;
+  bool get puedeProbarRecepcionAndroid =>
+      puedeRegistrarRecepcionAndroid &&
+      estadoRecepcionAndroid?.registrada == true &&
+      estadoRecepcionAndroid?.servicioDisponible == true;
   final DispositivoNotificaciones? dispositivo;
   PreferenciaNotificaciones? preferenciaNotificaciones;
   PermisoNotificaciones? permisoDispositivo;
@@ -108,6 +132,9 @@ class ControladorConsulta extends ChangeNotifier {
       await actualizar();
       if (!_cerrado && version == _version && sesion != null) {
         await configurarNotificaciones();
+        if (sesion != null && _configuracionVigente(version, sesion!)) {
+          await _renovarRecepcionAndroid(version, sesion!);
+        }
       }
     }
   }
@@ -315,6 +342,7 @@ class ControladorConsulta extends ChangeNotifier {
         actual == null ||
         saliendo ||
         configurandoNotificaciones ||
+        ocupadaRecepcionAndroid ||
         dispositivoActual == null) {
       return;
     }
@@ -359,6 +387,16 @@ class ControladorConsulta extends ChangeNotifier {
       if (!_configuracionVigente(version, actual)) return;
       preferenciaNotificaciones = nueva;
       configuracionConfirmada = true;
+      if (admiteRecepcionAndroid && !nueva.habilitadas) {
+        try {
+          await recepcionAndroid!.guardarLocal(actual.suministro, false);
+        } on FalloApi catch (e) {
+          if (_configuracionVigente(version, actual)) {
+            errorRecepcionAndroid = e.mensaje;
+          }
+        }
+        if (!_configuracionVigente(version, actual)) return;
+      }
       if (habilitar != null || solicitar) {
         mensajeConfiguracion = solicitar
             ? switch (permiso) {
@@ -399,7 +437,9 @@ class ControladorConsulta extends ChangeNotifier {
         dispositivo == null) {
       return;
     }
-    if (configurandoNotificaciones || _revisionPermiso != null) {
+    if (configurandoNotificaciones ||
+        ocupadaRecepcionAndroid ||
+        _revisionPermiso != null) {
       _revisarPermisoAlTerminar = true;
     } else {
       unawaited(_comprobarPermisoAlVolver());
@@ -462,7 +502,106 @@ class ControladorConsulta extends ChangeNotifier {
     }
   }
 
+  Future<void> _renovarRecepcionAndroid(
+    int version,
+    SesionConsulta actual,
+  ) async {
+    if (!admiteRecepcionAndroid || !puedeRegistrarRecepcionAndroid) return;
+    try {
+      final local = await recepcionAndroid!.habilitadaLocal(actual.suministro);
+      if (!_configuracionVigente(version, actual) || !local) return;
+      await operarRecepcionAndroid(registrar: true);
+    } on FalloApi catch (e) {
+      if (_configuracionVigente(version, actual)) {
+        errorRecepcionAndroid = e.mensaje;
+        notifyListeners();
+      }
+    }
+  }
+
+  Future<void> operarRecepcionAndroid({
+    bool registrar = false,
+    bool retirar = false,
+    bool probar = false,
+  }) async {
+    verificarVencimiento();
+    final actual = sesion;
+    final id = idDispositivo;
+    if (_cerrado ||
+        actual == null ||
+        id == null ||
+        !admiteRecepcionAndroid ||
+        saliendo ||
+        configurandoNotificaciones ||
+        ocupadaRecepcionAndroid) {
+      return;
+    }
+    if ([registrar, retirar, probar].where((opcion) => opcion).length > 1) {
+      return;
+    }
+    if (registrar && !puedeRegistrarRecepcionAndroid) return;
+    if (probar && !puedeProbarRecepcionAndroid) return;
+    final version = _version;
+    bool vigente() =>
+        _configuracionVigente(version, actual) && idDispositivo == id;
+    final servicio = api as ServicioRecepcionAndroid;
+    ocupadaRecepcionAndroid = true;
+    errorRecepcionAndroid = mensajeRecepcionAndroid = null;
+    notifyListeners();
+    try {
+      if (registrar) {
+        final token = await recepcionAndroid!.prepararToken();
+        if (!vigente() ||
+            !configuracionConfirmada ||
+            preferenciaNotificaciones?.habilitadas != true) {
+          return;
+        }
+        await servicio.registrarRecepcionAndroid(actual, id, token);
+        if (!vigente()) return;
+        await recepcionAndroid!.guardarLocal(actual.suministro, true);
+        if (!vigente()) return;
+        estadoRecepcionAndroid = null;
+        mensajeRecepcionAndroid = 'Recepción Android registrada. Comprueba un aviso nuevo en este dispositivo.';
+      } else if (probar) {
+        await servicio.probarRecepcionAndroid(actual, id);
+        if (!vigente()) return;
+        mensajeRecepcionAndroid = 'Firebase aceptó el aviso de prueba. Revisa las notificaciones del celular; la aceptación no confirma que haya aparecido en pantalla.';
+      } else if (retirar) {
+        await recepcionAndroid!.guardarLocal(actual.suministro, false);
+        if (!vigente()) return;
+        await servicio.retirarRecepcionAndroid(actual, id);
+        if (!vigente()) return;
+        estadoRecepcionAndroid = null;
+        mensajeRecepcionAndroid = 'Recepción retirada de este dispositivo y suministro. La bandeja sigue disponible.';
+      } else {
+        final estado = await servicio.consultarRecepcionAndroid(actual, id);
+        if (!vigente()) return;
+        estadoRecepcionAndroid = estado;
+      }
+    } on FalloApi catch (e) {
+      if (!vigente()) return;
+      if (e.estado == 401) {
+        _limpiar('Tu sesión terminó. Vuelve a ingresar.');
+      } else {
+        estadoRecepcionAndroid = null;
+        errorRecepcionAndroid = e.mensaje;
+      }
+    } finally {
+      if (vigente()) {
+        ocupadaRecepcionAndroid = false;
+        notifyListeners();
+        if (_revisarPermisoAlTerminar) {
+          _revisarPermisoAlTerminar = false;
+          revisarPermisoAlVolver();
+        }
+      }
+    }
+  }
+
   void _limpiarConfiguracion() {
+    estadoRecepcionAndroid = null;
+    ocupadaRecepcionAndroid = false;
+    errorRecepcionAndroid = mensajeRecepcionAndroid = null;
     preferenciaNotificaciones = null;
     permisoDispositivo = null;
     idDispositivo = null;

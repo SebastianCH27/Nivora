@@ -1,6 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'api_nivora.dart';
+import 'recepcion_android.dart';
+
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
+
 import 'dispositivo_notificaciones.dart';
 import 'controlador_consulta.dart';
 import 'formatos_consulta.dart';
@@ -16,8 +21,14 @@ const _turquesa = Color(0xFF087F8C);
 const _fondo = Color(0xFFF3F7F8);
 
 class NivoraApp extends StatefulWidget {
-  const NivoraApp({super.key, required this.api, this.dispositivo});
+  const NivoraApp({
+    super.key,
+    required this.api,
+    this.dispositivo,
+    this.recepcionAndroid,
+  });
   final DispositivoNotificaciones? dispositivo;
+  final RecepcionAndroid? recepcionAndroid;
   final ServicioNivora api;
 
   @override
@@ -32,6 +43,11 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
     super.initState();
     controlador = ControladorConsulta(
       widget.api,
+      recepcionAndroid:
+          widget.recepcionAndroid ??
+          (defaultTargetPlatform == TargetPlatform.android
+              ? const RecepcionAndroidNativa()
+              : null),
       dispositivo:
           widget.dispositivo ?? const DispositivoNotificacionesNativo(),
     );

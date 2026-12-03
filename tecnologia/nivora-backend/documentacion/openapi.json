@@ -3,7 +3,7 @@
   "info": {
     "title": "API de Nivora",
     "version": "0.0.1-SNAPSHOT",
-    "description": "Contrato documentado del backend: 41 operaciones de negocio y una de salud. Comparación de consumo y costos añadida sobre cf2f699, incluida la incorporación de intervalos. Los detalles de consumo identifican tipoMedicion y motivos de cobertura. Usa dos sesiones Bearer opacas distintas; los permisos administrativos estan indicados en x-permisos-requeridos. Las consultas del suministro obtienen su alcance de la sesion. Ejemplos ficticios; reemplazar las fechas futuras antes de ejecutar publicaciones."
+    "description": "Contrato documentado del backend: 45 operaciones de negocio y una de salud. Comparación de consumo y costos añadida sobre cf2f699, incluida la incorporación de intervalos. Los detalles de consumo identifican tipoMedicion y motivos de cobertura. Usa dos sesiones Bearer opacas distintas; los permisos administrativos estan indicados en x-permisos-requeridos. Las consultas del suministro obtienen su alcance de la sesion. Ejemplos ficticios; reemplazar las fechas futuras antes de ejecutar publicaciones."
   },
   "servers": [
     {
@@ -2705,6 +2705,297 @@
           }
         ],
         "x-java-handler": "pe.nivora.backend.tarifas.presentacion.ComparacionCostosController#comparar"
+      }
+    },
+    "/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-android": {
+      "get": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "consultarRecepcionAndroid",
+        "summary": "Consultar la recepción nativa Android",
+        "description": "Recepción nativa Android con Firebase Cloud Messaging. El suministro proviene de la sesión de consulta y el UUID de la instalación. Un token puede atender varios suministros del mismo UUID; no puede asociarse a otro UUID. La aceptación por FCM no confirma entrega visual. El alta requiere preferencia habilitada y permiso concedido. La baja funciona aunque el emisor esté deshabilitado.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "200": {
+            "description": "Estado del registro del servidor; no confirma recepción visual.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoRecepcionAndroid"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidController#consultar"
+      },
+      "put": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "registrarRecepcionAndroid",
+        "summary": "Registrar o renovar el token FCM de esta instalación",
+        "description": "Recepción nativa Android con Firebase Cloud Messaging. El suministro proviene de la sesión de consulta y el UUID de la instalación. Un token puede atender varios suministros del mismo UUID; no puede asociarse a otro UUID. La aceptación por FCM no confirma entrega visual. El alta requiere preferencia habilitada y permiso concedido. La baja funciona aunque el emisor esté deshabilitado.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operacion completada sin cuerpo.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Objeto JSON UTF-8 de hasta 4096 bytes. Rechaza campos adicionales, duplicados y contenido despues del objeto. Los tipos no se convierten implicitamente.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarRecepcionAndroidSolicitud"
+              }
+            }
+          }
+        },
+        "x-max-body-bytes": 4096,
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidController#registrar"
+      },
+      "delete": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "retirarRecepcionAndroid",
+        "summary": "Retirar la recepción nativa del suministro",
+        "description": "Recepción nativa Android con Firebase Cloud Messaging. El suministro proviene de la sesión de consulta y el UUID de la instalación. Un token puede atender varios suministros del mismo UUID; no puede asociarse a otro UUID. La aceptación por FCM no confirma entrega visual. El alta requiere preferencia habilitada y permiso concedido. La baja funciona aunque el emisor esté deshabilitado.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operacion completada sin cuerpo.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidController#retirar"
+      }
+    },
+    "/api/v1/acceso/consulta/notificaciones/dispositivos/{id}/recepcion-android/prueba": {
+      "post": {
+        "tags": [
+          "Notificaciones"
+        ],
+        "operationId": "probarRecepcionAndroid",
+        "summary": "Enviar un aviso técnico de prueba a esta instalación Android",
+        "description": "Requiere receptor vigente, preferencia activa y permiso concedido. Alcance por sesión y UUID. Cuerpo {}. Máximo un intento por receptor cada 60 segundos, incluso si el proveedor falla. Envía datos PRUEBA por el mismo emisor FCM HTTP v1, con identidad única y TTL de 60 segundos. No genera recibos, lecturas, alertas ni entradas en la bandeja. 204 confirma aceptación por FCM; no confirma presentación visual. No reintenta automáticamente.",
+        "security": [
+          {
+            "sesionConsulta": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Firebase aceptó el aviso de prueba; comprobar visualmente el celular.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "409": {
+            "$ref": "#/components/responses/409"
+          },
+          "413": {
+            "$ref": "#/components/responses/413"
+          },
+          "415": {
+            "$ref": "#/components/responses/415"
+          },
+          "503": {
+            "$ref": "#/components/responses/503"
+          },
+          "410": {
+            "description": "Token Android caducado: volver a registrar.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Firebase rechazó la solicitud. Comprobar que app y credenciales usan el mismo proyecto.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Límite de un envío por minuto. Respetar Retry-After.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              },
+              "Retry-After": {
+                "description": "Segundos hasta el próximo intento permitido.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidCanonico"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Objeto JSON UTF-8 vacío: {}. No admite destino, token ni campos adicionales.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "x-max-body-bytes": 4096,
+        "x-java-handler": "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidController#probar"
       }
     }
   },
@@ -6620,6 +6911,57 @@
         "x-java-types": [
           "pe.nivora.backend.tarifas.presentacion.ComparacionCostosController$Respuesta"
         ]
+      },
+      "EstadoRecepcionAndroid": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "idDispositivo",
+          "servicioDisponible",
+          "registrada",
+          "registradaEn"
+        ],
+        "properties": {
+          "idDispositivo": {
+            "$ref": "#/components/schemas/UuidCanonico"
+          },
+          "servicioDisponible": {
+            "type": "boolean"
+          },
+          "registrada": {
+            "type": "boolean"
+          },
+          "registradaEn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "x-java-types": [
+          "pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidController$EstadoRecepcionAndroid"
+        ]
+      },
+      "RegistrarRecepcionAndroidSolicitud": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 4096,
+            "pattern": "^[A-Za-z0-9_:.\\-]+$",
+            "writeOnly": true
+          }
+        }
       }
     }
   },

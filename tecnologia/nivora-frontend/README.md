@@ -202,3 +202,10 @@ realizarse con los servicios del entorno local. No se requiere modificar el back
 para aplicar estos archivos.
 La bandeja utiliza los scripts existentes 14, 15 y 16 del backend; si aún no se
 aplicaron en un entorno, consulta su documentación antes de probarla.
+
+## Recepción nativa Android
+
+La integración FCM y su configuración se describen en
+[recepcion-nativa.md](documentacion/recepcion-nativa.md). Requiere proyecto Firebase,
+configuración Android y la nueva migración del backend. La recepción con el proceso
+Windows cerrado permanece pendiente de su integración nativa.

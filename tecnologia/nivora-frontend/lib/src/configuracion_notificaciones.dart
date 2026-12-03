@@ -13,7 +13,8 @@ class ConfiguracionNotificaciones extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controlador;
-    final ocupada = c.configurandoNotificaciones || c.saliendo;
+    final ocupada =
+        c.configurandoNotificaciones || c.saliendo || c.ocupadaRecepcionAndroid;
     final preferencia = c.preferenciaNotificaciones;
     final concedido = c.permisoDispositivo == PermisoNotificaciones.concedido;
     final etiquetaEstado = c.configuracionConfirmada
@@ -103,10 +104,85 @@ class ConfiguracionNotificaciones extends StatelessWidget {
           ),
           if (c.mensajeConfiguracion != null)
             Semantics(liveRegion: true, child: Text(c.mensajeConfiguracion!)),
+          if (c.admiteRecepcionAndroid) ...[
+            const Divider(height: 28),
+            const Text(
+              'Recepción en este Android',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Registra este dispositivo para recibir avisos nuevos mediante Firebase, incluso con Nivora en segundo plano o cerrada normalmente. Requiere conexión y permiso del sistema.',
+            ),
+            if (c.estadoRecepcionAndroid case final estado?) ...[
+              const SizedBox(height: 8),
+              Text(
+                !estado.servicioDisponible
+                    ? 'El servidor aún no tiene habilitada la recepción Android.'
+                    : estado.registrada
+                    ? 'Receptor registrado en el servidor.'
+                    : 'No hay un receptor vigente registrado.',
+              ),
+              if (estado.registradaEn != null)
+                Text('Registro: ${fechaLima(estado.registradaEn!)}'),
+              const Text(
+                'El registro no confirma que un aviso haya aparecido en pantalla.',
+              ),
+            ],
+            if (c.ocupadaRecepcionAndroid) const LinearProgressIndicator(),
+            if (c.errorRecepcionAndroid != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(c.errorRecepcionAndroid!),
+              ),
+            if (c.mensajeRecepcionAndroid != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(c.mensajeRecepcionAndroid!),
+              ),
+            const Text(
+              'Para probar: comprueba el receptor y envía un aviso de prueba. '
+              'Luego pulsa Inicio y revisa el panel de notificaciones. Máximo un envío por minuto.',
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton(
+                  onPressed: c.puedeRegistrarRecepcionAndroid
+                      ? () => c.operarRecepcionAndroid(registrar: true)
+                      : null,
+                  child: const Text('Registrar recepción Android'),
+                ),
+                TextButton(
+                  onPressed: ocupada || c.idDispositivo == null
+                      ? null
+                      : () => c.operarRecepcionAndroid(),
+                  child: const Text('Comprobar recepción'),
+                ),
+                OutlinedButton(
+                  onPressed: c.puedeProbarRecepcionAndroid
+                      ? () => c.operarRecepcionAndroid(probar: true)
+                      : null,
+                  child: const Text('Enviar aviso de prueba'),
+                ),
+                TextButton(
+                  onPressed: ocupada || c.idDispositivo == null
+                      ? null
+                      : () => c.operarRecepcionAndroid(retirar: true),
+                  child: const Text('Retirar recepción'),
+                ),
+              ],
+            ),
+          ],
+          if (defaultTargetPlatform == TargetPlatform.windows)
+            const Text(
+              'La recepción de avisos con el proceso de Windows cerrado está pendiente de integración nativa.',
+            ),
           const SizedBox(height: 12),
           const Text(
             'La bandeja sigue disponible aunque desactives esta preferencia. '
-            'La recepción de avisos con la aplicación cerrada se incorporará en un bloque posterior.',
+            'La activación se guarda por dispositivo y suministro.',
           ),
         ],
       ),

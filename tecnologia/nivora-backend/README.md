@@ -863,3 +863,8 @@ descrito en su documentacion utiliza un progreso persistido y separado.
 - [Clean Architecture](../../docs/decisiones/ADR-002-clean-architecture.md).
 - [Actualizacion y continuidad](../../docs/decisiones/ADR-003-actualizacion-y-continuidad.md).
 - [Contratos y adaptadores](../../docs/decisiones/ADR-004-integraciones-externas.md).
+
+## Recepción nativa Android
+
+Ver [recepcion-android.md](documentacion/recepcion-android.md) para FCM, contrato,
+migración 23 y configuración. No requiere configurar el Web Push del navegador.

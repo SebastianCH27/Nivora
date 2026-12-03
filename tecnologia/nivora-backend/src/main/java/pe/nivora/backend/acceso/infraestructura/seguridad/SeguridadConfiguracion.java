@@ -25,6 +25,8 @@ public class SeguridadConfiguracion {
         return sinEstado(http.securityMatcher("/api/v1/acceso/consulta/**"))
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.POST, "/api/v1/acceso/consulta/sesiones").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-android/prueba").hasRole("CONSULTA")
+                .requestMatchers(HttpMethod.GET, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-android").hasRole("CONSULTA")
                 .requestMatchers(HttpMethod.GET, "/api/v1/acceso/consulta/sesion",
                     "/api/v1/acceso/consulta/consumo-actual",
                     "/api/v1/acceso/consulta/historial",
@@ -39,9 +41,11 @@ public class SeguridadConfiguracion {
                 .requestMatchers(HttpMethod.PUT,
                     "/api/v1/acceso/consulta/notificaciones/*/leida",
                     "/api/v1/acceso/consulta/notificaciones/dispositivos/*",
-                    "/api/v1/acceso/consulta/notificaciones/dispositivos/*/suscripcion").hasRole("CONSULTA")
+                    "/api/v1/acceso/consulta/notificaciones/dispositivos/*/suscripcion",
+                    "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-android").hasRole("CONSULTA")
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/acceso/consulta/sesion",
-                    "/api/v1/acceso/consulta/notificaciones/dispositivos/*/suscripcion").hasRole("CONSULTA")
+                    "/api/v1/acceso/consulta/notificaciones/dispositivos/*/suscripcion",
+                    "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-android").hasRole("CONSULTA")
                 .anyRequest().denyAll())
             .exceptionHandling(e -> e
                 .authenticationEntryPoint((q, r, x) -> errores.escribir(q, r, 401,

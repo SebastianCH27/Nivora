@@ -45,6 +45,28 @@ class MainActivity : FlutterActivity() {
                                 result.success(permiso())
                             }
                         }
+                        "prepararRecepcionAndroid" -> {
+                            if (com.google.firebase.FirebaseApp.getApps(this).isEmpty()) {
+                                result.error("FIREBASE_SIN_CONFIGURAR", "Falta configurar Firebase en Android.", null)
+                            } else {
+                                val receptor = com.google.firebase.messaging.FirebaseMessaging.getInstance()
+                                receptor.isAutoInitEnabled = true
+                                receptor.token.addOnCompleteListener { tarea ->
+                                    if (tarea.isSuccessful && !tarea.result.isNullOrBlank()) result.success(tarea.result)
+                                    else result.error("FCM_NO_DISPONIBLE", "No se pudo preparar la recepción Android.", null)
+                                }
+                            }
+                        }
+                        "activarRecepcionAndroid" -> {
+                            val suministro = call.argument<String>("suministro") ?: error("Suministro requerido")
+                            val habilitada = call.argument<Boolean>("habilitada") ?: error("Estado requerido")
+                            EstadoRecepcionAndroid.guardar(this, suministro, habilitada)
+                            result.success(null)
+                        }
+                        "consultarRecepcionAndroidLocal" -> {
+                            val suministro = call.argument<String>("suministro") ?: error("Suministro requerido")
+                            result.success(EstadoRecepcionAndroid.habilitada(this, suministro))
+                        }
                         "abrirAjustes" -> {
                             val intent = if (Build.VERSION.SDK_INT >= 26) {
                                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
