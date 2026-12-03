@@ -2,7 +2,8 @@
 
 Base del repositorio: `fd390b4bc782c3f0855b20689ef9c936ccc7848b`.
 Fecha del recorrido: 3 de diciembre de 2026. Horas expresadas en `America/Lima`.
-Estado de implementación: revisión 3, con cierre documental de las pruebas en Windows.
+Estado de implementación: interfaz administrativa con corrección de Atrás posterior
+al commit `6f869a9`, que contiene el cierre documental de Windows.
 La entrega incluye Flutter y el ajuste Java/OpenAPI para el DNI administrativo;
 no agrega migraciones SQL.
 
@@ -10,10 +11,11 @@ no agrega migraciones SQL.
 
 | Área | Resultado |
 | --- | --- |
-| Suite Flutter completa | 663 pruebas correctas |
+| Suite Flutter completa | 674 pruebas correctas |
 | Flutter analyze | Sin observaciones |
 | Regresión existente | 594 pruebas de consulta, configuración y recepción nativa conservadas |
 | Administración nueva | 69 pruebas: 38 de contrato/HTTP, 10 de controlador, 8 de pantalla, 6 de auditoría, 4 de DNI y 3 de Supervisión |
+| Retroceso de Android | 11 pruebas adicionales de navegación, conservación de sesión, formularios, cambio obligatorio y salida confirmada |
 | Transporte | Servidor HTTP local real, Bearer, rutas, cuerpos y estados de las 24 operaciones |
 | Sesiones | Cambio obligatorio, inactividad, 401, 403, 429, cierre y descarte de respuestas tardías |
 | Alcance | Rechazo de respuesta de otro suministro/cuenta y rutas inválidas |
@@ -65,6 +67,27 @@ La ficha final fue consultada desde la cuenta principal, que siguió disponible.
 La cuenta anterior `admin.prueba` no se usó para estas modificaciones.
 No se incorporan claves, tokens, hashes ni los DNI reales a esta documentación.
 
+## Recorrido breve confirmado en Samsung y corrección de Atrás
+
+El APK debug de `6f869a9` se compiló en el PC y se instaló mediante ADB. Las capturas
+del Samsung Galaxy S22 (SM S901U, Android 13) muestran el inicio administrativo,
+la consulta de incidencias del suministro probado y el formulario de control de
+alertas con sus textos, casilla y botones visibles. La incidencia mostrada estaba
+resuelta y conservaba su resolución de las 11:01; no es un error nuevo de la interfaz.
+
+Durante ese recorrido el usuario informó que el botón Atrás de Android salía de
+Nivora y obligaba a ingresar de nuevo. Dos pruebas reprodujeron la ausencia de
+retorno al inicio antes de la corrección, a 320 y 1200 px. La actualización añade
+navegación local para formularios/secciones y confirmación de salida desde el inicio,
+tanto en administración como en consulta. La suite completa suma **674 pruebas
+aprobadas** y el análisis queda sin observaciones en desarrollo. El usuario compiló
+el APK corregido en el PC (82,0 s) y, después de actualizar el Samsung y realizar
+la comprobación indicada, confirmó que la sesión se mantiene. Esa confirmación
+corresponde al recorrido administrativo con Atrás; no se atribuye una nueva
+comprobación física completa de todas las secciones de consulta.
+
+Detalle: [correccion-boton-atras.md](correccion-boton-atras.md).
+
 ## Datos de las publicaciones de prueba
 
 La asignación publicada para el suministro probado usa código `DEMO-ADMIN`,
@@ -98,11 +121,14 @@ Detalles: [auditoría](correccion-auditoria-administrativa.md),
   posterior aún mostraba una ejecución anterior a la solicitud; no acredita por
   sí sola una sincronización causada por ese reintento. También se observó una
   ejecución exitosa del planificador de lecturas, sin atribuirla a la acción manual.
-- La interfaz administrativa nueva todavía no se comprobó físicamente en el Samsung.
-  Las pruebas de diseño de 320 px no sustituyen esa ejecución.
+- Se confirmó el recorrido breve de acceso, consulta y visualización del formulario
+  en el Samsung y la conservación de sesión con Atrás después de actualizar el APK.
+  Ese recorrido breve no equivale a repetir todos los casos de Windows.
 - Este recorrido no es una nueva prueba de carga ni demuestra que se hayan
   ejecutado físicamente todos los casos de error, concurrencia o autorización.
   Esos casos están cubiertos en las suites en la medida indicada por sus pruebas.
-- El cierre documental no modifica código ejecutable, pruebas, configuración ni
-  dependencias respecto a la revisión 3. Copiar esta actualización sobre esa
-  revisión ya instalada no requiere compilar Flutter ni reiniciar los servicios.
+- El cierre documental que ya quedó en `6f869a9` no modificaba código. La corrección
+  posterior de Atrás sí modifica Flutter y requiere recompilar para cada plataforma
+  que se use. No cambia Java, SQL, dependencias ni el contrato de la API.
+- El cierre posterior a la confirmación del Samsung solo actualiza documentación.
+  Sobre el APK corregido ya instalado no requiere otra compilación ni reinstalación.

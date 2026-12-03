@@ -6,8 +6,14 @@ su recorrido con suministro y DNI. No se agrega registro público de administrad
 
 ## Instalar esta entrega
 
-Si ya instalaste y probaste la revisión 3, el cierre posterior solo actualiza
-documentación: copia los archivos y pasa a revisar Git, sin repetir la compilación.
+Si ya instalaste el APK corregido y comprobaste Atrás, el cierre posterior solo
+actualiza documentación: copia los archivos sin volver a compilar ni instalar.
+
+El cierre documental de la revisión 3 quedó incluido en `6f869a9`. La actualización
+posterior corrige el botón Atrás y sí requiere recompilar Flutter para la plataforma
+que se vaya a utilizar. Sobre `6f869a9` no requiere compilar ni reiniciar el backend;
+para Android se genera un APK nuevo. Consulta
+[correccion-boton-atras.md](correccion-boton-atras.md).
 Para una primera instalación, aplica también el backend indicado en
 [dni-administrativo.md](dni-administrativo.md); después compila Flutter:
 
@@ -24,7 +30,7 @@ flutter test
 flutter build windows --debug
 ```
 
-El análisis de desarrollo quedó sin observaciones y pasaron **663 pruebas**.
+El análisis de desarrollo quedó sin observaciones y pasaron **674 pruebas**.
 La revisión 3 se ejecutó en Windows y su recorrido está registrado en
 [validacion-interfaz-administracion.md](validacion-interfaz-administracion.md).
 
@@ -33,9 +39,11 @@ la respuesta de accesos para entregar el DNI completo al administrador autorizad
 la ruta y su permiso se conservan. No se agregan migraciones. La integración
 WNS/FCM de `fd390b4` y el receptor nativo del bundle Windows se conservan.
 
-Para Android se puede generar posteriormente `flutter build apk --debug` y
-reinstalar con el flujo ADB ya usado. Su interfaz necesita una comprobación física
-propia en el Samsung; las pruebas de 320 px no sustituyen esa ejecución.
+Para Android se genera `flutter build apk --debug` y se reinstala con el flujo ADB
+ya usado. El recorrido breve de administración se confirmó en el Samsung. Tras
+instalar el ajuste posterior, el usuario confirmó que Atrás mantiene la sesión.
+Las pruebas de 320 px complementan esa confirmación y no sustituyen la ejecución
+física de otros recorridos no comprobados.
 
 ## Arrancar y abrir
 
@@ -131,6 +139,17 @@ Las escrituras no se reintentan automáticamente. Si se pierde la respuesta, se
 pide consultar el estado antes de repetir. Un reintento de integración aceptado
 significa **programado**, no sincronización terminada. Los límites 429 muestran
 el plazo de espera del servidor y bloquean nuevos intentos durante ese plazo.
+
+## Botón Atrás
+
+En administración, Atrás cierra el formulario sin guardar; otro retroceso vuelve
+al inicio. Mi clave vuelve directamente al inicio, salvo si su cambio es obligatorio.
+En ese caso no se permite saltar el requisito. En el inicio se pregunta si se desea
+salir: **Seguir en Nivora** conserva la sesión; **Salir** cierra la aplicación.
+Mientras se procesa una operación administrativa, Atrás espera su resultado.
+En la consulta de suministro, Atrás vuelve a Consumo actual antes de ofrecer salir.
+El acceso administrativo sin sesión permite volver al acceso de suministro.
+No se almacenan claves ni tokens para conseguir ese comportamiento.
 
 ## Comprobación en el PC
 

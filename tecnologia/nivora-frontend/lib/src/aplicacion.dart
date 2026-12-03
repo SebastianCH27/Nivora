@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'api_nivora.dart';
 import 'controlador_administracion.dart';
 import 'pantalla_administracion.dart';
+import 'navegacion_retroceso.dart';
 import 'recepcion_android.dart';
 import 'recepcion_windows.dart';
 
@@ -471,11 +472,19 @@ class _ResumenConsumoState extends State<ResumenConsumo> {
   _VistaConsulta vista = _VistaConsulta.actual;
   ControladorConsulta get controlador => widget.controlador;
 
+  bool retroceder() {
+    if (controlador.saliendo) return true;
+    if (vista == _VistaConsulta.actual) return false;
+    FocusScope.of(context).unfocus();
+    setState(() => vista = _VistaConsulta.actual);
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
     final sesion = controlador.sesion!;
     final consumo = controlador.consumo;
-    return Scaffold(
+    final pantalla = Scaffold(
       appBar: AppBar(
         title: const Marca(),
         backgroundColor: _fondo,
@@ -701,6 +710,7 @@ class _ResumenConsumoState extends State<ResumenConsumo> {
         ),
       ),
     );
+    return NavegacionRetroceso(retroceder: retroceder, child: pantalla);
   }
 }
 

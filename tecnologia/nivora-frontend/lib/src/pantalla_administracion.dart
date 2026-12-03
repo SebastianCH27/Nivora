@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'api_nivora.dart';
 import 'controlador_administracion.dart';
 import 'formulario_administrativo.dart';
+import 'navegacion_retroceso.dart';
 import 'vista_datos_administrativos.dart';
 
 class AccesoAdministrativo extends StatefulWidget {
@@ -40,7 +41,7 @@ class _AccesoAdministrativoState extends State<AccesoAdministrativo> {
   @override
   Widget build(BuildContext context) {
     final c = widget.controlador;
-    return Scaffold(
+    final pantalla = Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -151,6 +152,13 @@ class _AccesoAdministrativoState extends State<AccesoAdministrativo> {
         ),
       ),
     );
+    return NavegacionRetroceso(
+      retroceder: () {
+        if (!c.bloqueado) widget.volver();
+        return true;
+      },
+      child: pantalla,
+    );
   }
 }
 
@@ -235,6 +243,25 @@ class _PanelAdministracionState extends State<PanelAdministracion> {
     codigo.dispose();
     revision.dispose();
     super.dispose();
+  }
+
+  bool retroceder() {
+    // Un cambio ya enviado conserva su formulario hasta recibir el resultado.
+    if (c.ocupado || c.saliendo) return true;
+    if (c.sesion!.cambioClaveRequerido) return false;
+    if (formulario != null || modulo != 'inicio') {
+      FocusScope.of(context).unfocus();
+      setState(() {
+        if (formulario == null || modulo == 'clave') modulo = 'inicio';
+        formulario = null;
+        tituloFormulario = '';
+        iniciales = {};
+        revisionFormulario = null;
+        errorLocal = null;
+      });
+      return true;
+    }
+    return false;
   }
 
   bool pertenece(SolicitudAdministrativa? q) =>
@@ -682,7 +709,7 @@ class _PanelAdministracionState extends State<PanelAdministracion> {
         ],
       ),
     );
-    return Scaffold(
+    final pantalla = Scaffold(
       appBar: AppBar(
         title: const Text(
           'Nivora · Administración',
@@ -735,6 +762,7 @@ class _PanelAdministracionState extends State<PanelAdministracion> {
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: DropdownButtonFormField<String>(
+                    key: ValueKey('modulo-$modulo'),
                     initialValue: modulo,
                     isExpanded: true,
                     decoration: const InputDecoration(
@@ -758,5 +786,6 @@ class _PanelAdministracionState extends State<PanelAdministracion> {
         ),
       ),
     );
+    return NavegacionRetroceso(retroceder: retroceder, child: pantalla);
   }
 }

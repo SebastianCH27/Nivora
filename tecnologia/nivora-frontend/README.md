@@ -242,5 +242,14 @@ activos. Consulta [la corrección de incidencias](documentacion/correccion-consu
 El cierre documental del 3 de diciembre registra las pruebas de tarifas,
 calendario, alertas y ciclo de la cuenta administrativa de prueba en Windows.
 Sobre la revisión 3 ya instalada solo se copian los documentos; no requiere
-recompilación ni reinicio de servicios. La interfaz administrativa nueva sigue
-pendiente de comprobación física en Android.
+recompilación ni reinicio de servicios. Ese cierre quedó incluido en `6f869a9`.
+
+El recorrido breve posterior en el Samsung SM S901U confirmó acceso administrativo,
+consulta de incidencias y visualización del formulario de alertas. Se detectó que
+Atrás salía de la aplicación. La corrección posterior conserva la sesión al volver
+entre secciones y pide confirmación antes de salir desde el inicio. Son **674
+pruebas** aprobadas en desarrollo y análisis limpio. Después de compilar e instalar
+el APK corregido, el usuario confirmó en el Samsung que la sesión se mantiene al
+usar Atrás. El cierre posterior solo registra ese resultado en documentación; no
+requiere otro APK ni cambia el backend.
+Consulta [correccion-boton-atras.md](documentacion/correccion-boton-atras.md).
