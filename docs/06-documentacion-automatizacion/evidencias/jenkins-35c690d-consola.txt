@@ -1,0 +1,28 @@
+02:43 +669: C:/ProgramData/Jenkins/.jenkins/workspace/Nivora-verificacion/tecnologia/nivora-frontend/test/recibos_widget_test.dart: letra ampliada y referencias largas caben en un celular estrecho
+02:46 +670: loading C:/ProgramData/Jenkins/.jenkins/workspace/Nivora-verificacion/tecnologia/nivora-frontend/test/widget_test.dart
+02:49 +670: C:/ProgramData/Jenkins/.jenkins/workspace/Nivora-verificacion/tecnologia/nivora-frontend/test/widget_test.dart: valida ambos campos antes de consultar el backend
+02:51 +671: C:/ProgramData/Jenkins/.jenkins/workspace/Nivora-verificacion/tecnologia/nivora-frontend/test/widget_test.dart: acceso real del formulario, consumo parcial y cierre de sesión
+02:52 +672: C:/ProgramData/Jenkins/.jenkins/workspace/Nivora-verificacion/tecnologia/nivora-frontend/test/widget_test.dart: se adapta a 320 px sin desbordamientos
+02:52 +673: C:/ProgramData/Jenkins/.jenkins/workspace/Nivora-verificacion/tecnologia/nivora-frontend/test/widget_test.dart: se adapta a 1200 px sin desbordamientos
+02:55 +674: All tests passed!
+Verificacion terminada correctamente.
+Resumen: C:\ProgramData\Jenkins\.jenkins\workspace\Nivora-verificacion\tecnologia\resultados\verificacion\resumen.json
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+Grabando resultados de tests
+[Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+Guardando archivos
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

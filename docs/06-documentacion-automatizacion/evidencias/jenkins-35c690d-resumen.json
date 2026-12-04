@@ -1,0 +1,25 @@
+{
+  "esquema": 1,
+  "inicio_utc": "2026-12-04T00:15:13.1350682Z",
+  "fin_utc": "2026-12-04T00:26:57.3299180Z",
+  "componente": "Todo",
+  "solo_comprobar": false,
+  "estado": "APROBADO",
+  "revision_git": "35c690d65f9a5853d9e893321545411445283517",
+  "pasos": [
+    {"nombre": "Java disponible (usar JDK 21)", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "Compilador Java disponible", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "Flutter disponible (Dart 3.14)", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "empresa-agua clean verify", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "nivora-backend clean verify", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "Flutter dependencias bloqueadas", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "Flutter analyze", "estado": "APROBADO", "codigo": 0},
+    {"nombre": "Flutter test con cobertura", "estado": "APROBADO", "codigo": 0}
+  ],
+  "pruebas_java": {
+    "empresa-agua": {"pruebas": 75, "fallos": 0, "errores": 0, "omitidas": 0, "clases": 7},
+    "nivora-backend": {"pruebas": 831, "fallos": 0, "errores": 0, "omitidas": 0, "clases": 47}
+  },
+  "cobertura_dart": {"archivos": 31, "lineas": 4431, "cubiertas": 4191, "porcentaje": 94.58},
+  "alcance": "Verificacion tecnica; no inicia servicios ni prueba recepcion fisica o distribucion."
+}

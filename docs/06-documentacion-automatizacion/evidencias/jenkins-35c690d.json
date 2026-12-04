@@ -1,0 +1,112 @@
+{
+  "esquema": 1,
+  "bloque": "4. Documentacion y automatizacion",
+  "estado": "CERRADO_CON_EVIDENCIA_JENKINS",
+  "fecha_lima": "2026-12-03",
+  "zona_horaria": "America/Lima",
+  "revision_verificada": "35c690d65f9a5853d9e893321545411445283517",
+  "procedencia": "Consola y resumen de la ejecucion #1 compartidos por el responsable; no acceso remoto a su localhost.",
+  "jenkins": {
+    "version": "2.568.1",
+    "trabajo": "Nivora-verificacion",
+    "ejecucion": 1,
+    "resultado": "SUCCESS",
+    "inicio": "Manual",
+    "nodo": "Integrado (principal)",
+    "etiqueta": "windows",
+    "ejecutores": 1,
+    "servicio_windows": "Jenkins",
+    "cuenta_servicio": "LocalSystem",
+    "repositorio": "https://github.com/SebastianCH27/Nivora.git",
+    "rama": "*/main",
+    "script_path": "Jenkinsfile",
+    "workspace": "C:\\ProgramData\\Jenkins\\.jenkins\\workspace\\Nivora-verificacion",
+    "generar_apk": false,
+    "generar_windows": false,
+    "seguimiento_scm_configurado": false,
+    "junit": "Pruebas Java; Flutter consta en consola y en el paso aprobado.",
+    "archivo_artefactos": "La consola confirma archiveArtifacts; el resumen y LCOV se conservan en Jenkins segun su retencion.",
+    "aviso_checks_api": "No suitable checks publisher found.; la construccion termino con SUCCESS; no acredita checks publicados en GitHub."
+  },
+  "versiones_observadas": {
+    "git": "2.52.0.windows.1",
+    "java": "21.0.11",
+    "javac": "21.0.11",
+    "flutter": "3.50.0 stable",
+    "dart": "3.14.0",
+    "framework": "ab2912035e",
+    "devtools": "2.61.0"
+  },
+  "resultado_orquestador": "APROBADO",
+  "inicio_utc": "2026-12-04T00:15:13.1350682Z",
+  "fin_utc": "2026-12-04T00:26:57.3299180Z",
+  "inicio_lima": "2026-12-03T19:15:13-05:00",
+  "fin_lima": "2026-12-03T19:26:57-05:00",
+  "duracion_orquestador_segundos_aproximada": 704.195,
+  "duracion_jenkins_completa": null,
+  "pasos_aprobados": 8,
+  "empresa": {
+    "pruebas": 75,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "clases": 7
+  },
+  "backend": {
+    "pruebas": 831,
+    "fallos": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "clases": 47
+  },
+  "flutter": {
+    "pruebas": 674,
+    "resultado_consola": "All tests passed!",
+    "analyze_codigo_salida": 0,
+    "dependencias_bloqueadas_codigo_salida": 0,
+    "fuente_contador": "jenkins-35c690d-consola.txt"
+  },
+  "total_pruebas": 1580,
+  "cobertura_dart": {
+    "archivos": 31,
+    "lineas": 4431,
+    "cubiertas": 4191,
+    "porcentaje": 94.58,
+    "sin_cubrir": 240,
+    "fuente": "Resumen del orquestador; LCOV completo permanece como artefacto en Jenkins."
+  },
+  "historia_cobertura": {
+    "revision": "796ce4e",
+    "lineas": 4431,
+    "cubiertas": 4189,
+    "porcentaje": 94.54,
+    "registro_conservado": "../../05-validacion-final/evidencias/regresion-796ce4e.json",
+    "observacion": "Dos lineas cubiertas adicionales en Windows; no se atribuye la diferencia a un cambio de codigo de produccion."
+  },
+  "alcance": {
+    "verificacion_tecnica": true,
+    "recorridos_fisicos_repetidos": false,
+    "nueva_prueba_carga": false,
+    "nueva_evaluacion_cinco_participantes": false,
+    "distribucion_validada": false,
+    "firma_instaladores": false,
+    "diseno_final": false,
+    "credenciales_secretos_incorporados": false
+  },
+  "siguientes_bloques_separados": [
+    "5. Distribucion",
+    "6. Diseno final: logo, icono definitivo y presentacion general"
+  ],
+  "copias_evidencia": [
+    {
+      "ruta": "jenkins-35c690d-resumen.json",
+      "descripcion": "Transcripcion JSON del mensaje del responsable; valores conservados, formato normalizado.",
+      "sha256_copia_normalizada": "a20c61d5521cdd2f1a588150e60630249286f986126a67e95bef7518862be67a"
+    },
+    {
+      "ruta": "jenkins-35c690d-consola.txt",
+      "descripcion": "Fragmento final compartido por el responsable; no es la consola completa.",
+      "sha256_copia_normalizada": "1da3f4fc1e502bc9c4e388e661687bef124b24c556a8eaaecea2ac9088ce676f"
+    }
+  ]
+}

@@ -65,12 +65,15 @@ conserva sus carpetas habituales. Firma e instaladores son del bloque posterior.
 
 ## Jenkins en Windows
 
-El [Jenkinsfile](../../Jenkinsfile) está preparado; su primera construcción real
-en el equipo del responsable permanece pendiente de registrar.
+El [Jenkinsfile](../../Jenkinsfile) se comprobó en el equipo del responsable:
+**Nivora-verificacion #1**, revisión `35c690d`, terminó con **SUCCESS** el
+3 de diciembre de 2026. El [registro de cierre](cierre-jenkins-35c690d.md)
+conserva los resultados y su alcance. La configuración utilizada fue:
 
 1. Mantener la instalación existente de Jenkins, puerto 8080. Requiere los
    plugins **Pipeline**, **Git** y **JUnit** y sus componentes habituales.
 2. Asignar la etiqueta `windows` al nodo Windows que ejecutará el trabajo.
+   En el equipo del responsable se configuró un ejecutor.
    Debe estar activo y tener ejecutor disponible. Su usuario necesita Git,
    JDK 21 y Flutter en PATH; para builds opcionales, Android SDK y/o Visual
    Studio C++. Windows PowerShell 5.1 basta.
@@ -90,6 +93,31 @@ Usa el mismo script que la CMD. Los booleanos se leen como variables de proceso;
 no interpola texto libre dentro de comandos. Las pruebas controladas no necesitan
 contraseñas MySQL, token de identidad ni secretos FCM/WNS; no registrarlos en
 este trabajo. El usuario/PATH de Jenkins puede diferir del de la CMD personal.
+
+### Configuración del nodo del responsable
+
+Jenkins 2.568.1 se ejecutó como servicio Windows con cuenta LocalSystem.
+En las propiedades del nodo se configuraron estas variables con las rutas
+existentes del equipo, sin comillas en sus valores:
+
+| Nombre | Valor utilizado |
+| --- | --- |
+| `JAVA_HOME` | `C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot` |
+| `PATH+NIVORA` | `C:\Program Files\Git\cmd;C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin;C:\Users\HP\develop\flutter\bin` |
+| `GIT_CONFIG_COUNT` | `1` |
+| `GIT_CONFIG_KEY_0` | `safe.directory` |
+| `GIT_CONFIG_VALUE_0` | `C:/Users/HP/develop/flutter` |
+
+`PATH+NIVORA` añade las rutas al PATH heredado. La excepción Git se limita
+al SDK Flutter compartido con el servicio. En otro equipo se ajustan las
+rutas a su instalación real. La etiqueta se introduce literalmente como
+`windows`, aunque la traducción del navegador pueda mostrar «ventanas».
+
+Para ejecutar este trabajo basta Jenkins activo y acceso a las dependencias
+de construcción. No se necesitan los servicios de MySQL, Empresa o backend.
+El primer lanzamiento se hizo desde **Construir ahora** y su progreso se
+revisó en **#1 → Salida de consola**.
+
 
 El job evita ejecuciones simultáneas del mismo trabajo, limita la duración a
 60 minutos y conserva diez construcciones. Esperar un nodo `windows` no equivale
@@ -120,11 +148,24 @@ del ejecutado en Windows.
 
 ## Cierre del punto 4
 
-Conservar la preparación real y una construcción Jenkins completa con commit,
-estado, contadores Java, análisis/pruebas Flutter y cobertura. Mientras no se
-ejecute, registrar **preparado, pendiente de comprobar**, no un `SUCCESS` ficticio.
-Los builds opcionales se acreditan solo cuando se eligen y terminan; no son una
-instalación de distribución. No se repiten los recorridos físicos de validación.
+La construcción real #1 aprobó los dos `clean verify` Java, las dependencias
+Flutter con lockfile, el análisis y las pruebas con cobertura. Resultado:
+**75 Empresa + 831 backend + 674 Flutter = 1.580 pruebas**, cobertura Dart
+**94,58 %** (4.191/4.431), estado del orquestador **APROBADO** y Jenkins
+**SUCCESS**. Queda cerrado el punto 4 con el
+[informe de ejecución](cierre-jenkins-35c690d.md),
+[resumen aportado](evidencias/jenkins-35c690d-resumen.json) y
+[fragmento final de consola](evidencias/jenkins-35c690d-consola.txt).
+
+El resumen y LCOV completos quedan como artefactos de esa construcción en
+Jenkins, sujetos a la retención configurada. La copia JSON de este repositorio
+conserva los valores aportados con formato normalizado; la consola guardada
+es un extracto. Las cifras anteriores permanecen como evidencia histórica.
+
+Los builds Flutter opcionales estaban desactivados. La distribución, firma
+y los instaladores corresponden al **punto 5**. El logo y el icono definitivos
+y la presentación general corresponden al **punto 6, diseño final**.
+No se repiten recorridos físicos para registrar este cierre documental.
 
 Referencias oficiales: [Pipeline declarativo](https://www.jenkins.io/doc/book/pipeline/syntax/),
 [Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/),

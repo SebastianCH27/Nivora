@@ -54,11 +54,6 @@
     "total": 1580,
     "referencia": "../../05-validacion-final/evidencias/regresion-796ce4e.json"
   },
-  "pendiente": [
-    "Preparacion real mediante -SoloComprobar en Windows.",
-    "Guardar los archivos en Git por el responsable para que Jenkins obtenga el Jenkinsfile.",
-    "Configurar nodo etiquetado windows y ejecutar un trabajo completo; conservar resultados reales."
-  ],
   "siguientes_bloques_separados": [
     "5. Distribucion",
     "6. Diseno final: logo, icono definitivo y presentacion general"
@@ -67,5 +62,35 @@
     "Jenkinsfile": "10767a27619abf1c6ee93dce65ec6ff361239fcec7ed1c7ef5ab4096a9b514e0",
     "tecnologia/herramientas/VerificarProyecto.ps1": "92150611eac9ec433b1c888a0776dc19eeed5e22d37c95347d37ca43be46d89e",
     "tecnologia/herramientas/pruebas/VerificarProyecto.Tests.ps1": "7010ebebf73986dc49085487cf5bdc6900eaf73ddfa3ebeaef1809b6e5fce1d6"
+  },
+  "naturaleza_registro": "Historico del primer corte; el estado pendiente corresponde a la preparacion, anterior a Jenkins #1.",
+  "pendiente_en_el_corte": [
+    "Preparacion real mediante -SoloComprobar en Windows.",
+    "Guardar los archivos en Git por el responsable para que Jenkins obtenga el Jenkinsfile.",
+    "Configurar nodo etiquetado windows y ejecutar un trabajo completo; conservar resultados reales."
+  ],
+  "preparacion_windows": {
+    "estado": "PREPARACION_COMPROBADA",
+    "fuente": "Salida real compartida por el responsable antes de Jenkins #1",
+    "java": "Temurin OpenJDK 21.0.11+10-LTS",
+    "javac": "21.0.11",
+    "flutter": "3.50.0 stable",
+    "framework_revision": "ab2912035e",
+    "dart": "3.14.0",
+    "devtools": "2.61.0",
+    "comando": "VerificarProyecto.ps1 -SoloComprobar",
+    "pruebas_ejecutadas": false,
+    "compilaciones_ejecutadas": false,
+    "observacion": "Caracteres Unicode de Flutter mal representados en la consola; no impidieron completar el control."
+  },
+  "cierre_posterior": {
+    "fecha_lima": "2026-12-03",
+    "estado": "CERRADO_CON_EVIDENCIA_JENKINS",
+    "revision": "35c690d65f9a5853d9e893321545411445283517",
+    "trabajo": "Nivora-verificacion",
+    "ejecucion": 1,
+    "resultado": "SUCCESS",
+    "referencia": "jenkins-35c690d.json",
+    "informe": "../cierre-jenkins-35c690d.md"
   }
 }

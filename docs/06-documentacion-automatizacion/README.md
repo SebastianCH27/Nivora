@@ -1,13 +1,15 @@
 # Punto 4: documentación y automatización
 
-Base: `3fc398f668a5237dc7ac13b977d2570994dad319`, 3 de diciembre de 2026.
+Base de preparación: `3fc398f668a5237dc7ac13b977d2570994dad319`.
+Automatización verificada: `35c690d65f9a5853d9e893321545411445283517`.
+Cierre: **3 de diciembre de 2026**, America/Lima, Jenkins **#1 SUCCESS**.
 
 | Bloque de la secuencia acordada | Estado de este corte |
 | --- | --- |
 | 1. Recepción de notificaciones | Comprobada según sus registros Android y Windows. |
 | 2. Interfaz de administración | Implementada y comprobada. |
 | 3. Validación final | Cerrada en el alcance acordado; commit `3fc398f`. |
-| 4. Documentación y automatización | Guías y automatización preparadas; ejecución real Windows/Jenkins pendiente de comprobar. |
+| 4. Documentación y automatización | Cerrado: ejecución real Jenkins #1 SUCCESS sobre `35c690d`; resultados registrados. |
 | 5. Distribución | Etapa posterior. |
 | 6. Diseño final | Etapa posterior: logo, icono definitivo y presentación general. |
 
@@ -26,22 +28,40 @@ los tres componentes.
 | [VerificarProyecto.ps1](../../tecnologia/herramientas/VerificarProyecto.ps1) | Análisis, pruebas y builds debug opcionales. |
 | [Jenkinsfile](../../Jenkinsfile) | Usa el mismo orquestador en un nodo Windows. |
 | [Pruebas de la herramienta](../../tecnologia/herramientas/pruebas/VerificarProyecto.Tests.ps1) | Flujo, errores y rechazo de informes antiguos con herramientas falsas. |
-| [Evidencia de preparación](evidencias/preparacion-3fc398f.json) | Controles ejecutados y límites de lo comprobado. |
+| [Evidencia de preparación](evidencias/preparacion-3fc398f.json) | Registro histórico del primer corte y preparación Windows. |
+| [Cierre de Jenkins](cierre-jenkins-35c690d.md) | Ejecución real #1, resultados, cobertura y alcance. |
+| [Evidencia consolidada](evidencias/jenkins-35c690d.json) | Procedencia y huellas del resumen y fragmento de consola. |
 
 ## Estado verificable
 
-Las pruebas del orquestador en Linux no sustituyen un trabajo real de Jenkins o
-una compilación Windows. La regresión funcional anterior sigue siendo 75 pruebas
-de Empresa, 831 del backend y 674 Flutter, en el [cierre de validación](../05-validacion-final/revision-796ce4e.md).
-Las herramientas falsas no acreditan otra ejecución de esas 1.580 pruebas.
+La preparación local `-SoloComprobar` pasó en Windows con Java/javac 21.0.11,
+Flutter 3.50.0 y Dart 3.14.0. Después, el responsable ejecutó el trabajo
+**Nivora-verificacion #1** en Jenkins 2.568.1 y compartió su consola y resumen.
+La ejecución terminó con **SUCCESS**, estado del orquestador **APROBADO**,
+componente **Todo**, con los ocho pasos aprobados y `solo_comprobar: false`.
 
-El punto 4 se podrá registrar como cerrado al recibir la comprobación real del
-orquestador/Jenkins en el equipo del responsable. No requiere repetir las
-pruebas manuales de cuentas, tarifas, notificaciones o navegación.
+| Resultado real Jenkins #1 | Valor |
+| --- | ---: |
+| Empresa de Agua | 75 pruebas; sin fallos, errores ni omitidas. |
+| Backend de Nivora | 831 pruebas; sin fallos, errores ni omitidas. |
+| Flutter | 674 pruebas aprobadas; análisis correcto. |
+| Total | **1.580 pruebas** |
+| Cobertura de líneas Dart | **94,58 %**, 4.191 de 4.431; 31 archivos. |
 
-Este incremento no cambia reglas de negocio, contratos HTTP, bases, dependencias,
-iconos ni recursos gráficos. Firma, instaladores y distribución siguen en su
-bloque posterior. Los builds opcionales de esta herramienta son de desarrollo.
+El [cierre de Jenkins](cierre-jenkins-35c690d.md) conserva los tiempos, entorno,
+fuentes y límites. La duración del orquestador fue aproximadamente 11 min
+44,195 s, entre las 19:15:13 y 19:26:57 del 3 de diciembre en Lima. Las
+compilaciones Flutter opcionales quedaron desactivadas.
+
+La [regresión anterior](../05-validacion-final/revision-796ce4e.md) se mantiene
+como evidencia histórica, incluida su cobertura 94,54 %. Las 17 pruebas del
+orquestador con herramientas falsas son otro control, separado de las 1.580
+pruebas reales. El punto 4 queda **cerrado**; no requiere repetir los recorridos
+manuales de cuentas, tarifas, notificaciones o navegación.
+
+Este cierre actualiza documentación y evidencias. Distribución y diseño final
+continúan en sus bloques separados. El pipeline no acredita firma,
+instaladores, nueva recepción física, carga o evaluación formal de usabilidad.
 
 ## Referencias conservadas
 

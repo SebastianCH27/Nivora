@@ -110,10 +110,16 @@ El [punto 4](docs/06-documentacion-automatizacion/README.md) reúne la
 [guía de ejecución](docs/06-documentacion-automatizacion/guia-ejecucion.md),
 el [manual de uso](docs/06-documentacion-automatizacion/manual-usuario.md)
 y la [verificación local/Jenkins](docs/06-documentacion-automatizacion/automatizacion.md).
-El orquestador comprueba los tres componentes y permite builds debug opcionales;
-su preparación tiene pruebas con herramientas falsas. La primera ejecución real
-en Windows/Jenkins permanece pendiente de registrar. Distribución y diseño final
-se mantienen como etapas posteriores y separadas.
+El orquestador comprueba los tres componentes y permite builds debug opcionales.
+La [ejecución real #1 de Jenkins en Windows](docs/06-documentacion-automatizacion/cierre-jenkins-35c690d.md)
+terminó con **SUCCESS** el 3 de diciembre de 2026 sobre `35c690d`: 75 pruebas de
+Empresa, 831 del backend y 674 Flutter, 1.580 en total, con análisis aprobado.
+La cobertura Dart de esta ejecución fue **94,58 %** (4.191/4.431); el 94,54 %
+del corte integrado anterior conserva su fecha y entorno. El punto 4 queda
+cerrado con evidencia real. Siguen **5. Distribución** y **6. Diseño final**,
+como etapas separadas; el logo, icono definitivo y presentación general
+corresponden a diseño final.
+
 
 ## Dependencias instaladas
 
