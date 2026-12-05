@@ -1,0 +1,118 @@
+{
+  "esquema": 2,
+  "inicio_utc": "2026-12-05T18:20:27.5288872Z",
+  "fin_utc": "2026-12-05T18:29:01.3341525Z",
+  "componente": "Todo",
+  "solo_comprobar": false,
+  "estado": "APROBADO",
+  "revision_git": "7776cbb6923fbb0909b20e488098dba9ddf663eb",
+  "pasos": [
+    {
+      "nombre": "Java disponible (usar JDK 21)",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Compilador Java disponible",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Flutter disponible (Dart 3.14)",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "empresa-agua clean verify",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "nivora-backend clean verify",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Flutter dependencias bloqueadas",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Flutter analyze",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Flutter test con cobertura",
+      "estado": "APROBADO",
+      "codigo": 0
+    }
+  ],
+  "pruebas_java": {
+    "empresa-agua": {
+      "pruebas": 75,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0,
+      "clases": 7
+    },
+    "nivora-backend": {
+      "pruebas": 831,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0,
+      "clases": 47
+    }
+  },
+  "cobertura_java": {
+    "empresa-agua": {
+      "clases": 67,
+      "lineas": {
+        "total": 1183,
+        "cubiertas": 519,
+        "sin_cubrir": 664,
+        "porcentaje": 43.87
+      },
+      "ramas": {
+        "total": 482,
+        "cubiertas": 184,
+        "sin_cubrir": 298,
+        "porcentaje": 38.17
+      },
+      "instrucciones": {
+        "total": 5803,
+        "cubiertas": 2563,
+        "sin_cubrir": 3240,
+        "porcentaje": 44.17
+      }
+    },
+    "nivora-backend": {
+      "clases": 464,
+      "lineas": {
+        "total": 4978,
+        "cubiertas": 4416,
+        "sin_cubrir": 562,
+        "porcentaje": 88.71
+      },
+      "ramas": {
+        "total": 2520,
+        "cubiertas": 1980,
+        "sin_cubrir": 540,
+        "porcentaje": 78.57
+      },
+      "instrucciones": {
+        "total": 32021,
+        "cubiertas": 29199,
+        "sin_cubrir": 2822,
+        "porcentaje": 91.19
+      }
+    }
+  },
+  "cobertura_dart": {
+    "archivos": 31,
+    "lineas": 4431,
+    "cubiertas": 4191,
+    "porcentaje": 94.58
+  },
+  "alcance": "Verificacion tecnica; no inicia servicios ni prueba recepcion fisica o distribucion."
+}

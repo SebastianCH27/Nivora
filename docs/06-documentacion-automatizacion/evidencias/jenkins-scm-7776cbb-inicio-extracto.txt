@@ -1,0 +1,10 @@
+Ejecutado porque se detectaron cambios en el repositorio
+Obtained Jenkinsfile from git https://github.com/SebastianCH27/Nivora.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\ProgramData\Jenkins\.jenkins\workspace\Nivora-verificacion
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 1 Hor 0 Min

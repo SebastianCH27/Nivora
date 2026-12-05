@@ -58,19 +58,20 @@ El fragmento de consola no contiene el encabezado ni toda la salida del trabajo;
 por eso este registro identifica la revisión y el trabajo sin inventar otros
 metadatos de ejecución.
 
-## Comprobación pendiente: disparo por SCM
+## Seguimiento posterior: disparo por SCM
 
 Esta ejecución manual confirma la ampliación y cargó el Jenkinsfile con
-`pollSCM('H/5 * * * *')`. Todavía falta observar una construcción iniciada por
-SCM a partir de una publicación posterior.
+`pollSCM('H/5 * * * *')`. En este corte manual todavía faltaba observar una
+construcción iniciada por SCM a partir de una publicación posterior.
 
-Publicar este registro es un cambio documental real que permite comprobar
-ese seguimiento. Mantener Jenkins y el nodo Windows activos, esperar la
-comprobación periódica y abrir la nueva ejecución. Su consola debe indicar
-una causa SCM —por ejemplo, `Started by an SCM change`— y la revisión nueva.
-Al finalizar se revisará `SUCCESS` y el resumen correspondiente.
+La publicación de este registro fue el cambio documental utilizado para
+comprobar ese seguimiento. Con Jenkins y el nodo activos, la detección SCM
+inició la ejecución de `7776cbb`, cuyo resultado y resumen se conservan
+en el registro de cierre enlazado abajo.
 
 Las compilaciones Flutter opcionales quedaron desactivadas. Se conserva el
 alcance previo de pruebas físicas, carga y usabilidad. La distribución y el
-diseño final siguen en los bloques 5 y 6. La ampliación del bloque 4 permanece
-pendiente únicamente de acreditar el disparo automático.
+diseño final siguen en los bloques 5 y 6. La publicación de este registro
+produjo `7776cbb`, cuya [ejecución automática](cierre-bloque4-7776cbb.md)
+acreditó después el disparo SCM y SUCCESS. Con esa evidencia posterior queda
+cerrada la ampliación del bloque 4.

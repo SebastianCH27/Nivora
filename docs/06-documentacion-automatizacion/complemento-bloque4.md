@@ -1,4 +1,4 @@
-# Complemento del bloque 4: tres pendientes
+# Complemento del bloque 4: tres compromisos completados
 
 Fecha: **5 de diciembre de 2026**, America/Lima. Base: `b3a0df5`.
 
@@ -6,13 +6,15 @@ El Jenkins #1 sobre `35c690d` comprobó las suites y la cobertura Dart.
 El presente complemento desarrolla los tres puntos adicionales acordados.
 La evidencia original se conserva sin atribuirle seguimiento SCM ni JaCoCo.
 La [validación Windows sobre `26eb510`](validacion-jenkins-26eb510.md) ya aprobó
-la ampliación con 1.580 pruebas. Falta observar una construcción causada por SCM.
+la ampliación con 1.580 pruebas. La
+[ejecución automática sobre `7776cbb`](cierre-bloque4-7776cbb.md) confirmó después
+el disparo SCM y terminó SUCCESS. Los tres compromisos quedan completados.
 
-| Pendiente | Cambio preparado | Comprobación que lo cierra |
+| Compromiso | Implementación | Comprobación de cierre |
 | --- | --- | --- |
 | Documentación y diagramas del stack vigente | Arquitectura, diseño interno, C4 y correspondencia de ADR actualizados a Java/Spring Boot/MySQL/Flutter. Diez fuentes PlantUML y sus PNG/SVG. | Revisión contra las rutas y tipos existentes; renderizado y revisión de imágenes/enlaces. |
-| Pruebas automáticas al publicar cambios | `pollSCM('H/5 * * * *')` en el Jenkinsfile existente. | Jenkins cargó el Jenkinsfile en la ejecución manual sobre `26eb510`. Falta confirmar una ejecución iniciada por SCM tras publicar un cambio posterior. |
-| Cobertura del backend Java | JaCoCo en ambos POM, resumen PowerShell y archivo de informes en Jenkins. | Medición local y Jenkins Windows confirmados: backend 88,73 % de líneas. La consola acredita publicación de resultados y archivo de artefactos. |
+| Pruebas automáticas al publicar cambios | `pollSCM('H/5 * * * *')` en el Jenkinsfile existente. | Jenkins cargó el Jenkinsfile sobre `26eb510`; la publicación de `7776cbb` causó una ejecución por SCM que terminó SUCCESS. |
+| Cobertura del backend Java | JaCoCo en ambos POM, resumen PowerShell y archivo de informes en Jenkins. | Medición local y manual Windows: backend 88,73 %. Ejecución automática Windows: 88,71 %. Cada medida conserva su revisión; la consola acredita publicación y archivo de resultados. |
 
 ## Aplicar la entrega
 
@@ -76,11 +78,12 @@ Varios pushes entre comprobaciones pueden reunirse en una sola construcción.
 
 El [informe de cobertura Java](cobertura-java.md) conserva la medición local
 y su entorno. La [ejecución en Jenkins Windows](validacion-jenkins-26eb510.md)
-confirma las suites y los contadores de cobertura de la ampliación. Falta
-acreditar el disparo automático para cerrar el bloque antes de
-**5. Distribución**. **6. Diseño final** conserva su alcance de logo, icono y
-presentación general.
+confirma las suites y los contadores de cobertura de la ampliación. El
+[cierre sobre `7776cbb`](cierre-bloque4-7776cbb.md) acredita además el disparo
+automático y SUCCESS. El bloque 4 queda cerrado; sigue **5. Distribución**.
+**6. Diseño final** conserva su alcance de logo, icono y presentación general.
 
 Las instrucciones anteriores describen la carga inicial, ya realizada sobre
-`26eb510`. Para probar el disparo SCM se publicará este registro documental
-y se esperará a que Jenkins detecte el cambio con el nodo disponible.
+`26eb510`. La publicación de su registro fue `7776cbb`, detectada por SCM y
+verificada automáticamente. Las instrucciones de carga y comprobación quedan
+como procedimiento reproducible; no son un pendiente adicional de este cierre.

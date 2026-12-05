@@ -143,7 +143,8 @@ el Jenkinsfile y registre el seguimiento. Mantener las opciones de APK y Windows
 desactivadas en esta comprobación. En el equipo del responsable esta carga
 ya se realizó: la [ejecución sobre `26eb510`](validacion-jenkins-26eb510.md)
 terminó SUCCESS con esquema 2, cobertura Java/Dart y 1.580 pruebas.
-La siguiente comprobación corresponde al disparo por SCM.
+La [comprobación del disparo por SCM](cierre-bloque4-7776cbb.md) también se
+completó: Jenkins detectó `7776cbb` y terminó SUCCESS sobre esa revisión.
 
 Jenkins comprueba cambios de `main` aproximadamente cada cinco minutos y lanza
 la verificación cuando detecta una revisión nueva. Requiere Jenkins y su nodo
@@ -210,3 +211,10 @@ medición local está en [cobertura Java](cobertura-java.md). Las cifras del
 Jenkins #1 permanecen asociadas a esa ejecución; no se les atribuye JaCoCo.
 
 Referencia técnica: [JaCoCo para Maven](https://www.jacoco.org/jacoco/trunk/doc/maven.html).
+
+## Cierre de la ampliación
+
+El [registro de cierre sobre `7776cbb`](cierre-bloque4-7776cbb.md) acredita el
+arranque por SCM, ocho pasos aprobados, cobertura y publicación de resultados.
+La cobertura de líneas del backend en esa ejecución fue 88,71 %, frente al
+88,73 % de la ejecución manual anterior. El bloque 4 queda cerrado.

@@ -76,7 +76,10 @@ La [validación posterior en Jenkins Windows](validacion-jenkins-26eb510.md)
 aprobó la revisión `26eb510` con los mismos contadores Java y 674 pruebas
 Flutter, 1.580 en total. El resumen Windows es una evidencia independiente;
 los XML/CSV de este documento siguen asociados a la medición local original.
-Solo queda comprobar el disparo por SCM, según el
-[complemento del bloque 4](complemento-bloque4.md).
+La [ejecución automática por SCM sobre `7776cbb`](cierre-bloque4-7776cbb.md)
+completó después la verificación con SUCCESS: 4.416/4.978 líneas del backend,
+88,71 %, y 94,58 % de Flutter. Conserva una línea cubierta menos que la
+corrida manual; se registran ambas medidas sin atribuir una causa no comprobada.
+Los tres compromisos del [bloque 4](complemento-bloque4.md) quedan completados.
 
 Referencia: [JaCoCo para Maven](https://www.jacoco.org/jacoco/trunk/doc/maven.html).

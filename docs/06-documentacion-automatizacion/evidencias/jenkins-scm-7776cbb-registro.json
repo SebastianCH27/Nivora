@@ -1,0 +1,48 @@
+{
+  "fecha_local": "2026-12-05",
+  "zona": "America/Lima",
+  "trabajo": "Nivora-verificacion",
+  "revision_verificada": "7776cbb6923fbb0909b20e488098dba9ddf663eb",
+  "modalidad": "Automatica, causada por cambios SCM.",
+  "causa_observada": "Ejecutado porque se detectaron cambios en el repositorio",
+  "resultado_jenkins": "SUCCESS",
+  "resultado_orquestador": "APROBADO",
+  "estado_bloque4": "CERRADO",
+  "procedencia": "Encabezado, fragmento final y resumen pegados por el responsable en el chat.",
+  "tratamiento": "Transcripcion UTF-8; JSON con campos y valores conservados y sangria normalizada. Se normalizo la presentacion Markdown del encabezado. No se afirma identidad de bytes con los originales Windows ni se presenta una consola completa.",
+  "inicio_utc": "2026-12-05T18:20:27.5288872Z",
+  "fin_utc": "2026-12-05T18:29:01.3341525Z",
+  "duracion_orquestador_aproximada_segundos": 513.805,
+  "pruebas_java": {
+    "empresa_agua": 75,
+    "backend": 831,
+    "total": 906
+  },
+  "flutter": {
+    "dependencias": "APROBADO",
+    "analisis": "APROBADO",
+    "pruebas_con_cobertura": "APROBADO",
+    "cantidad_de_casos_en_fragmentos_aportados": null,
+    "cobertura_lineas_porcentaje": 94.58
+  },
+  "archivos": [
+    {
+      "nombre": "jenkins-scm-7776cbb-resumen.json",
+      "sha256": "3d14c2fff501055f1dc777efe2a91bc82e06ecc578c0097582e81499aa3c5fe9"
+    },
+    {
+      "nombre": "jenkins-scm-7776cbb-inicio-extracto.txt",
+      "sha256": "8db658f9d2a992de345c1bffb1633ec1d17581425ce8470b0b64dd604210823c"
+    },
+    {
+      "nombre": "jenkins-scm-7776cbb-fin-extracto.txt",
+      "sha256": "a59c893ba572de8c3c125e42ad9ce0f2cb757bb25b16518a90f93c7934eb8454"
+    }
+  ],
+  "diferencia_frente_manual_26eb510": {
+    "backend_lineas_cubiertas": -1,
+    "backend_instrucciones_cubiertas": -1,
+    "explicacion": "Los fragmentos disponibles no identifican la linea ni establecen la causa; se conservan los resultados de ambas ejecuciones."
+  },
+  "alcance": "Documentacion vigente, disparo SCM comprobado y verificacion completa con cobertura y archivo de resultados. Distribucion y diseno final son etapas posteriores."
+}

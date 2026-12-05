@@ -1,21 +1,23 @@
 # Punto 4: documentación y automatización
 
 Base de preparación: `3fc398f668a5237dc7ac13b977d2570994dad319`.
-Automatización verificada: `35c690d65f9a5853d9e893321545411445283517`.
+Automatización inicial verificada: `35c690d65f9a5853d9e893321545411445283517`.
+Cierre vigente por SCM: `7776cbb6923fbb0909b20e488098dba9ddf663eb`, SUCCESS.
 Cierre inicial: **3 de diciembre de 2026**, America/Lima, Jenkins **#1 SUCCESS**.
 
 Actualización del 5 de diciembre: los tres pendientes adicionales se
 implementaron y la [ejecución Jenkins Windows sobre `26eb510`](validacion-jenkins-26eb510.md)
 aprobó 1.580 pruebas, cobertura Java y Dart y publicación de resultados.
-La ejecución inicial se conserva como antecedente. Queda acreditar una
-construcción causada por SCM al publicar un cambio posterior.
+La ejecución inicial se conserva como antecedente. El
+[cierre sobre `7776cbb`](cierre-bloque4-7776cbb.md) acredita la ejecución
+automática causada por SCM y terminada en SUCCESS. El bloque 4 queda cerrado.
 
 | Bloque de la secuencia acordada | Estado de este corte |
 | --- | --- |
 | 1. Recepción de notificaciones | Comprobada según sus registros Android y Windows. |
 | 2. Interfaz de administración | Implementada y comprobada. |
 | 3. Validación final | Cerrada en el alcance acordado; commit `3fc398f`. |
-| 4. Documentación y automatización | Documentación vigente y cobertura confirmadas; Jenkins Windows sobre `26eb510` terminó SUCCESS. Pendiente observar el disparo automático por SCM. |
+| 4. Documentación y automatización | Cerrado: documentación vigente, cobertura Java/Dart y disparo automático SCM comprobado sobre `7776cbb`, con resultado SUCCESS. |
 | 5. Distribución | Etapa posterior. |
 | 6. Diseño final | Etapa posterior: logo, icono definitivo y presentación general. |
 
@@ -90,6 +92,10 @@ de Empresa de Agua**. La cobertura de líneas del backend fue **88,73 %**
 (4.417/4.978). Los [resultados y ajustes del entorno](cobertura-java.md) quedan
 registrados. La [ampliación también pasó en Jenkins Windows](validacion-jenkins-26eb510.md),
 con los mismos contadores de cobertura y 1.580 pruebas de los tres componentes.
-Falta acreditar el disparo automático por SCM.
+La [comprobación automática sobre `7776cbb`](cierre-bloque4-7776cbb.md)
+también terminó SUCCESS. Su cobertura del backend fue 88,71 %; la corrida
+manual conserva el 88,73 % indicado arriba.
 
 - [Validación vigente en Jenkins Windows](validacion-jenkins-26eb510.md).
+
+- [Cierre vigente: ejecución automática por SCM](cierre-bloque4-7776cbb.md).

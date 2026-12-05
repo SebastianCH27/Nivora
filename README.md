@@ -127,8 +127,11 @@ actualiza los diagramas al código Java/Flutter, añade seguimiento SCM y mide
 cobertura Java con JaCoCo. La
 [ejecución Windows sobre `26eb510`](docs/06-documentacion-automatizacion/validacion-jenkins-26eb510.md)
 aprobó 1.580 pruebas el 5 de diciembre: 88,73 % de cobertura del backend
-y 94,58 % de Flutter. Queda comprobar una ejecución iniciada automáticamente
-por SCM al publicar el siguiente cambio. Siguen **5. Distribución** y **6. Diseño final**,
+y 94,58 % de Flutter. El
+[cierre del bloque 4](docs/06-documentacion-automatizacion/cierre-bloque4-7776cbb.md)
+confirma el disparo por SCM y SUCCESS sobre `7776cbb`, con 88,71 % de líneas
+del backend en esa ejecución automática y 94,58 % de Flutter. Los resultados
+manuales conservan su propia evidencia. Siguen **5. Distribución** y **6. Diseño final**,
 como etapas separadas; el logo, icono definitivo y presentación general
 corresponden a diseño final.
 
