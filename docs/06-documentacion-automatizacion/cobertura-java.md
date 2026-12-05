@@ -72,7 +72,11 @@ La cobertura de líneas Java y la de líneas Dart son medidas distintas y
 no se suman ni se promedian. No se impone un umbral de aprobación que no se
 haya acordado; ejecutar código no acredita ausencia de errores.
 
-La comprobación pendiente en Jenkins se describe en el
+La [validación posterior en Jenkins Windows](validacion-jenkins-26eb510.md)
+aprobó la revisión `26eb510` con los mismos contadores Java y 674 pruebas
+Flutter, 1.580 en total. El resumen Windows es una evidencia independiente;
+los XML/CSV de este documento siguen asociados a la medición local original.
+Solo queda comprobar el disparo por SCM, según el
 [complemento del bloque 4](complemento-bloque4.md).
 
 Referencia: [JaCoCo para Maven](https://www.jacoco.org/jacoco/trunk/doc/maven.html).

@@ -1,0 +1,32 @@
+{
+  "fecha_local": "2026-12-05",
+  "zona": "America/Lima",
+  "trabajo": "Nivora-verificacion",
+  "revision_verificada": "26eb51045a5de6b1edfa96cb6be0287f6ed14aae",
+  "modalidad": "Manual, iniciada por el responsable desde la interfaz Jenkins.",
+  "resultado_jenkins": "SUCCESS",
+  "resultado_orquestador": "APROBADO",
+  "procedencia": "Resumen y fragmento final de consola pegados por el responsable en el chat.",
+  "tratamiento": "Transcripcion UTF-8 del JSON, conservando campos y valores y normalizando sangria; no se afirma identidad de bytes con el original Windows. La consola es un extracto, no un registro completo.",
+  "inicio_utc": "2026-12-05T17:56:47.0316337Z",
+  "fin_utc": "2026-12-05T18:06:44.9803636Z",
+  "duracion_orquestador_aproximada_segundos": 597.949,
+  "pruebas": {
+    "empresa_agua": 75,
+    "backend": 831,
+    "flutter": 674,
+    "total": 1580
+  },
+  "archivos": [
+    {
+      "nombre": "jenkins-26eb510-resumen.json",
+      "sha256": "892dd04447b707a7c78e21e9f065b0a1e69c8e1cff2279ea4d87e7b769473665"
+    },
+    {
+      "nombre": "jenkins-26eb510-consola-extracto.txt",
+      "sha256": "f9d7e1b1b47e43736ee0e262209f393717ebf517aeb280b41cacfd9e7a86223d"
+    }
+  ],
+  "alcance": "Verificacion completa, analisis Flutter, cobertura Java/Dart y publicacion de resultados. Builds Flutter opcionales desactivados.",
+  "pendiente": "Observar una ejecucion causada por SCM al publicar un cambio posterior; este registro manual no acredita ese disparo."
+}

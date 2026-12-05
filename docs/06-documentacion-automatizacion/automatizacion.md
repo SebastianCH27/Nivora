@@ -140,7 +140,10 @@ de informes tras un fallo no transforma el trabajo en correcto.
 El Jenkinsfile añade `triggers { pollSCM('H/5 * * * *') }`. Tras publicar
 esta entrega, ejecutar una vez **Construir ahora** para que el trabajo cargue
 el Jenkinsfile y registre el seguimiento. Mantener las opciones de APK y Windows
-desactivadas en esta comprobación.
+desactivadas en esta comprobación. En el equipo del responsable esta carga
+ya se realizó: la [ejecución sobre `26eb510`](validacion-jenkins-26eb510.md)
+terminó SUCCESS con esquema 2, cobertura Java/Dart y 1.580 pruebas.
+La siguiente comprobación corresponde al disparo por SCM.
 
 Jenkins comprueba cambios de `main` aproximadamente cada cinco minutos y lanza
 la verificación cuando detecta una revisión nueva. Requiere Jenkins y su nodo

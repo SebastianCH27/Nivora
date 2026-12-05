@@ -124,8 +124,11 @@ La cobertura Dart de esta ejecución fue **94,58 %** (4.191/4.431); el 94,54 %
 del corte integrado anterior conserva su fecha y entorno. La ejecución inicial quedó registrada con evidencia real. El
 [complemento del bloque 4](docs/06-documentacion-automatizacion/complemento-bloque4.md)
 actualiza los diagramas al código Java/Flutter, añade seguimiento SCM y mide
-cobertura Java con JaCoCo. Su activación en Jenkins se comprueba después de
-aplicar la entrega. Siguen **5. Distribución** y **6. Diseño final**,
+cobertura Java con JaCoCo. La
+[ejecución Windows sobre `26eb510`](docs/06-documentacion-automatizacion/validacion-jenkins-26eb510.md)
+aprobó 1.580 pruebas el 5 de diciembre: 88,73 % de cobertura del backend
+y 94,58 % de Flutter. Queda comprobar una ejecución iniciada automáticamente
+por SCM al publicar el siguiente cambio. Siguen **5. Distribución** y **6. Diseño final**,
 como etapas separadas; el logo, icono definitivo y presentación general
 corresponden a diseño final.
 
