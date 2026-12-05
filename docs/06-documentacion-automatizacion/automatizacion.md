@@ -42,11 +42,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tecnologia\herramientas\Veri
 
 Ejecución consecutiva para reducir memoria. Ante un comando fallido se detiene,
 conserva su código y sale con código 1. `APROBADO` requiere completar todo lo
-elegido. El JSON registra pasos, versión Git disponible, totales Surefire y LCOV.
+elegido. El JSON (esquema 2) registra pasos, versión Git disponible, totales Surefire,
+`cobertura_java` de JaCoCo y `cobertura_dart` de LCOV.
 La versión Git es el commit base; no acredita ausencia de modificaciones locales.
 
 Antes de cada suite retira sus informes regenerables. Si Maven no produce XML
-nuevo o Flutter no produce LCOV válido, no aprueba reutilizando archivos antiguos.
+nuevo, falta JaCoCo o Flutter no produce LCOV válido, no aprueba reutilizando
+archivos antiguos. También retira `target/site/jacoco` y `target/jacoco.exec`
+antes de cada verificación Java. JaCoCo produce HTML, XML y CSV durante
+`verify`; no se excluyen paquetes de producción para elevar el porcentaje.
 No actualiza dependencias ni omite pruebas automáticamente. La cobertura mide
 solo las líneas y archivos incluidos en LCOV.
 
@@ -124,13 +128,36 @@ El job evita ejecuciones simultáneas del mismo trabajo, limita la duración a
 a ejecutar o aprobar las pruebas.
 
 Incluso ante fallos se publican los XML Java disponibles y se conservan resumen
-y LCOV de esa construcción. La vista JUnit muestra pruebas Java; Flutter se
+y LCOV de esa construcción, junto con los informes JaCoCo HTML/XML/CSV
+de ambos servicios Java. Están en **Artefactos**; para ver HTML localmente
+descargar el directorio completo y abrir `index.html`. No requiere instalar
+un publicador HTML ni un plugin de cobertura de Jenkins. La vista JUnit muestra pruebas Java; Flutter se
 acredita con el paso, la consola y LCOV, sin inventar un JUnit Flutter. La ausencia
 de informes tras un fallo no transforma el trabajo en correcto.
 
-La primera construcción es manual. Después puede habilitarse seguimiento de SCM
-si se desea verificar cambios nuevos. No hace falta otra prueba de carga ni
-registrar un servicio de avisos externo para ejecutar este pipeline.
+### Seguimiento automático de cambios en main
+
+El Jenkinsfile añade `triggers { pollSCM('H/5 * * * *') }`. Tras publicar
+esta entrega, ejecutar una vez **Construir ahora** para que el trabajo cargue
+el Jenkinsfile y registre el seguimiento. Mantener las opciones de APK y Windows
+desactivadas en esta comprobación.
+
+Jenkins comprueba cambios de `main` aproximadamente cada cinco minutos y lanza
+la verificación cuando detecta una revisión nueva. Requiere Jenkins y su nodo
+Windows activos, conectividad y un ejecutor disponible. No expone el Jenkins
+local a Internet ni requiere un webhook entrante. Si se publican varios commits
+entre dos comprobaciones, se construye la última revisión detectada; no se
+promete una construcción distinta por cada push.
+
+Revisar **Configuración → Disparadores de ejecución → Consultar SCM** y su
+expresión `H/5 * * * *`. Para acreditar el disparo automático, publicar el
+siguiente cambio real y comprobar que la nueva ejecución indique cambios SCM
+como causa, además de `SUCCESS` y la revisión correspondiente. La ejecución
+manual que registra el trigger no acredita por sí sola ese disparo.
+
+No hace falta otra prueba de carga ni registrar un servicio de avisos externo
+para verificar este pipeline. El Jenkins #1 histórico se inició manualmente;
+no se utiliza como evidencia del seguimiento ni de JaCoCo.
 
 ## Pruebas del orquestador
 
@@ -146,7 +173,7 @@ sin suites e informes antiguos/inválidos. No compilan Nivora ni usan proveedore
 Linux incluye el rechazo de build Windows: por eso su total de casos difiere
 del ejecutado en Windows.
 
-## Cierre del punto 4
+## Cierre inicial del punto 4 (histórico)
 
 La construcción real #1 aprobó los dos `clean verify` Java, las dependencias
 Flutter con lockfile, el análisis y las pruebas con cobertura. Resultado:
@@ -171,3 +198,12 @@ Referencias oficiales: [Pipeline declarativo](https://www.jenkins.io/doc/book/pi
 [Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/),
 [PowerShell y códigos de salida](https://www.jenkins.io/doc/pipeline/steps/workflow-durable-task-step/)
 y [archivo de resultados](https://www.jenkins.io/doc/pipeline/steps/core/).
+
+## Ampliación del 5 de diciembre
+
+Los [tres pendientes adicionales](complemento-bloque4.md) actualizan arquitectura
+y diagramas y añaden seguimiento SCM y cobertura Java. La procedencia de la
+medición local está en [cobertura Java](cobertura-java.md). Las cifras del
+Jenkins #1 permanecen asociadas a esa ejecución; no se les atribuye JaCoCo.
+
+Referencia técnica: [JaCoCo para Maven](https://www.jacoco.org/jacoco/trunk/doc/maven.html).

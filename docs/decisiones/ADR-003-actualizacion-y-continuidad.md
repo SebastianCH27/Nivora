@@ -137,25 +137,14 @@ para información que puede compartirse entre usuarios.
 Se adopta la actualización controlada
 con consultas sobre información almacenada.
 
-## Relación con el boilerplate
+## Implementación vigente — 5 de diciembre de 2026
 
-El caso de aplicación `actualizar-datos.js` incorpora
-la información obtenida por el adaptador HTTP.
+`RecuperarLecturasConCorte` y `SincronizarLecturas` coordinan la incorporación
+con contexto y progreso persistidos. `RepositorioRecuperacionLecturasJdbc`
+confirma lecturas, incidencias y avance en una transacción. Tarifas y recibos
+tienen sus casos de sincronización. Las consultas utilizan MySQL de Nivora.
 
-`consultar-panel.js` prepara los resultados
-a partir del repositorio propio.
-
-`server.js` organiza las actualizaciones periódicas
-y la entrega de notificaciones.
-
-Las pruebas verifican que las consultas continúen
-durante una caída de la empresa y que los registros
-duplicados no alteren el consumo.
-
-El adaptador JSON representa el almacenamiento local
-de la demostración. Su uso en una sola instancia
-no acredita durabilidad de producción ni capacidad
-para atender 5000 usuarios simultáneamente.
-
-La selección del almacenamiento para un despliegue mayor
-deberá justificarse y comprobarse mediante pruebas.
+Los despachos FCM, WNS y Web Push usan sus repositorios y reintentos. Las
+tareas son del backend Spring Boot. Se conserva la separación entre consulta,
+actualización y entrega definida en este ADR. JSON, `server.js` y los callbacks
+del boilerplate no describen la persistencia vigente.

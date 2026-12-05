@@ -1,0 +1,60 @@
+{
+  "esquema": 2,
+  "inicio_utc": "2026-12-05T17:30:42.3629552Z",
+  "fin_utc": "2026-12-05T17:32:02.7705311Z",
+  "componente": "Backend",
+  "solo_comprobar": false,
+  "estado": "APROBADO",
+  "revision_git": "b3a0df55e46a988a59bcdb9496adfcd149746c51",
+  "pasos": [
+    {
+      "nombre": "Java disponible (usar JDK 21)",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Compilador Java disponible",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "nivora-backend clean verify",
+      "estado": "APROBADO",
+      "codigo": 0
+    }
+  ],
+  "pruebas_java": {
+    "nivora-backend": {
+      "pruebas": 831,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0,
+      "clases": 47
+    }
+  },
+  "cobertura_java": {
+    "nivora-backend": {
+      "clases": 464,
+      "lineas": {
+        "total": 4978,
+        "cubiertas": 4417,
+        "sin_cubrir": 561,
+        "porcentaje": 88.73
+      },
+      "ramas": {
+        "total": 2520,
+        "cubiertas": 1980,
+        "sin_cubrir": 540,
+        "porcentaje": 78.57
+      },
+      "instrucciones": {
+        "total": 32021,
+        "cubiertas": 29200,
+        "sin_cubrir": 2821,
+        "porcentaje": 91.19
+      }
+    }
+  },
+  "cobertura_dart": null,
+  "alcance": "Verificacion tecnica; no inicia servicios ni prueba recepcion fisica o distribucion."
+}

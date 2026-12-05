@@ -1,0 +1,57 @@
+Extracto de la verificación local; no es la consola completa.
+
+[INFO] Compiling 254 source files with javac [debug parameters target 21] to target/classes
+[INFO] Compiling 50 source files with javac [debug parameters target 21] to target/test-classes
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in pe.nivora.backend.tarifas.ComparacionCostosTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.645 s -- in pe.nivora.backend.tarifas.TarifasIntegracionTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in pe.nivora.backend.tarifas.ProyeccionMensualTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in pe.nivora.backend.tarifas.CostoEstimadoTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.975 s -- in pe.nivora.backend.tarifas.TarifasAutomaticasTests
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.346 s -- in pe.nivora.backend.tarifas.SincronizacionTarifasTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in pe.nivora.backend.periodos.dominio.CalendarioMensualTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.504 s -- in pe.nivora.backend.documentacion.DocumentacionApiTests
+[INFO] Tests run: 36, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.398 s -- in pe.nivora.backend.lecturas.aplicacion.RecuperacionConCorteTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s -- in pe.nivora.backend.lecturas.aplicacion.RecuperarLecturasTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in pe.nivora.backend.lecturas.aplicacion.ImportarPaginaLecturasTests
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in pe.nivora.backend.lecturas.dominio.ConsumoIntervalosTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in pe.nivora.backend.lecturas.dominio.ConsumoPeriodoTests
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in pe.nivora.backend.lecturas.sincronizacion.SincronizarLecturasTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in pe.nivora.backend.lecturas.sincronizacion.ProgramacionSincronizacionTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in pe.nivora.backend.lecturas.sincronizacion.PoliticaSincronizacionTests
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.087 s -- in pe.nivora.backend.lecturas.supervision.SupervisionLecturasApiTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in pe.nivora.backend.lecturas.infraestructura.persistencia.LecturasIntervaloJdbcTests
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in pe.nivora.backend.lecturas.infraestructura.persistencia.RepositorioLecturasJdbcTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in pe.nivora.backend.lecturas.infraestructura.persistencia.RepositorioRecuperacionLecturasJdbcTests
+[INFO] Tests run: 74, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.366 s -- in pe.nivora.backend.lecturas.infraestructura.empresaagua.FuenteLecturasHttpTests
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.918 s -- in pe.nivora.backend.recibos.infraestructura.AlmacenamientoRecibosTests
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.209 s -- in pe.nivora.backend.recibos.infraestructura.FuenteRecibosHttpTests
+[INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.581 s -- in pe.nivora.backend.integracion.contratos.ContratosEmpresaAguaTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in pe.nivora.backend.integracion.contratos.DependenciasArquitecturaTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.423 s -- in pe.nivora.backend.NivoraBackendApplicationTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in pe.nivora.backend.acceso.aplicacion.ActualizarSuministroTests
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.802 s -- in pe.nivora.backend.acceso.sesiones.SesionesConsultaApiTests
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.647 s -- in pe.nivora.backend.acceso.sesiones.SesionesAdministrativasApiTests
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.415 s -- in pe.nivora.backend.acceso.administradores.ClavesAdministrativasTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in pe.nivora.backend.acceso.administradores.InicializadorAdministrativoConfiguracionTests
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.079 s -- in pe.nivora.backend.acceso.administradores.GestionAdministradoresApiTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in pe.nivora.backend.acceso.administradores.InicializacionAdministrativaTests
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in pe.nivora.backend.acceso.infraestructura.persistencia.RepositorioSuministrosJdbcTests
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.080 s -- in pe.nivora.backend.acceso.infraestructura.empresaagua.FuenteSuministrosHttpTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.112 s -- in pe.nivora.backend.acceso.infraestructura.identidad.SustitucionAdaptadoresTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.429 s -- in pe.nivora.backend.acceso.infraestructura.identidad.TransporteHttpsTests
+[INFO] Tests run: 129, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.82 s -- in pe.nivora.backend.acceso.infraestructura.identidad.AccesoConsultaIntegradoTests
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.08 s -- in pe.nivora.backend.acceso.infraestructura.identidad.FuenteIdentidadApisPeruTests
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.631 s -- in pe.nivora.backend.notificaciones.presentacion.RecepcionAndroidHttpTests
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.855 s -- in pe.nivora.backend.notificaciones.presentacion.RecepcionWindowsHttpTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in pe.nivora.backend.notificaciones.infraestructura.EmisorWnsHttpTests
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.241 s -- in pe.nivora.backend.notificaciones.infraestructura.RecepcionWnsJdbcTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in pe.nivora.backend.notificaciones.infraestructura.ColaWebPushTests
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in pe.nivora.backend.notificaciones.infraestructura.RecepcionFcmJdbcTests
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.667 s -- in pe.nivora.backend.notificaciones.infraestructura.EmisorWebPushHttpTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in pe.nivora.backend.notificaciones.infraestructura.EmisorFcmHttpTests
+[INFO] Tests run: 831, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle '' with 416 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:18 min
+[INFO] Finished at: 2026-12-05T12:32:02-05:00
+Verificacion terminada correctamente.

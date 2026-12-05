@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #F7F9FC
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #476075
+skinparam ArrowThickness 1.3
+skinparam packageBorderColor #A1B2C4
+skinparam packageBackgroundColor #EEF3F9
+skinparam rectangleBorderColor #486783
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam classBorderColor #486783
+skinparam classBackgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam sequenceParticipantBackgroundColor #E8F1FB
+skinparam sequenceParticipantBorderColor #486783
+skinparam sequenceLifeLineBorderColor #8496AA
+skinparam titleFontColor #17324D
+skinparam titleFontSize 22
+skinparam footerFontColor #62778B
+skinparam footerFontSize 11
+skinparam dpi 140
+hide empty members
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+title Nivora · Componentes del backend
+rectangle "Flutter\nAndroid y Windows" as UI #DCEBFA
+package "Backend de Nivora · Java / Spring Boot · un JAR" {
+ rectangle "API REST y seguridad\nPresentación / sesiones / permisos" as Entrada #DCEBFA
+ rectangle "Casos de aplicación\nAcceso · Lecturas · Tarifas\nRecibos · Notificaciones\nApoyos: periodos e integración" as Casos #E9E6FA
+ rectangle "Reglas y contratos\nDominio Java" as Dominio #FAEFD5
+ rectangle "Tareas programadas\nSincronización y despachos" as Tareas #E9E6FA
+ rectangle "Repositorios JDBC\nDatos, sesiones y transacciones" as Repo #E4F1E8
+ rectangle "Adaptadores externos\nAgua · Identidad · FCM/WNS/Web Push" as Adap #E4F1E8
+}
+database "MySQL\nBase nivora" as DB
+rectangle "Proveedores\nEmpresa simulada / APIsPERU\nFCM / WNS / Web Push" as Ext
+UI -down-> Entrada
+Entrada -down-> Casos
+Tareas -down-> Casos
+Casos -down-> Dominio
+Casos -down-> Repo
+Casos -down-> Adap
+Repo -down-> DB
+Adap -down-> Ext
+legend bottom
+Colaboración en ejecución. Los casos usan contratos; la composición conecta adaptadores.
+Las flechas no son un mapa completo de importaciones del código.
+endlegend
+footer Nivora · Java / Spring Boot / MySQL / Flutter · 05.12.2026
+@enduml

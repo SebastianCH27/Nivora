@@ -1,0 +1,17 @@
+Extracto de la verificación local; no es la consola completa.
+
+[INFO] Compiling 44 source files with javac [debug parameters target 21] to target/classes
+[INFO] Compiling 7 source files with javac [debug parameters target 21] to target/test-classes
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.538 s -- in pe.nivora.empresaagua.TransporteHttpsTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.751 s -- in pe.nivora.empresaagua.EmpresaAguaApplicationTests
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.345 s -- in pe.nivora.empresaagua.simulacion.LecturasContinuasTests
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.891 s -- in pe.nivora.empresaagua.api.CorteLecturasApiTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.378 s -- in pe.nivora.empresaagua.api.TarifasApiTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.298 s -- in pe.nivora.empresaagua.api.SuministrosApiTests
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.507 s -- in pe.nivora.empresaagua.api.LecturasApiTests
+[INFO] Tests run: 75, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Analyzed bundle '' with 67 classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  12.919 s
+[INFO] Finished at: 2026-12-05T12:32:48-05:00
+Verificacion terminada correctamente.

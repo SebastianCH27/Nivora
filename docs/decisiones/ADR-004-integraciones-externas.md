@@ -18,7 +18,8 @@ Cada servicio puede utilizar formatos, credenciales,
 mecanismos de comunicación y respuestas diferentes.
 
 La integración con la empresa será simulada inicialmente.
-La API real de identidad todavía debe seleccionarse.
+La propuesta inicial dejaba pendiente seleccionar identidad; la implementación
+vigente utiliza APIsPERU, como se registra al final de este ADR.
 Las notificaciones necesitan funcionar sin depender
 de que la interfaz permanezca abierta.
 
@@ -109,7 +110,7 @@ y las asociaciones de dispositivos con suministros.
 La entrega utilizará un adaptador externo
 y se procesará sin depender de la interfaz abierta.
 
-Para la interfaz web del boilerplate se utilizará Web Push,
+El diseño inicial incluyó Web Push para el cliente web de demostración,
 con una suscripción del navegador y un service worker
 encargado de recibir el evento y mostrar el aviso.
 
@@ -180,21 +181,19 @@ y mantener protegidas las credenciales del backend.
 
 Se adopta la integración mediante contratos y adaptadores.
 
-## Relación con el boilerplate
+## Implementación vigente — 5 de diciembre de 2026
 
-`fuentes-http.js` implementa los contratos de agua
-e identidad mediante las API HTTP locales simuladas.
+La fuente de agua es `tecnologia/empresa-agua/`, un servicio Java/Spring Boot
+con MySQL separado del backend. Sus adaptadores HTTP consumen suministros,
+corte, inventario de medidores, lecturas paginadas, tarifas y recibos.
 
-`notificador-web-push.js` implementa el envío al dispositivo,
-y `sw.js` contiene la recepción en el navegador.
+El proveedor de identidad utilizado por `FuenteIdentidadApisPeru` es APIsPERU.
+No se presenta como conexión directa de Nivora con RENIEC. Las pruebas
+controladas de contratos y transporte están descritas en
+[contratos externos](../../tecnologia/nivora-backend/documentacion/contratos-externos.md).
 
-La integración de identidad utiliza personas ficticias;
-todavía no consulta una entidad oficial.
-
-El adaptador Web Push está incluido, pero requiere
-configurar sus claves y verificar la recepción
-con la aplicación cerrada.
-
-Las pruebas comprueban validaciones, fallos de las API,
-conservación de avisos y reintentos con un emisor ficticio.
-No acreditan recepción externa en un dispositivo físico.
+Los emisores `EmisorFcmHttp`, `EmisorWnsHttp` y `EmisorWebPushHttp` implementan
+los canales del backend. Flutter Android recibe mediante FCM y Windows mediante
+WNS. Los registros físicos anteriores conservan su fecha y alcance; no se
+deduce recepción visible de una respuesta HTTP del proveedor. El cliente web
+del boilerplate no equivale al cliente Flutter vigente.

@@ -108,20 +108,14 @@ entre servicios, tratamiento de fallos y varios despliegues.
 Para la etapa inicial del proyecto se adopta un monolito modular,
 manteniendo límites que permitan evaluar su evolución posteriormente.
 
-## Relación con el boilerplate
+## Implementación vigente — 5 de diciembre de 2026
 
-El boilerplate propio de Nivora contiene una API Express,
-casos de aplicación, reglas de dominio y adaptadores separados.
+El backend desplegable es `tecnologia/nivora-backend/`, Java 21 y Spring Boot.
+Conserva los cinco módulos funcionales y separa apoyos de periodos e integración.
+MySQL persiste el estado y las sesiones mediante contratos/adaptadores JDBC.
+Flutter es un cliente separado y Empresa de Agua un proveedor simulado en otro
+JAR. Las tareas de sincronización y entrega forman parte del backend Nivora.
 
-Esta base permite estudiar las dependencias internas
-y demostrar varios flujos del sistema. Los módulos de este ADR
-describen la organización funcional objetivo; el ejemplo
-todavía no implementa todos los requisitos.
-
-El almacenamiento JSON y las sesiones en memoria son
-adaptadores locales para una sola instancia. Deberán sustituirse
-antes de un despliegue que requiera varias instancias.
-
-El simulador de la empresa y de identidad representa
-sistemas externos. Aunque se inicia junto con el ejemplo
-por comodidad, no forma parte de los módulos de negocio de Nivora.
+El boilerplate permanece como antecedente. La decisión de monolito modular
+se conserva; sus adaptadores JSON y sesiones en memoria no describen el
+backend vigente. Ver [ADR-005](ADR-005-stack-java-flutter.md).

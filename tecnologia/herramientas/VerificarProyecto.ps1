@@ -65,6 +65,41 @@ function Get-CoberturaNivora {
     return $medida
 }
 
+function Get-CoberturaJavaNivora {
+    param([string]$Archivo)
+    if (-not (Test-Path -LiteralPath $Archivo -PathType Leaf)) {
+        throw 'Maven no genero target/site/jacoco/jacoco.xml de esta ejecucion.'
+    }
+    # JaCoCo declara una DTD; no se necesita descargarla para leer sus contadores.
+    $ajustes = [System.Xml.XmlReaderSettings]::new()
+    $ajustes.DtdProcessing = [System.Xml.DtdProcessing]::Ignore
+    $ajustes.XmlResolver = $null
+    $lector = [System.Xml.XmlReader]::Create($Archivo, $ajustes)
+    $xml = [System.Xml.XmlDocument]::new()
+    $xml.XmlResolver = $null
+    try { $xml.Load($lector) } finally { $lector.Dispose() }
+    if ($xml.DocumentElement.LocalName -ne 'report') { throw 'Informe JaCoCo sin report.' }
+    $medida = [ordered]@{ clases = @($xml.SelectNodes('/report/package/class')).Count }
+    foreach ($par in @(@('LINE','lineas'), @('BRANCH','ramas'), @('INSTRUCTION','instrucciones'))) {
+        $contadores = @($xml.SelectNodes('/report/counter') | Where-Object { $_.type -eq $par[0] })
+        if ($contadores.Count -ne 1) { throw ('Contador JaCoCo ausente o repetido: ' + $par[0]) }
+        [long]$cubiertas = 0
+        [long]$faltantes = 0
+        if (-not [long]::TryParse($contadores[0].GetAttribute('covered'), [ref]$cubiertas) -or
+            -not [long]::TryParse($contadores[0].GetAttribute('missed'), [ref]$faltantes) -or
+            $cubiertas -lt 0 -or $faltantes -lt 0 -or $cubiertas -gt ([long]::MaxValue - $faltantes)) {
+            throw 'Contadores JaCoCo invalidos.'
+        }
+        $total = $cubiertas + $faltantes
+        $porcentaje = if ($total -gt 0) { [Math]::Round(100.0 * $cubiertas / $total, 2) } else { $null }
+        $medida[$par[1]] = [ordered]@{ total = $total; cubiertas = $cubiertas; sin_cubrir = $faltantes; porcentaje = $porcentaje }
+    }
+    if ($medida.clases -le 0 -or $medida.lineas.total -le 0 -or $medida.instrucciones.total -le 0) {
+        throw 'JaCoCo no contiene clases y lineas de produccion medibles.'
+    }
+    return $medida
+}
+
 function Start-VerificacionNivora {
     param([string]$Raiz, [string]$Seleccion, [bool]$Comprobar, [bool]$Apk, [bool]$Windows)
     $salida = Join-Path $Raiz 'tecnologia/resultados/verificacion'
@@ -72,9 +107,10 @@ function Start-VerificacionNivora {
     $informe = Join-Path $salida 'resumen.json'
     $contexto = @{ pasos = [System.Collections.Generic.List[object]]::new() }
     $resultado = [ordered]@{
-        esquema = 1; inicio_utc = [DateTime]::UtcNow.ToString('o'); fin_utc = $null
+        esquema = 2; inicio_utc = [DateTime]::UtcNow.ToString('o'); fin_utc = $null
         componente = $Seleccion; solo_comprobar = $Comprobar; estado = 'EN_CURSO'
-        revision_git = $null; pasos = @(); pruebas_java = [ordered]@{}; cobertura_dart = $null
+        revision_git = $null; pasos = @(); pruebas_java = [ordered]@{}
+        cobertura_java = [ordered]@{}; cobertura_dart = $null
         alcance = 'Verificacion tecnica; no inicia servicios ni prueba recepcion fisica o distribucion.'
     }
     try {
@@ -121,6 +157,10 @@ function Start-VerificacionNivora {
                 $reportes = Join-Path $carpeta 'target/surefire-reports'
                 # Solo resultados regenerables del componente elegido; evita leer informes antiguos.
                 if (Test-Path -LiteralPath $reportes) { Remove-Item -LiteralPath $reportes -Recurse -Force }
+                foreach ($relativa in @('target/site/jacoco', 'target/jacoco.exec')) {
+                    $anterior = Join-Path $carpeta $relativa
+                    if (Test-Path -LiteralPath $anterior) { Remove-Item -LiteralPath $anterior -Recurse -Force }
+                }
                 if ($env:OS -eq 'Windows_NT') {
                     Invoke-PasoNivora $contexto "$m clean verify" $carpeta (Join-Path $carpeta 'mvnw.cmd') @('-B', '-ntp', 'clean', 'verify')
                 } else {
@@ -128,6 +168,7 @@ function Start-VerificacionNivora {
                     Invoke-PasoNivora $contexto "$m clean verify" $carpeta $bash @('./mvnw', '-B', '-ntp', 'clean', 'verify')
                 }
                 $resultado.pruebas_java[$m] = Get-PruebasJavaNivora $reportes
+                $resultado.cobertura_java[$m] = Get-CoberturaJavaNivora (Join-Path $carpeta 'target/site/jacoco/jacoco.xml')
             }
         }
         if ($flutterIncluido) {

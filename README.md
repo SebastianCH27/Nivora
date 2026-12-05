@@ -104,6 +104,12 @@ nueva del binario actual ni una certificación de un despliegue público.
 La base de Node.js y el boilerplate se conservan como material
 de los laboratorios iniciales.
 
+## Arquitectura vigente
+
+- [Clean Architecture en Java](docs/02-arquitectura-software/enfoque-arquitectonico.md).
+- [Contenedores C4](docs/04-modelo-c4/Nivel2-DiagramadeContenedores.md) y [código de lecturas](docs/04-modelo-c4/Nivel4-DiagramadeCodigo.md).
+- [Decisión de tecnología vigente](docs/decisiones/ADR-005-stack-java-flutter.md).
+
 ## Documentación y automatización
 
 El [punto 4](docs/06-documentacion-automatizacion/README.md) reúne la
@@ -115,23 +121,26 @@ La [ejecución real #1 de Jenkins en Windows](docs/06-documentacion-automatizaci
 terminó con **SUCCESS** el 3 de diciembre de 2026 sobre `35c690d`: 75 pruebas de
 Empresa, 831 del backend y 674 Flutter, 1.580 en total, con análisis aprobado.
 La cobertura Dart de esta ejecución fue **94,58 %** (4.191/4.431); el 94,54 %
-del corte integrado anterior conserva su fecha y entorno. El punto 4 queda
-cerrado con evidencia real. Siguen **5. Distribución** y **6. Diseño final**,
+del corte integrado anterior conserva su fecha y entorno. La ejecución inicial quedó registrada con evidencia real. El
+[complemento del bloque 4](docs/06-documentacion-automatizacion/complemento-bloque4.md)
+actualiza los diagramas al código Java/Flutter, añade seguimiento SCM y mide
+cobertura Java con JaCoCo. Su activación en Jenkins se comprueba después de
+aplicar la entrega. Siguen **5. Distribución** y **6. Diseño final**,
 como etapas separadas; el logo, icono definitivo y presentación general
 corresponden a diseño final.
 
 
-## Dependencias instaladas
+## Dependencias del laboratorio inicial (histórico)
 
-- **Express 5.3.0:** dependencia de producción para el servidor web.
+- **Express 5.3.0:** dependencia del servidor del laboratorio inicial.
 - **nodemon 3.1.14:** herramienta de desarrollo para reiniciar el servidor.
 
-## Revisión de dependencias
+## Revisión del laboratorio inicial (histórico)
 
-La ejecución de `npm audit --omit=dev` reportó cero vulnerabilidades
+En ese corte histórico, `npm audit --omit=dev` reportó cero vulnerabilidades
 en las dependencias de producción.
 
-Queda pendiente el seguimiento del aviso de seguridad de `braces`,
+Ese corte registró un aviso de seguridad de `braces`,
 dependencia indirecta de nodemon.
 
 Referencia: https://github.com/advisories/GHSA-vfj7-8cjw-p6xm

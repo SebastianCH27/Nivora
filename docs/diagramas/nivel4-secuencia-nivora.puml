@@ -1,0 +1,70 @@
+@startuml
+skinparam backgroundColor #F7F9FC
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #476075
+skinparam ArrowThickness 1.3
+skinparam packageBorderColor #A1B2C4
+skinparam packageBackgroundColor #EEF3F9
+skinparam rectangleBorderColor #486783
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam classBorderColor #486783
+skinparam classBackgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam sequenceParticipantBackgroundColor #E8F1FB
+skinparam sequenceParticipantBorderColor #486783
+skinparam sequenceLifeLineBorderColor #8496AA
+skinparam titleFontColor #17324D
+skinparam titleFontSize 22
+skinparam footerFontColor #62778B
+skinparam footerFontSize 11
+skinparam dpi 140
+hide empty members
+title Nivora · Recuperar lecturas con corte
+hide footbox
+autonumber
+participant "RecuperarLecturas\nConCorte" as Caso
+participant "FuenteLecturas\nConCorteHttp" as Fuente
+participant "Empresa de Agua\nServicio simulado" as Agua
+participant "RepositorioRecuperacion\nLecturasJdbc" as Repo
+database "MySQL\nnivora" as DB
+[-> Caso : ejecutar(codigo, limite, maximoPaginas)
+Caso -> Repo : consultar(fuente, codigo)
+Repo -> DB : Leer progreso persistido
+DB --> Repo : Progreso
+Repo --> Caso : ProgresoRecuperacion
+note over Caso,Repo
+Si está bloqueado, retorna sin recorrer páginas.
+Si estaba completo, reinicia el recorrido conservando datos.
+end note
+opt Progreso sin contexto
+ Caso -> Fuente : consultarContexto(codigo)
+ Fuente -> Agua : Consultar corte e inventario
+ Agua --> Fuente : Datos del contexto
+ Fuente --> Caso : Optional<ContextoLecturas>
+ Caso -> Repo : iniciarContexto(progreso, contexto, ahora)
+ Repo -> DB : Persistir contexto y progreso
+ Repo --> Caso : Progreso con contexto
+end
+loop Hasta máximo de páginas, completo o bloqueado
+ Caso -> Fuente : consultar(codigo, cursor, limite, contexto)
+ Fuente -> Agua : GET página con corte
+ Agua --> Fuente : Lecturas y paginación
+ Fuente --> Caso : Optional<LoteLecturas>
+ Caso -> Repo : confirmar(progreso, lote, ahora)
+ group Transacción de confirmación
+  Repo -> DB : Incorporar lecturas e incidencias; avanzar progreso
+  DB --> Repo : Confirmación
+ end
+ Repo --> Caso : Paso(progreso, incorporacion)
+end
+Caso -->] : Resultado: páginas, contadores y progreso
+note over Caso,Repo
+Fallo de fuente: registrarFallo y propagar.
+Ausencia confirmada: registrar suministro no encontrado.
+HTTP queda fuera de la transacción de escritura.
+end note
+footer Nivora · Java / Spring Boot / MySQL / Flutter · 05.12.2026
+@enduml

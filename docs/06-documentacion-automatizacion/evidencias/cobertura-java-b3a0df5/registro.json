@@ -1,0 +1,127 @@
+{
+  "fecha_local": "2026-12-05",
+  "zona": "America/Lima",
+  "revision_base": "b3a0df55e46a988a59bcdb9496adfcd149746c51",
+  "origen": "Ejecuciones locales reales mediante VerificarProyecto.ps1; no Jenkins Windows.",
+  "entorno": {
+    "os": "Linux x86_64",
+    "java": "OpenJDK Debian 21.0.13.1",
+    "maven": "3.10.0 (Maven Wrapper del proyecto)",
+    "powershell": "7.4.6",
+    "jacoco": "0.8.16",
+    "compilador": "javac del modulo jdk.compiler; source=21, target=21",
+    "ajustes_locales": [
+      "Lanzador local para javac; la imagen conserva el modulo jdk.compiler.",
+      "maven.compiler.release vacio; source y target 21 por ausencia de ct.sym en la imagen.",
+      "Mockito 5.23.0 como javaagent explicito; auto-attach no disponible.",
+      "Resolucion Maven offline tras preparar dependencias. Estos ajustes no se incluyen en los POM ni en el Jenkinsfile."
+    ]
+  },
+  "componentes": {
+    "nivora-backend": {
+      "resumen": "backend-resumen.json",
+      "pruebas": {
+        "pruebas": 831,
+        "fallos": 0,
+        "errores": 0,
+        "omitidas": 0,
+        "clases": 47
+      },
+      "cobertura": {
+        "clases": 464,
+        "lineas": {
+          "total": 4978,
+          "cubiertas": 4417,
+          "sin_cubrir": 561,
+          "porcentaje": 88.73
+        },
+        "ramas": {
+          "total": 2520,
+          "cubiertas": 1980,
+          "sin_cubrir": 540,
+          "porcentaje": 78.57
+        },
+        "instrucciones": {
+          "total": 32021,
+          "cubiertas": 29200,
+          "sin_cubrir": 2821,
+          "porcentaje": 91.19
+        }
+      },
+      "inicio_utc": "2026-12-05T17:30:42.3629552Z",
+      "fin_utc": "2026-12-05T17:32:02.7705311Z",
+      "informes": [
+        {
+          "archivo": "backend-jacoco.xml",
+          "sha256": "9c5d9d0e1760c9f7f7a12a899d1583eeb202de8c7eb648767f4ddf5a18731748"
+        },
+        {
+          "archivo": "backend-jacoco.csv",
+          "sha256": "f141aa3ce29332fb713642728181e990f9537a31d10f250bd1326f0eaba1d1b3"
+        }
+      ],
+      "consola_extracto": "backend-consola-extracto.txt"
+    },
+    "empresa-agua": {
+      "resumen": "empresa-resumen.json",
+      "pruebas": {
+        "pruebas": 75,
+        "fallos": 0,
+        "errores": 0,
+        "omitidas": 0,
+        "clases": 7
+      },
+      "cobertura": {
+        "clases": 67,
+        "lineas": {
+          "total": 1183,
+          "cubiertas": 519,
+          "sin_cubrir": 664,
+          "porcentaje": 43.87
+        },
+        "ramas": {
+          "total": 482,
+          "cubiertas": 184,
+          "sin_cubrir": 298,
+          "porcentaje": 38.17
+        },
+        "instrucciones": {
+          "total": 5803,
+          "cubiertas": 2563,
+          "sin_cubrir": 3240,
+          "porcentaje": 44.17
+        }
+      },
+      "inicio_utc": "2026-12-05T17:32:34.3222491Z",
+      "fin_utc": "2026-12-05T17:32:48.8419409Z",
+      "informes": [
+        {
+          "archivo": "empresa-jacoco.xml",
+          "sha256": "3c3df8586524554a27b90658a6744462195b0f1b31c21a236688d4a0ee3b659c"
+        },
+        {
+          "archivo": "empresa-jacoco.csv",
+          "sha256": "f8e6ac7d08dd5d3928144768445bedcee7c138c9cb01022d5222fae1efc7394e"
+        }
+      ],
+      "consola_extracto": "empresa-consola-extracto.txt"
+    }
+  },
+  "orquestador": {
+    "casos_con_herramientas_falsas": 23,
+    "estado": "APROBADO",
+    "alcance": "Flujo y validacion de informes; separado de las 906 pruebas Java reales."
+  },
+  "pendiente": "Aplicar y publicar la entrega; comprobar Jenkins Windows y una construccion causada por cambios SCM.",
+  "frontend": "No ejecutado en este complemento; se mantiene su evidencia historica por separado.",
+  "fuentes_java": {
+    "nivora-backend": {
+      "archivos_java": 254,
+      "sha256_rutas_y_huellas": "70d56ade3bf20d9291b6a67fdb16ce456c029e86ad745640591e369042f50a40"
+    },
+    "empresa-agua": {
+      "archivos_java": 44,
+      "sha256_rutas_y_huellas": "16bb23a044db1b83b985a62cbc80fca2ad20f6402d43a041d65cbe833ec14c53"
+    }
+  }
+}

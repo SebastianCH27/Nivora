@@ -1,0 +1,69 @@
+@startuml
+skinparam backgroundColor #F7F9FC
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #476075
+skinparam ArrowThickness 1.3
+skinparam packageBorderColor #A1B2C4
+skinparam packageBackgroundColor #EEF3F9
+skinparam rectangleBorderColor #486783
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam classBorderColor #486783
+skinparam classBackgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam sequenceParticipantBackgroundColor #E8F1FB
+skinparam sequenceParticipantBorderColor #486783
+skinparam sequenceLifeLineBorderColor #8496AA
+skinparam titleFontColor #17324D
+skinparam titleFontSize 22
+skinparam footerFontColor #62778B
+skinparam footerFontSize 11
+skinparam dpi 140
+hide empty members
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+title Nivora · Recuperación de lecturas en Java
+class RecuperarLecturasConCorte <<aplicación>> {
+ -fuente: FuenteLecturasConCorte
+ -repositorio: RepositorioRecuperacionLecturas
+ -reloj: Clock
+ +ejecutar(codigo, limite, maximoPaginas)
+}
+interface FuenteLecturasConCorte {
+ +consultarContexto(codigo)
+ +consultar(codigo, cursor, limite, contexto)
+}
+interface RepositorioRecuperacionLecturas {
+ +consultar(fuente, suministro)
+ +iniciarContexto(esperado, contexto, ahora)
+ +confirmar(esperado, lote, ahora)
+ +registrarFallo(esperado, fallo, ahora)
+ +reiniciar(esperado, ahora)
+}
+class FuenteLecturasConCorteHttp <<infraestructura>>
+class RepositorioRecuperacionLecturasJdbc <<infraestructura>>
+class ContextoLecturas <<record>>
+class LoteLecturas <<record>>
+class ProgresoRecuperacion <<record>>
+interface Lectura <<sealed>>
+class LecturaAcumulada <<record>>
+class LecturaIntervalo <<record>>
+RecuperarLecturasConCorte -down-> FuenteLecturasConCorte
+RecuperarLecturasConCorte -down-> RepositorioRecuperacionLecturas
+FuenteLecturasConCorte <|.. FuenteLecturasConCorteHttp
+RepositorioRecuperacionLecturas <|.. RepositorioRecuperacionLecturasJdbc
+FuenteLecturasConCorte ..> ContextoLecturas
+FuenteLecturasConCorte ..> LoteLecturas
+RepositorioRecuperacionLecturas ..> ProgresoRecuperacion
+LoteLecturas --> "0..*" Lectura
+Lectura <|.. LecturaAcumulada
+Lectura <|.. LecturaIntervalo
+legend bottom
+Selección de tipos y miembros existentes. Interfaces en dominio; adaptadores en infraestructura.
+Triángulo discontinuo = realización. Asociación de lote con lista de lecturas, sin composición.
+endlegend
+footer Nivora · Java / Spring Boot / MySQL / Flutter · 05.12.2026
+@enduml

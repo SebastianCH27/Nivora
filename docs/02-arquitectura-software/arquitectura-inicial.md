@@ -1,5 +1,10 @@
 # Arquitectura inicial de Nivora
 
+> Antecedente del laboratorio 02. La implementación vigente usa Java 21,
+> Spring Boot, MySQL y Flutter. Consultar el [enfoque actualizado](enfoque-arquitectonico.md)
+> y el [ADR-005](../decisiones/ADR-005-stack-java-flutter.md).
+> Este documento conserva la propuesta inicial y sus requisitos.
+
 ## Arquitectura en tres capas
 
 Nivora utilizará un backend modular con reglas de negocio compartidas

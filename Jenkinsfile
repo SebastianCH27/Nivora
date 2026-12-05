@@ -1,5 +1,9 @@
 pipeline {
     agent { label 'windows' }
+    triggers {
+        // Comprueba main cada cinco minutos mientras Jenkins esta activo.
+        pollSCM('H/5 * * * *')
+    }
     options {
         disableConcurrentBuilds()
         skipDefaultCheckout(true)
@@ -23,6 +27,8 @@ pipeline {
                 dir('tecnologia/resultados/verificacion') { deleteDir() }
                 dir('tecnologia/empresa-agua/target/surefire-reports') { deleteDir() }
                 dir('tecnologia/nivora-backend/target/surefire-reports') { deleteDir() }
+                dir('tecnologia/empresa-agua/target/site/jacoco') { deleteDir() }
+                dir('tecnologia/nivora-backend/target/site/jacoco') { deleteDir() }
                 dir('tecnologia/nivora-frontend/coverage') { deleteDir() }
             }
         }
@@ -46,7 +52,7 @@ pipeline {
     post {
         always {
             junit testResults: 'tecnologia/empresa-agua/target/surefire-reports/TEST-*.xml,tecnologia/nivora-backend/target/surefire-reports/TEST-*.xml', allowEmptyResults: true
-            archiveArtifacts artifacts: 'tecnologia/resultados/verificacion/resumen.json,tecnologia/nivora-frontend/coverage/lcov.info', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'tecnologia/resultados/verificacion/resumen.json,tecnologia/nivora-frontend/coverage/lcov.info,tecnologia/empresa-agua/target/site/jacoco/**,tecnologia/nivora-backend/target/site/jacoco/**', allowEmptyArchive: true
         }
     }
 }

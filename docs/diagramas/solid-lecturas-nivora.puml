@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #F7F9FC
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #476075
+skinparam ArrowThickness 1.3
+skinparam packageBorderColor #A1B2C4
+skinparam packageBackgroundColor #EEF3F9
+skinparam rectangleBorderColor #486783
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam classBorderColor #486783
+skinparam classBackgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam sequenceParticipantBackgroundColor #E8F1FB
+skinparam sequenceParticipantBorderColor #486783
+skinparam sequenceLifeLineBorderColor #8496AA
+skinparam titleFontColor #17324D
+skinparam titleFontSize 22
+skinparam footerFontColor #62778B
+skinparam footerFontSize 11
+skinparam dpi 140
+hide empty members
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+title Nivora · Principios aplicados a lecturas
+rectangle "Presentación\nConsumoActualController\nAdapta HTTP y sesión" as P #DCEBFA
+rectangle "Aplicación\nConsultarConsumoActual\nCoordina el caso" as A #E9E6FA
+rectangle "Dominio\nConsumoPeriodo\nCalcula y expresa cobertura" as D #FAEFD5
+rectangle "Contrato\nConsultaLecturasPeriodo\nExpresa la consulta requerida" as C #FAEFD5
+rectangle "Adaptador\nConsultaLecturasPeriodoJdbc\nResuelve JDBC" as I #E4F1E8
+P -down-> A
+A -down-> D
+A -down-> C
+I -up-> C
+legend bottom
+Responsabilidades distintas. Inyección por constructor e inversión de dependencias.
+Sustituir el adaptador exige conservar las condiciones del contrato.
+endlegend
+footer Nivora · Java / Spring Boot / MySQL / Flutter · 05.12.2026
+@enduml

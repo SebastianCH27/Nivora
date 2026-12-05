@@ -36,6 +36,15 @@ if ($h -eq 'maven') {
         New-Item -ItemType Directory -Path 'target/surefire-reports' -Force | Out-Null
         Set-Content -LiteralPath 'target/surefire-reports/TEST-falso.xml' -Value '<testsuite tests="2" failures="0" errors="0" skipped="0" />'
     }
+    if ($escenario -ne 'sin-jacoco') {
+        New-Item -ItemType Directory -Path 'target/site/jacoco' -Force | Out-Null
+        $missed = if ($escenario -eq 'jacoco-negativo') { '-1' } else { '1' }
+        $lineas = if ($escenario -eq 'jacoco-sin-lineas') { '' } else { '<counter type="LINE" missed="' + $missed + '" covered="3" />' }
+        $clases = if ($escenario -eq 'jacoco-sin-clases') { '' } else { '<package name="falso"><class name="falso/Ejemplo" /></package>' }
+        $informe = '<!DOCTYPE report SYSTEM "https://invalid.example/jacoco.dtd"><report name="prueba">' + $clases + $lineas + '<counter type="BRANCH" missed="0" covered="0" /><counter type="INSTRUCTION" missed="2" covered="8" /></report>'
+        if ($escenario -eq 'jacoco-roto') { $informe = '<report>' }
+        Set-Content -LiteralPath 'target/site/jacoco/jacoco.xml' -Value $informe
+    }
     exit 0
 }
 if ($h -eq 'flutter') {
@@ -104,6 +113,14 @@ exit 99
     Afirmar ($llamadas -notmatch '\|test ') 'Continuo tras el fallo de analyze.'
     Probar-Caso 'Crear informe anterior' '' @('-Componente','Empresa') 0 'APROBADO'
     Probar-Caso 'Rechaza informe Java ausente o antiguo' 'sin-xml' @('-Componente','Empresa') 1 'FALLIDO'
+    Probar-Caso 'Crear JaCoCo anterior' '' @('-Componente','Backend') 0 'APROBADO'
+    Afirmar ($datos.cobertura_java.'nivora-backend'.lineas.porcentaje -eq 75) 'Porcentaje de lineas Java incorrecto.'
+    Afirmar ($datos.cobertura_java.'nivora-backend'.ramas.total -eq 0 -and $null -eq $datos.cobertura_java.'nivora-backend'.ramas.porcentaje) 'Las ramas inexistentes no deben ser 100%.'
+    Probar-Caso 'Rechaza JaCoCo ausente o antiguo' 'sin-jacoco' @('-Componente','Backend') 1 'FALLIDO'
+    Probar-Caso 'Rechaza JaCoCo sin lineas' 'jacoco-sin-lineas' @('-Componente','Backend') 1 'FALLIDO'
+    Probar-Caso 'Rechaza JaCoCo sin clases' 'jacoco-sin-clases' @('-Componente','Backend') 1 'FALLIDO'
+    Probar-Caso 'Rechaza JaCoCo negativo' 'jacoco-negativo' @('-Componente','Backend') 1 'FALLIDO'
+    Probar-Caso 'Rechaza JaCoCo roto' 'jacoco-roto' @('-Componente','Backend') 1 'FALLIDO'
     Probar-Caso 'Crear LCOV anterior' '' @('-Componente','Frontend') 0 'APROBADO'
     Probar-Caso 'Rechaza LCOV ausente o antiguo' 'sin-lcov' @('-Componente','Frontend') 1 'FALLIDO'
     Probar-Caso 'Rechaza LCOV incoherente' 'lcov-invalido' @('-Componente','Frontend') 1 'FALLIDO'

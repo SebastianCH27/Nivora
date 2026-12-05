@@ -2,14 +2,19 @@
 
 Base de preparación: `3fc398f668a5237dc7ac13b977d2570994dad319`.
 Automatización verificada: `35c690d65f9a5853d9e893321545411445283517`.
-Cierre: **3 de diciembre de 2026**, America/Lima, Jenkins **#1 SUCCESS**.
+Cierre inicial: **3 de diciembre de 2026**, America/Lima, Jenkins **#1 SUCCESS**.
+
+Actualización del 5 de diciembre: se preparan los tres pendientes adicionales
+[documentación vigente, seguimiento SCM y cobertura Java](complemento-bloque4.md).
+La ejecución inicial se conserva como antecedente. La ampliación requiere
+comprobar su activación en el Jenkins del responsable.
 
 | Bloque de la secuencia acordada | Estado de este corte |
 | --- | --- |
 | 1. Recepción de notificaciones | Comprobada según sus registros Android y Windows. |
 | 2. Interfaz de administración | Implementada y comprobada. |
 | 3. Validación final | Cerrada en el alcance acordado; commit `3fc398f`. |
-| 4. Documentación y automatización | Cerrado: ejecución real Jenkins #1 SUCCESS sobre `35c690d`; resultados registrados. |
+| 4. Documentación y automatización | Cierre inicial Jenkins #1 registrado; complemento con diagramas Java/Flutter, seguimiento SCM y JaCoCo preparado. Pendiente confirmar la ampliación en Jenkins Windows. |
 | 5. Distribución | Etapa posterior. |
 | 6. Diseño final | Etapa posterior: logo, icono definitivo y presentación general. |
 
@@ -54,9 +59,10 @@ fuentes y límites. La duración del orquestador fue aproximadamente 11 min
 compilaciones Flutter opcionales quedaron desactivadas.
 
 La [regresión anterior](../05-validacion-final/revision-796ce4e.md) se mantiene
-como evidencia histórica, incluida su cobertura 94,54 %. Las 17 pruebas del
+como evidencia histórica, incluida su cobertura 94,54 %. Las 17 pruebas históricas del
 orquestador con herramientas falsas son otro control, separado de las 1.580
-pruebas reales. El punto 4 queda **cerrado**; no requiere repetir los recorridos
+pruebas reales. El alcance inicial quedó **cerrado**; la ampliación del 5 de diciembre se
+controla por separado y no requiere repetir los recorridos
 manuales de cuentas, tarifas, notificaciones o navegación.
 
 Este cierre actualiza documentación y evidencias. Distribución y diseño final
@@ -69,3 +75,16 @@ instaladores, nueva recepción física, carga o evaluación formal de usabilidad
 - [API y autenticación](../../tecnologia/nivora-backend/documentacion/api.md) y [OpenAPI](../../tecnologia/nivora-backend/documentacion/openapi.json).
 - [Matriz RF/EQ/RC](../05-validacion-final/matriz-validacion-integrada.md).
 - [Empresa](../../tecnologia/empresa-agua/README.md), [backend](../../tecnologia/nivora-backend/README.md) y [Flutter](../../tecnologia/nivora-frontend/README.md).
+
+## Ampliación vigente
+
+- [Tres pendientes del bloque 4](complemento-bloque4.md).
+- [Cobertura Java y procedencia](cobertura-java.md).
+- [Fuentes de diagramas](../diagramas/README.md).
+
+## Verificación local del complemento
+
+Las suites Java de esta ampliación aprobaron **831 pruebas del backend y 75
+de Empresa de Agua**. La cobertura de líneas del backend fue **88,73 %**
+(4.417/4.978). Los [resultados y ajustes del entorno](cobertura-java.md) quedan
+registrados; falta comprobar la ampliación en Jenkins Windows y el disparo SCM.

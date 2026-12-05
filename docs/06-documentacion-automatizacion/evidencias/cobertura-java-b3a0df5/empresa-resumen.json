@@ -1,0 +1,60 @@
+{
+  "esquema": 2,
+  "inicio_utc": "2026-12-05T17:32:34.3222491Z",
+  "fin_utc": "2026-12-05T17:32:48.8419409Z",
+  "componente": "Empresa",
+  "solo_comprobar": false,
+  "estado": "APROBADO",
+  "revision_git": "b3a0df55e46a988a59bcdb9496adfcd149746c51",
+  "pasos": [
+    {
+      "nombre": "Java disponible (usar JDK 21)",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "Compilador Java disponible",
+      "estado": "APROBADO",
+      "codigo": 0
+    },
+    {
+      "nombre": "empresa-agua clean verify",
+      "estado": "APROBADO",
+      "codigo": 0
+    }
+  ],
+  "pruebas_java": {
+    "empresa-agua": {
+      "pruebas": 75,
+      "fallos": 0,
+      "errores": 0,
+      "omitidas": 0,
+      "clases": 7
+    }
+  },
+  "cobertura_java": {
+    "empresa-agua": {
+      "clases": 67,
+      "lineas": {
+        "total": 1183,
+        "cubiertas": 519,
+        "sin_cubrir": 664,
+        "porcentaje": 43.87
+      },
+      "ramas": {
+        "total": 482,
+        "cubiertas": 184,
+        "sin_cubrir": 298,
+        "porcentaje": 38.17
+      },
+      "instrucciones": {
+        "total": 5803,
+        "cubiertas": 2563,
+        "sin_cubrir": 3240,
+        "porcentaje": 44.17
+      }
+    }
+  },
+  "cobertura_dart": null,
+  "alcance": "Verificacion tecnica; no inicia servicios ni prueba recepcion fisica o distribucion."
+}

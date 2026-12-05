@@ -44,7 +44,7 @@ Se utilizarán cuatro capas:
 | Dominio | Contener las reglas de validación, consumo, periodos, costos, proyección y comparación para alertas, además de los contratos necesarios. |
 | Aplicación | Coordinar los casos de uso de acceso, consultas, actualización, notificaciones y administración mediante los contratos del núcleo. |
 | Infraestructura | Implementar los contratos de almacenamiento, sesiones e integración con las API externas y el servicio de notificaciones. |
-| Presentación | Recibir solicitudes, interpretar sus parámetros, ejecutar los casos de uso y presentar resultados mediante la API y la interfaz web. |
+| Presentación | Recibir solicitudes, interpretar sus parámetros, ejecutar los casos de uso y presentar resultados mediante la API REST. El cliente Flutter consume sus resultados. |
 
 ## Regla de dependencias
 
@@ -52,7 +52,7 @@ Las dependencias del núcleo no apuntarán hacia las capas externas.
 
 Se establecen las siguientes reglas:
 
-- El dominio no importará Express, acceso a archivos,
+- El dominio no importará Spring, JDBC, acceso a archivos,
   clientes HTTP ni servicios de notificaciones.
 - La aplicación utilizará el dominio y los contratos del núcleo,
   sin depender de implementaciones concretas de infraestructura.
@@ -64,21 +64,16 @@ Se establecen las siguientes reglas:
   en la raíz de composición y el arranque del sistema.
 
 El dominio y la aplicación podrán utilizar las capacidades
-del lenguaje JavaScript sin incorporar dependencias
+del lenguaje Java sin incorporar dependencias
 de los frameworks o servicios externos.
 
 ## Contratos y adaptadores
 
 Los contratos expresarán las operaciones que necesita el núcleo.
 
-En el boilerplate se encuentran en
-`src/dominio/contratos/puertos.js` y representan:
-
-- La fuente de suministros, lecturas, tarifas y recibos.
-- La fuente de validación y consulta del DNI.
-- El repositorio propio de Nivora.
-- El gestor de sesiones.
-- El emisor de notificaciones.
+En la implementación Java están en los paquetes de dominio, con interfaces
+como `FuenteSuministros`, `FuenteIdentidad`, `ConsultaLecturasPeriodo`,
+`RepositorioLecturas` y los contratos de sesiones y emisores.
 
 Los adaptadores se ubicarán en infraestructura.
 
@@ -93,7 +88,7 @@ el adaptador deberá transformarlos al formato requerido por Nivora.
 ## Justificación
 
 La separación permite probar las reglas de negocio
-sin iniciar la interfaz web ni depender de los servicios externos.
+sin iniciar la interfaz cliente ni depender de los servicios externos.
 
 Mantener los cálculos en el núcleo evita que la pantalla
 y otros consumidores de la API implementen versiones
@@ -111,7 +106,7 @@ o una interfaz.
 ## Consecuencias
 
 - Será necesario mantener contratos explícitos y adaptadores.
-- Las reglas no deberán duplicarse en la interfaz web.
+- Las reglas no deberán duplicarse en la interfaz cliente.
 - Los casos de aplicación coordinarán las operaciones,
   mientras que el dominio determinará qué datos y cálculos son válidos.
 - La selección de implementaciones concretas permanecerá
@@ -138,26 +133,19 @@ su ejecución aislada.
 Se adopta Clean Architecture para mantener el núcleo
 independiente de esas implementaciones.
 
-## Relación con el boilerplate
+## Implementación vigente — 5 de diciembre de 2026
 
-El boilerplate propio de Nivora utiliza las carpetas:
+Cada módulo del backend Java separa dominio, aplicación, infraestructura y
+presentación. Los contratos son interfaces Java, por ejemplo
+`ConsultaLecturasPeriodo` y `RepositorioRecuperacionLecturas`. Las clases
+`*Jdbc` implementan persistencia y las clases HTTP la comunicación externa.
+Las configuraciones Spring construyen los casos de uso y conectan sus objetos.
 
-- `src/dominio`
-- `src/aplicacion`
-- `src/infraestructura`
-- `src/presentacion`
+`ConsultarConsumoActual` utiliza contratos, calendario y reloj; no conoce JDBC
+ni controladores. `ConsumoPeriodo` contiene el cálculo. El cliente Flutter
+consume la API y presenta sus resultados. `DependenciasArquitecturaTests`
+comprueba límites de importación del núcleo Java.
 
-`src/app.js` conecta los casos de uso con sus adaptadores.
-`src/server.js` prepara el almacenamiento, inicia los servidores
-y organiza las tareas periódicas de actualización y entrega.
-
-Las pruebas de dominio se ejecutan sin navegador ni servidor.
-Las pruebas de integración verifican la API y su comunicación
-con los servicios locales simulados.
-
-La ejecución de `npm run verificar` comprobó que los 11 archivos
-del núcleo revisados solo importan las capas permitidas.
-
-Esta comprobación respalda la separación inicial,
-sin acreditar que todos los requisitos estén implementados
-ni que todos los límites arquitectónicos estén verificados.
+El boilerplate conserva valor histórico. Sus 11 archivos y verificaciones
+iniciales no son un recuento del núcleo actual. Ver
+[enfoque vigente](../02-arquitectura-software/enfoque-arquitectonico.md).
