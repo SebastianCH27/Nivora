@@ -1,0 +1,18 @@
+Running Gradle task 'assembleRelease'...                          477,6s
+Built build\app\outputs\flutter-apk\app-release.apk (49.3MB)
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Nivora
+Signer #1 certificate SHA-256 digest: 5dab5a293c5c65902eaad2a0071920b2518c6450d1d09a0b4b6ce1526a83745b
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+APK DE ENTREGA COMPILADO Y FIRMA VERIFICADA
+APK: C:\Users\HP\Desktop\Nivora\tecnologia\resultados\distribucion\android-20261206-013818-928c6cea\Nivora-android.apk
+Resumen: C:\Users\HP\Desktop\Nivora\tecnologia\resultados\distribucion\android-20261206-013818-928c6cea\resumen.json
+Copia solo el APK al celular. La firma privada permanece en tu PC.

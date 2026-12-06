@@ -135,6 +135,13 @@ manuales conservan su propia evidencia. Siguen **5. Distribución** y **6. Dise�
 como etapas separadas; el logo, icono definitivo y presentación general
 corresponden a diseño final.
 
+El [bloque 5 de distribución](docs/07-distribucion/README.md) ya cuenta con un APK
+Android release con firma propia y conexión HTTPS por ngrok para la presentación.
+La [validación Android](docs/07-distribucion/validacion-android-ed9da2f.md)
+registra su compilación en Windows, instalación, funcionamiento y avisos visibles
+con la app abierta y después de retirarla de Recientes. El bloque 5 sigue en
+curso: falta la distribución Windows. El diseño final conserva su etapa posterior.
+
 
 ## Dependencias del laboratorio inicial (histórico)
 

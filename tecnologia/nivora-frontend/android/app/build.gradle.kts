@@ -15,6 +15,12 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
+// La firma privada se conserva fuera del repositorio. El ayudante de entrega
+// solicita la clave y la transmite solo al proceso de compilacion.
+val almacenEntrega = providers.environmentVariable("NIVORA_ANDROID_ALMACEN").orNull
+val aliasEntrega = providers.environmentVariable("NIVORA_ANDROID_ALIAS").orNull
+val claveEntrega = providers.environmentVariable("NIVORA_ANDROID_CLAVE").orNull
+
 android {
     namespace = "pe.nivora.nivora_frontend"
     compileSdk = flutter.compileSdkVersion
@@ -40,11 +46,35 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = almacenEntrega?.let { file(it) }
+            storeType = "PKCS12"
+            keyAlias = aliasEntrega
+            storePassword = claveEntrega
+            keyPassword = claveEntrega
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+}
+
+// Debug y las comprobaciones sin APK siguen funcionando sin firma de entrega.
+// Una compilacion release incompleta nunca debe producir un APK sin firmar.
+tasks.configureEach {
+    if (name == "preReleaseBuild") {
+        doFirst {
+            check(!almacenEntrega.isNullOrBlank() &&
+                !aliasEntrega.isNullOrBlank() && !claveEntrega.isNullOrBlank()) {
+                "Falta la firma de entrega. Ejecuta herramientas/CompilarEntregaAndroid.ps1."
+            }
+            check(file(almacenEntrega!!).isFile) {
+                "No existe el almacen de firma Android configurado."
+            }
         }
     }
 }

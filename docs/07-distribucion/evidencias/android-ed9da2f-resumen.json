@@ -1,0 +1,10 @@
+{
+  "esquema": 1,
+  "estado": "COMPILADO_Y_FIRMA_VERIFICADA",
+  "fecha_utc": "2026-12-06T01:38:18.9031376Z",
+  "api_url": "https://gertrude-transformable-unfilially.ngrok-free.dev",
+  "archivo": "Nivora-android.apk",
+  "sha256": "c89fc092732645c9f2dd3dbe5baf61d62d93b54ddc24d8517ecbecf3dc4b980a",
+  "certificado_sha256": "5dab5a293c5c65902eaad2a0071920b2518c6450d1d09a0b4b6ce1526a83745b",
+  "alcance": "Compilacion release y firma; pendiente instalar y comprobar acceso y avisos en Android fisico."
+}

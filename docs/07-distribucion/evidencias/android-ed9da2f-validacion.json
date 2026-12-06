@@ -1,0 +1,51 @@
+{
+  "esquema": 1,
+  "estado": "VALIDADO_ANDROID_PARA_PRESENTACION",
+  "fecha_lima": "2026-12-05",
+  "zona_horaria": "America/Lima",
+  "base_preparacion_git": "ed9da2f3b0269e5610b05bd6945709fc4ca5e28d",
+  "arbol_al_compilar": "Base indicada mas cambios del ZIP de firma/compilacion, todavia sin commit. No se atribuye el APK al arbol limpio de la base.",
+  "procedencia": "Transcripcion normalizada de salidas de consola, capturas del inspector y del telefono y confirmaciones del responsable en la conversacion.",
+  "artefacto": {
+    "archivo": "Nivora-android.apk",
+    "sha256": "c89fc092732645c9f2dd3dbe5baf61d62d93b54ddc24d8517ecbecf3dc4b980a",
+    "certificado_sha256": "5dab5a293c5c65902eaad2a0071920b2518c6450d1d09a0b4b6ce1526a83745b",
+    "api_url": "https://gertrude-transformable-unfilially.ngrok-free.dev",
+    "verificacion_firma": "apksigner: Verifies, 1 firmante, esquema v2 verificado, CN=Nivora, RSA 2048"
+  },
+  "comprobaciones": {
+    "instalacion_funcionamiento": {
+      "resultado": "CONFIRMADO_POR_RESPONSABLE",
+      "evidencia_complementaria": "Listado ngrok compartido: inicio de sesion HTTP 201 y consumo actual HTTP 200."
+    },
+    "receptor": {
+      "resultado": "REGISTRADO",
+      "evidencia": "Captura: notificaciones activadas y Receptor registrado en el servidor. Los PUT de registro no son envios de avisos."
+    },
+    "aviso_app_abierta": {
+      "aceptacion_http": 204,
+      "duracion_http_ms": 914.01,
+      "confirmacion_visual": "Responsable: si llego el aviso."
+    },
+    "aviso_tras_retirar_de_recientes": {
+      "envio": "Replay desde el inspector local del PC, despues de indicar borrar el aviso previo y retirar Nivora de Recientes sin cerrar sesion.",
+      "aceptacion_http": 204,
+      "duracion_http_ms": 1470,
+      "confirmacion_visual": "Responsable confirmo una notificacion nueva y compartio la captura con dos POST distintos.",
+      "ausencia_proceso_medida": false,
+      "forzar_detencion_ensayado": false
+    }
+  },
+  "red_apk": "Wi-Fi visible en capturas; no se identifico si era la misma red del PC o distinta. No se registra una prueba del APK con datos moviles.",
+  "bloque_5": {
+    "estado": "EN_CURSO",
+    "pendiente": "Distribucion Windows"
+  },
+  "limites": [
+    "Cierre normal desde Recientes indicado y recepcion posterior confirmada; sin medicion de proceso con pidof.",
+    "Las duraciones HTTP no son tiempos de entrega de las notificaciones.",
+    "Modelo y version Android del otro celular no identificados.",
+    "No se atribuyen nuevas suites, cobertura, carga o prueba de todos los modulos a esta validacion.",
+    "El APK y el almacen privado no se copiaron al entorno de preparacion."
+  ]
+}

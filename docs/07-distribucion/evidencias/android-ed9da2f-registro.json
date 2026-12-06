@@ -1,0 +1,26 @@
+{
+  "esquema": 1,
+  "fecha_lima": "2026-12-05",
+  "zona_horaria": "America/Lima",
+  "base_preparacion_git": "ed9da2f3b0269e5610b05bd6945709fc4ca5e28d",
+  "procedencia": "Archivos normalizados a partir de contenido aportado en la conversacion; no son copias byte a byte de los originales Windows. Las capturas se examinaron en la conversacion y no se copian al repositorio.",
+  "sha256_apk_reportado": "c89fc092732645c9f2dd3dbe5baf61d62d93b54ddc24d8517ecbecf3dc4b980a",
+  "sha256_certificado_reportado": "5dab5a293c5c65902eaad2a0071920b2518c6450d1d09a0b4b6ce1526a83745b",
+  "archivos": [
+    {
+      "ruta": "android-ed9da2f-resumen.json",
+      "bytes": 501,
+      "sha256": "fbdd76b4d58a0050ed8d3a3e6b6769ed95d491028eb14710b01aaf2abee518cc"
+    },
+    {
+      "ruta": "android-ed9da2f-consola-extracto.txt",
+      "bytes": 1024,
+      "sha256": "24794f0cf3d3fe353547ae487c7ce7710386854d4bcc2af3381b60e8fe6419ea"
+    },
+    {
+      "ruta": "android-ed9da2f-validacion.json",
+      "bytes": 2679,
+      "sha256": "07145e3cfd766da335b430d46e268202f8a4ed6ec99169cec81c6024e0bb0a7c"
+    }
+  ]
+}

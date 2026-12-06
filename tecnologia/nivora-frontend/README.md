@@ -183,10 +183,15 @@ se describen en [Configuración de notificaciones](documentacion/configuracion-n
 
 El HTTP de desarrollo se limita a direcciones locales. Android permite tráfico en
 claro local solamente en la variante `debug`; la variante de publicación utiliza
-HTTPS con certificados válidos. Para otra URL se compila con
-`--dart-define=NIVORA_API_URL=https://TU_SERVIDOR`, reemplazando el marcador por el
-servidor real. El modo release rechaza HTTP; todavía se requiere configurar el
-servidor de publicación y la firma de distribución antes de publicar la aplicación.
+HTTPS con certificados válidos. El [procedimiento de entrega Android](../../docs/07-distribucion/README.md)
+crea una firma privada fuera del repositorio y compila con
+`--dart-define=NIVORA_API_URL=https://TU_SERVIDOR`, usando el origen real.
+`release` requiere la firma de entrega; `debug` conserva su firma de desarrollo.
+La presentación por Internet utiliza ngrok hacia el backend local en 8082.
+La [validación del APK de entrega](../../docs/07-distribucion/validacion-android-ed9da2f.md)
+confirma compilación en Windows, firma, instalación y avisos visibles en el
+Android elegido, con la app abierta y después de retirarla de Recientes.
+La distribución Windows sigue pendiente dentro del bloque 5.
 
 ## Alcance de esta entrega
 
