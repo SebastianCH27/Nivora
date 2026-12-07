@@ -62,6 +62,6 @@ No utilizar Forzar detención como equivalente al cierre normal.
 
 Los controles de preparación se detallan en
 [preparacion-solo-android.json](evidencias/preparacion-solo-android.json).
-Las suites completas Maven/Flutter, compilación Android y prueba física del
-APK ajustado quedan pendientes en el PC. Las pruebas anteriores no cierran
-esta revisión.
+La versión de presentación es Android `1.0.2+3`. El resultado de las suites
+de Maven y Flutter, la compilación firmada y la comprobación en el celular se
+registran en la [validación de Nivora 1.0.2](validacion-android-99b1854.md).

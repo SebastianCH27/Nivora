@@ -1,13 +1,15 @@
 # Bloque 5: distribución para la presentación
 
-Base de preparación: `ed9da2f3b0269e5610b05bd6945709fc4ca5e28d`.
-Estado: **en curso; Android validado para la presentación**. La
-[validación del APK](validacion-android-ed9da2f.md) registra compilación release
-en Windows, firma propia, instalación, funcionamiento y recepción de avisos
-con la app abierta y después de retirarla de Recientes.
-La distribución Windows se retira por decisión del responsable. El ajuste
-a Android se documenta en [ajuste-solo-android.md](ajuste-solo-android.md).
-Falta validar la revisión 1.0.1+2; la comprobación siguiente corresponde al APK anterior. El bloque 4 permanece cerrado.
+**El Bloque 5 queda cerrado para la presentación con Nivora 1.0.2
+(versión Android `1.0.2+3`).** Jenkins aprobó la revisión `99b1854` en la
+ejecución **#6**. El responsable confirmó la instalación del APK firmado y
+el funcionamiento de Consulta, Administración y el aviso de prueba en Android.
+Los resultados se recogen en la [validación de Nivora 1.0.2](validacion-android-99b1854.md).
+
+La distribución del cliente se dirige a Android conforme al
+[ajuste Solo Android](ajuste-solo-android.md). La
+[validación del primer APK firmado](validacion-android-ed9da2f.md) conserva
+las comprobaciones de esa versión. El Bloque 4 permanece cerrado.
 
 ## Conexión elegida
 
