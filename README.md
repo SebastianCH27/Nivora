@@ -135,18 +135,17 @@ y 94,58 % de Flutter. El
 [cierre del bloque 4](docs/06-documentacion-automatizacion/cierre-bloque4-7776cbb.md)
 confirma el disparo por SCM y SUCCESS sobre `7776cbb`, con 88,71 % de líneas
 del backend en esa ejecución automática y 94,58 % de Flutter. Los resultados
-manuales conservan su propia evidencia. Siguen **5. Distribución** y **6. Diseño final**,
-como etapas separadas; el logo, icono definitivo y presentación general
-corresponden a diseño final.
+manuales conservan su propia evidencia.
 
-El [bloque 5 de distribución](docs/07-distribucion/README.md) ya cuenta con un APK
-Android release con firma propia y conexión HTTPS por ngrok para la presentación.
-La [validación Android](docs/07-distribucion/validacion-android-ed9da2f.md)
-registra su compilación en Windows, instalación, funcionamiento y avisos visibles
-con la app abierta y después de retirarla de Recientes. La entrega Windows se retira por decisión del responsable. Falta verificar
-el ajuste Android, compilar el APK 1.0.1+2 con la misma firma y comprobarlo en
-el celular. El diseño final conserva su etapa posterior.
+El [Bloque 5 de distribución Android](docs/07-distribucion/README.md)
+se cerró con Nivora 1.0.2. La
+[validación de esa revisión](docs/07-distribucion/validacion-android-99b1854.md)
+reúne el resultado de Jenkins #6, la compilación del APK firmado y las
+comprobaciones de Consulta, Administración y Avisos en el celular.
 
+El [Bloque 6 de diseño final](docs/08-diseno-final/README.md) se cerró
+con Nivora 1.0.3. La versión reúne el rediseño de las pantallas y el ícono
+de la gota, comprobado en la lista de aplicaciones de Android.
 
 ## Dependencias del laboratorio inicial (histórico)
 
