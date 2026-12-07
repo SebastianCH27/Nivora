@@ -5,7 +5,9 @@ Estado: **en curso; Android validado para la presentación**. La
 [validación del APK](validacion-android-ed9da2f.md) registra compilación release
 en Windows, firma propia, instalación, funcionamiento y recepción de avisos
 con la app abierta y después de retirarla de Recientes.
-La distribución Windows sigue pendiente. El bloque 4 permanece cerrado.
+La distribución Windows se retira por decisión del responsable. El ajuste
+a Android se documenta en [ajuste-solo-android.md](ajuste-solo-android.md).
+Falta validar la revisión 1.0.1+2; la comprobación siguiente corresponde al APK anterior. El bloque 4 permanece cerrado.
 
 ## Conexión elegida
 

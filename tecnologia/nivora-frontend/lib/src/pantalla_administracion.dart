@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api_nivora.dart';
 import 'controlador_administracion.dart';
+import 'diseno_nivora.dart';
 import 'formulario_administrativo.dart';
 import 'navegacion_retroceso.dart';
 import 'vista_datos_administrativos.dart';
@@ -41,114 +42,84 @@ class _AccesoAdministrativoState extends State<AccesoAdministrativo> {
   @override
   Widget build(BuildContext context) {
     final c = widget.controlador;
-    final pantalla = Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(28),
-                  child: Form(
-                    key: form,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Icon(
-                          Icons.water_drop_outlined,
-                          size: 40,
-                          color: Color(0xFF087F8C),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'Administración de Nivora',
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Ingresa con tu cuenta administrativa. Las opciones disponibles dependen de tus permisos.',
-                        ),
-                        const SizedBox(height: 24),
-                        TextFormField(
-                          controller: usuario,
-                          enabled: !c.bloqueado,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          textInputAction: TextInputAction.next,
-                          decoration: const InputDecoration(
-                            labelText: 'Usuario administrativo',
-                          ),
-                          validator: (v) =>
-                              usuarioAdministrativoValido((v ?? '').trim())
-                              ? null
-                              : 'Usa de 3 a 50 caracteres y comienza con una letra.',
-                        ),
-                        const SizedBox(height: 18),
-                        TextFormField(
-                          controller: clave,
-                          enabled: !c.bloqueado,
-                          obscureText: !visible,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          enableIMEPersonalizedLearning: false,
-                          autofillHints: const [],
-                          onFieldSubmitted: (_) => ingresar(),
-                          decoration: InputDecoration(
-                            labelText: 'Clave administrativa',
-                            suffixIcon: IconButton(
-                              tooltip: visible
-                                  ? 'Ocultar clave'
-                                  : 'Mostrar clave',
-                              onPressed: c.bloqueado
-                                  ? null
-                                  : () => setState(() => visible = !visible),
-                              icon: Icon(
-                                visible
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                              ),
-                            ),
-                          ),
-                          validator: (v) =>
-                              (v ?? '').isNotEmpty &&
-                                  (v ?? '').runes.length <= 128
-                              ? null
-                              : 'Ingresa tu clave administrativa.',
-                        ),
-                        const SizedBox(height: 16),
-                        if (c.aviso != null)
-                          Text(
-                            c.aviso!,
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                          ),
-                        if (c.mensaje != null) Text(c.mensaje!),
-                        const SizedBox(height: 16),
-                        FilledButton(
-                          onPressed: c.bloqueado ? null : ingresar,
-                          child: Text(
-                            c.ocupado
-                                ? 'Validando acceso…'
-                                : c.segundosEspera > 0
-                                ? 'Espera ${c.segundosEspera} s'
-                                : 'Ingresar a administración',
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        TextButton(
-                          onPressed: c.bloqueado ? null : widget.volver,
-                          child: const Text('Volver a consulta de suministro'),
-                        ),
-                      ],
-                    ),
+    final pantalla = MarcoAcceso(
+      administracion: true,
+      accionSecundaria: TextButton(
+        onPressed: c.bloqueado ? null : widget.volver,
+        child: const Text('Volver a consulta'),
+      ),
+      formulario: Form(
+        key: form,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Administración de Nivora',
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(color: azulNivora, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: usuario,
+              enabled: !c.bloqueado,
+              autocorrect: false,
+              enableSuggestions: false,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(
+                labelText: 'Usuario administrativo',
+              ),
+              validator: (v) => usuarioAdministrativoValido((v ?? '').trim())
+                  ? null
+                  : 'Usa de 3 a 50 caracteres y comienza con una letra.',
+            ),
+            const SizedBox(height: 18),
+            TextFormField(
+              controller: clave,
+              enabled: !c.bloqueado,
+              obscureText: !visible,
+              autocorrect: false,
+              enableSuggestions: false,
+              enableIMEPersonalizedLearning: false,
+              autofillHints: const [],
+              onFieldSubmitted: (_) => ingresar(),
+              decoration: InputDecoration(
+                labelText: 'Clave administrativa',
+                suffixIcon: IconButton(
+                  tooltip: visible ? 'Ocultar clave' : 'Mostrar clave',
+                  onPressed: c.bloqueado
+                      ? null
+                      : () => setState(() => visible = !visible),
+                  icon: Icon(
+                    visible
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
                   ),
                 ),
               ),
+              validator: (v) =>
+                  (v ?? '').isNotEmpty && (v ?? '').runes.length <= 128
+                  ? null
+                  : 'Ingresa tu clave administrativa.',
             ),
-          ),
+            const SizedBox(height: 16),
+            if (c.aviso != null)
+              Text(
+                c.aviso!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            if (c.mensaje != null) Text(c.mensaje!),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: c.bloqueado ? null : ingresar,
+              child: Text(
+                c.ocupado
+                    ? 'Validando acceso…'
+                    : c.segundosEspera > 0
+                    ? 'Espera ${c.segundosEspera} s'
+                    : 'Ingresar a administración',
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -552,30 +523,56 @@ class _PanelAdministracionState extends State<PanelAdministracion> {
     );
   }
 
-  Widget inicio() => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Text(
-        'Hola, ${c.sesion!.nombre}',
-        style: Theme.of(context).textTheme.headlineSmall,
-      ),
-      const SizedBox(height: 8),
-      const Text(
-        'Consulta el estado del servicio y administra las opciones habilitadas para tu cuenta.',
-      ),
-      const SizedBox(height: 20),
-      for (final m in disponibles.where((m) => m.id != 'inicio'))
-        Card(
-          child: ListTile(
-            leading: Icon(m.icono, color: const Color(0xFF087F8C)),
-            title: Text(m.titulo),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: c.bloqueado ? null : () => seleccionar(m.id),
+  Widget inicio() => EntradaPanel(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: degradadoNivora,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.admin_panel_settings_outlined,
+                  color: Colors.white,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Panel de administración',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Hola, ${c.sesion!.nombre}',
+                  style: const TextStyle(color: Color(0xFFC4EFEC)),
+                ),
+              ],
+            ),
           ),
         ),
-      const SizedBox(height: 12),
-      boton('Actualizar sesión y permisos', c.actualizarSesion),
-    ],
+        const SizedBox(height: 14),
+        CuadriculaPanel(
+          children: [
+            for (final m in disponibles.where((m) => m.id != 'inicio'))
+              OpcionPanel(
+                icono: m.icono,
+                titulo: m.titulo,
+                onTap: c.bloqueado ? null : () => seleccionar(m.id),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        boton('Actualizar sesión y permisos', c.actualizarSesion),
+      ],
+    ),
   );
   Widget contenido() {
     final s = c.sesion!;

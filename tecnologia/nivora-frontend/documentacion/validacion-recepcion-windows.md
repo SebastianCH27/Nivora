@@ -1,5 +1,8 @@
 # Validación de recepción Windows
 
+> **Alcance actualizado:** Nivora se entrega solo para celulares Android. Los resultados de Windows de este documento son antecedentes de una plataforma retirada; no son instrucciones ni validaciones de la versión actual. Véase [ADR-006](../../../docs/decisiones/ADR-006-solo-android.md).
+
+
 Los resultados siguientes conservan las pruebas técnicas y su estado histórico.
 El receptor volvió a registrarse a las 03:13 Lima y su estado activo se confirmó
 posteriormente. El aviso automático de recibo se presentó a las 15:27 Lima,

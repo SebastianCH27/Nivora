@@ -1,6 +1,6 @@
 # Principios de diseño
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 ![Principios aplicados al módulo de lecturas](../../img/solid-lecturas-nivora.png)
 
@@ -15,7 +15,7 @@
 | Inversión de dependencias | Aplicación conoce contratos; infraestructura los implementa. | La composición concreta queda en configuraciones externas al núcleo. |
 
 Las reglas de consumo, costos y proyección permanecen en el backend. Flutter
-presenta datos y resuelve la interacción de Android/Windows. Los parámetros
+presenta datos y resuelve la interacción de Android. Los parámetros
 se validan en las fronteras y los estados parciales o incompatibles se expresan
 sin convertir ausencia de datos en consumo cero.
 

@@ -29,13 +29,7 @@ class PantallaNotificaciones extends StatelessWidget {
             color: _azul,
           ),
         ),
-        const SizedBox(height: 12),
-        const Text(
-          'Revisa las alertas de consumo y los avisos de recibos de tu suministro. '
-          'La marca de lectura se comparte entre quienes consultan el mismo suministro.',
-          style: TextStyle(height: 1.5),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 14),
         ConfiguracionNotificaciones(controlador: control),
         const SizedBox(height: 20),
         Wrap(
@@ -73,11 +67,7 @@ class PantallaNotificaciones extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 16),
-        const Text(
-          'Del más reciente al más antiguo · hasta 20 por consulta',
-          style: TextStyle(height: 1.5, color: Color(0xFF536976)),
-        ),
+
         if (control.consultandoNotificaciones || control.saliendo) ...[
           const SizedBox(height: 16),
           const LinearProgressIndicator(),

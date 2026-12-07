@@ -1,6 +1,6 @@
 # Nivel 4 · Código del módulo de lecturas
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 Se detalla la recuperación con corte y la consulta del consumo actual. Todos
 los tipos nombrados existen en el backend Java. Se seleccionan miembros

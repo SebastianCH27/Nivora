@@ -27,19 +27,19 @@ skinparam nodesep 40
 skinparam ranksep 60
 title Nivora · Contenedores y comunicaciones
 rectangle "Nivora" {
- rectangle "Cliente Android / Windows\nFlutter · Dart\nConsulta y administración" as App #DCEBFA
+ rectangle "Cliente Android\nFlutter · Dart\nConsulta y administración" as App #DCEBFA
  rectangle "Backend propio · 8082\nJava 21 · Spring Boot 4.1.2\nAPI REST y monolito modular" as Api #DCEBFA
  database "Datos Nivora\nMySQL · nivora\nEstado operativo y sesiones" as DB #E4F1E8
 }
 rectangle "Empresa de Agua · 8081\nJava · Spring Boot · MySQL\nServicio simulado separado" as Agua
 rectangle "APIsPERU\nConsulta DNI\nHTTPS / JSON" as Identidad
-rectangle "FCM / WNS / Web Push\nEntrega a receptores\nHTTPS" as Push
+rectangle "FCM / Web Push\nEntrega a receptores\nHTTPS" as Push
 App -down-> Api : REST / JSON · Bearer
 Api -down-> DB : JDBC
 Api -down-> Agua : HTTP / JSON local
 Api -down-> Identidad : HTTPS / JSON
 Api -down-> Push : Solicitud de entrega
-Push -up-> App : FCM Android / WNS Windows
+Push -up-> App : FCM Android
 legend bottom
 HTTP de bucle local en desarrollo; transporte público según configuración HTTPS.
 Jenkins verifica el código; no es un contenedor funcional de Nivora.

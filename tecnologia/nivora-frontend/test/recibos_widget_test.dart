@@ -15,8 +15,8 @@ Future<void> abrirRecibos(WidgetTester tester, ServicioPrueba api) async {
   );
   await tester.enterText(find.byType(TextFormField).at(0), '0013100390');
   await tester.enterText(find.byType(TextFormField).at(1), '01234567');
-  await tester.ensureVisible(find.text('Ingresar'));
-  await tester.tap(find.text('Ingresar'));
+  await tester.ensureVisible(find.text('Consultar mi suministro'));
+  await tester.tap(find.text('Consultar mi suministro'));
   await tester.pumpAndSettle();
   expect(api.consultasRecibos, 0);
   await tester.ensureVisible(find.text('Recibos'));
@@ -31,6 +31,7 @@ void main() {
       final api = ServicioPrueba();
       await abrirRecibos(tester, api);
       expect(find.text('Recibo EA-202610-001'), findsOneWidget);
+      expect(find.text('Último recibo'), findsOneWidget);
       expect(find.text('Importe del recibo'), findsNWidgets(12));
       expect(find.text('S/ 13.46'), findsNWidgets(12));
       expect(
@@ -53,8 +54,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Periodo de análisis de Nivora'), findsNothing);
-      await tester.ensureVisible(find.text('Consumo actual'));
-      await tester.tap(find.text('Consumo actual'));
+      await tester.ensureVisible(find.text('Consumo'));
+      await tester.tap(find.text('Consumo'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Recibos'));
       await tester.pumpAndSettle();

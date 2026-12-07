@@ -57,32 +57,6 @@ void main() {
     await expectLater(dispositivo.identificar(), throwsA(isA<FalloApi>()));
     await expectLater(dispositivo.consultarPermiso(), throwsA(isA<FalloApi>()));
   });
-  test(
-    'conserva referencia de Windows sin convertir el fallo en permiso',
-    () async {
-      messenger.setMockMethodCallHandler(
-        canal,
-        (call) async => throw PlatformException(
-          code: 'WINDOWS_NOTIFICACIONES',
-          details: {'etapa': 'CREAR_ACCESO', 'hresult': '0x800401F0'},
-        ),
-      );
-      await expectLater(
-        dispositivo.solicitarPermiso(),
-        throwsA(
-          isA<FalloApi>().having(
-            (e) => e.mensaje,
-            'referencia',
-            contains('CREAR_ACCESO/0x800401F0'),
-          ),
-        ),
-      );
-      await expectLater(
-        dispositivo.consultarPermiso(),
-        throwsA(isA<FalloApi>()),
-      );
-    },
-  );
   for (final detalles in <Object?>[
     null,
     'texto',
@@ -95,7 +69,7 @@ void main() {
         messenger.setMockMethodCallHandler(
           canal,
           (call) async => throw PlatformException(
-            code: 'WINDOWS_NOTIFICACIONES',
+            code: 'NOTIFICACIONES',
             details: detalles,
           ),
         );

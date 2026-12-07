@@ -1,4 +1,5 @@
 pipeline {
+    // Windows es el sistema del nodo Jenkins; la aplicacion de entrega es Android.
     agent { label 'windows' }
     triggers {
         // Comprueba main cada cinco minutos mientras Jenkins esta activo.
@@ -12,7 +13,6 @@ pipeline {
     }
     parameters {
         booleanParam(name: 'GENERAR_APK', defaultValue: false, description: 'Compilar APK debug despues de las pruebas')
-        booleanParam(name: 'GENERAR_WINDOWS', defaultValue: false, description: 'Compilar bundle Windows debug despues de las pruebas')
     }
     environment {
         CI = 'true'
@@ -43,7 +43,7 @@ pipeline {
         stage('Verificar proyecto') {
             steps {
                 powershell encoding: 'UTF-8', script: '''
-                    & './tecnologia/herramientas/VerificarProyecto.ps1' -GenerarApk:($env:GENERAR_APK -eq 'true') -GenerarWindows:($env:GENERAR_WINDOWS -eq 'true')
+                    & './tecnologia/herramientas/VerificarProyecto.ps1' -GenerarApk:($env:GENERAR_APK -eq 'true')
                     exit $LASTEXITCODE
                 '''
             }

@@ -40,38 +40,36 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('permiso explícito y activación separada', (tester) async {
+  testWidgets('el interruptor solicita el permiso y guarda la preferencia', (
+    tester,
+  ) async {
     await mostrar(tester);
     expect(find.text('Permiso del sistema: Pendiente'), findsOneWidget);
     expect(d.solicitudes, 0);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).onChanged,
-      isNull,
-    );
-    await tester.ensureVisible(find.text('Solicitar permiso'));
-    await tester.tap(find.text('Solicitar permiso'));
-    await tester.pumpAndSettle();
-    expect(find.text('Permiso del sistema: Concedido'), findsOneWidget);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      false,
-    );
     await tester.ensureVisible(find.byType(SwitchListTile));
     await tester.tap(find.byType(SwitchListTile));
     await tester.pumpAndSettle();
+    expect(d.solicitudes, 1);
+    expect(find.text('Permiso del sistema: Concedido'), findsOneWidget);
+    expect(
+      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+      true,
+    );
     expect(find.text('Estado guardado: activadas'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
   testWidgets('denegado conserva desactivadas y abre ajustes', (tester) async {
     d.permiso = PermisoNotificaciones.denegado;
+    await c.configurarNotificaciones();
     await mostrar(tester);
     expect(find.text('Permiso del sistema: Denegado'), findsOneWidget);
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).onChanged,
-      isNull,
+    final interruptor = tester.widget<SwitchListTile>(
+      find.byType(SwitchListTile),
     );
-    await tester.ensureVisible(find.text('Abrir ajustes del sistema'));
-    await tester.tap(find.text('Abrir ajustes del sistema'));
+    expect(interruptor.value, isFalse);
+    expect(interruptor.onChanged, isNull);
+    await tester.ensureVisible(find.text('Abrir ajustes'));
+    await tester.tap(find.text('Abrir ajustes'));
     await tester.pumpAndSettle();
     expect(d.ajustes, 1);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -130,30 +128,6 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }
-  testWidgets('Windows explica que solicitar no abre el diálogo de Android', (
-    tester,
-  ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    await mostrar(tester);
-    expect(
-      find.textContaining('En Windows no aparece un diálogo'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('aviso de prueba'), findsOneWidget);
-    await tester.ensureVisible(find.text('Solicitar permiso'));
-    await tester.tap(find.text('Solicitar permiso'));
-    await tester.pumpAndSettle();
-    expect(
-      find.textContaining('Permiso concedido. Puedes activar'),
-      findsOneWidget,
-    );
-    expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-      false,
-    );
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
   testWidgets('volver sin cambios no mueve el panel ni bloquea los controles', (
     tester,
   ) async {
@@ -193,10 +167,10 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('cambiar de ventana repetidamente conserva el panel en la app', (
+  testWidgets('volver repetidamente a la app Android conserva el panel', (
     tester,
   ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
     tester.view.physicalSize = const Size(1200, 800);
     tester.view.devicePixelRatio = 1;
@@ -211,11 +185,11 @@ void main() {
     await tester.pumpWidget(NivoraApp(api: api, dispositivo: d));
     await tester.enterText(find.byType(TextFormField).at(0), '0013100390');
     await tester.enterText(find.byType(TextFormField).at(1), '01234567');
-    await tester.ensureVisible(find.text('Ingresar'));
-    await tester.tap(find.text('Ingresar'));
+    await tester.ensureVisible(find.text('Consultar mi suministro'));
+    await tester.tap(find.text('Consultar mi suministro'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Notificaciones'));
-    await tester.tap(find.text('Notificaciones'));
+    await tester.ensureVisible(find.text('Avisos'));
+    await tester.tap(find.text('Avisos'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Configurar notificaciones'));
     await tester.tap(find.text('Configurar notificaciones'));

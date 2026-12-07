@@ -1,5 +1,8 @@
 # Prueba aislada WNS en Windows
 
+> **Alcance actualizado:** Nivora se entrega solo para celulares Android. Los resultados de Windows de este documento son antecedentes de una plataforma retirada; no son instrucciones ni validaciones de la versión actual. Véase [ADR-006](../../../docs/decisiones/ADR-006-solo-android.md).
+
+
 Esta entrega es un receptor de diagnóstico previo a la integración con Flutter.
 No se presenta como recepción terminada de Nivora: faltan enlazar el receptor con
 las preferencias/suministros, la API y la cola de avisos reales del backend.

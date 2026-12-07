@@ -1,6 +1,7 @@
 # Fuentes de los diagramas vigentes
 
-Corte: 5 de diciembre de 2026; código base `b3a0df5`.
+Fuentes actualizadas al alcance Android sobre `d4d68ba`. Los diagramas de
+lecturas conservan su código; las vistas de cliente y entrega retiran Windows/WNS.
 Las fuentes PlantUML no descargan includes ni recursos externos.
 Las imágenes PNG y SVG se conservan en `docs/img` con los nombres enlazados
 por los documentos. Los duplicados de clases/componentes mantienen enlaces

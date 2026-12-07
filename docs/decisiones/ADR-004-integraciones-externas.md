@@ -192,8 +192,7 @@ No se presenta como conexión directa de Nivora con RENIEC. Las pruebas
 controladas de contratos y transporte están descritas en
 [contratos externos](../../tecnologia/nivora-backend/documentacion/contratos-externos.md).
 
-Los emisores `EmisorFcmHttp`, `EmisorWnsHttp` y `EmisorWebPushHttp` implementan
-los canales del backend. Flutter Android recibe mediante FCM y Windows mediante
-WNS. Los registros físicos anteriores conservan su fecha y alcance; no se
+Los emisores `EmisorFcmHttp` y `EmisorWebPushHttp` implementan
+los canales conservados del backend. Flutter Android recibe mediante FCM. Los registros físicos anteriores conservan su fecha y alcance; no se
 deduce recepción visible de una respuesta HTTP del proveedor. El cliente web
 del boilerplate no equivale al cliente Flutter vigente.

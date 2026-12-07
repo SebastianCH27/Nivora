@@ -25,7 +25,7 @@ hide empty members
 title Nivora · Consultar consumo actual
 hide footbox
 autonumber
-participant "Flutter\nAndroid / Windows" as App
+participant "Flutter\nAndroid" as App
 participant "ConsumoActual\nController" as Control
 participant "ConsultarConsumo\nActual" as Caso
 participant "ConsultaLecturas\nPeriodoJdbc" as Repo

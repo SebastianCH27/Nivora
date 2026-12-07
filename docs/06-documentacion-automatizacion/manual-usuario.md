@@ -1,7 +1,7 @@
 # Manual de uso de Nivora
 
-El alcance actual es agua potable. Windows muestra navegación lateral; el
-celular permite elegir la sección administrativa desde el selector superior.
+El alcance actual es agua potable en celulares Android. El celular permite
+elegir la sección administrativa desde el selector superior.
 
 ## Consulta del suministro
 
@@ -31,7 +31,7 @@ fecha de medición y versión tarifaria, no dos condiciones distintas.
 
 Comprobar permiso del sistema, activación para el suministro y receptor de la
 plataforma. Cada instalación y suministro conserva su propia preferencia.
-Android usa FCM y Windows WNS. El dispositivo necesita conexión y el backend
+Android usa FCM. El dispositivo necesita conexión y el backend
 poder despachar. La bandeja conserva los avisos del servidor aunque esté
 desactivado el permiso visual del sistema.
 

@@ -31,7 +31,7 @@ actor "Administrador" as Admin
 rectangle "Nivora\nMonitoreo del consumo de agua\nConsulta, administración y avisos" as N #DCEBFA
 rectangle "Empresa de Agua\nFuente simulada\nSuministros, lecturas, tarifas y recibos" as Agua
 rectangle "APIsPERU\nConsulta de DNI\nProveedor de identidad" as Identidad
-rectangle "FCM / WNS / Web Push\nServicios de entrega\nAvisos al dispositivo" as Push
+rectangle "FCM / Web Push\nServicios de entrega\nAvisos al dispositivo" as Push
 Usuario -down-> N
 Admin -down-> N
 N -down-> Agua

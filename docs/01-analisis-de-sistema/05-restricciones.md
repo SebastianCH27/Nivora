@@ -7,7 +7,7 @@ al diseñar y desarrollar el sistema.
 
 | ID | Restricción | Descripción |
 |----|-------------|-------------|
-| RC01 | Acceso desde distintos dispositivos | Las interfaces deben adaptarse a celulares, laptops, computadoras y otros dispositivos compatibles, permitiendo utilizar las funciones de consulta. |
+| RC01 | Acceso desde distintos dispositivos | La aplicación se entrega para celulares Android compatibles, con interfaz adaptable al tamaño de pantalla y las funciones de consulta y administración. Se retira el cliente de escritorio según ADR-006. |
 | RC02 | Control de versiones | El código y la documentación deben gestionarse mediante Git y GitHub. Los avances del laboratorio se registrarán en la rama main mediante commits y pushes. |
 | RC03 | API REST propia | La comunicación entre las interfaces y el backend de Nivora debe realizarse mediante una API REST propia, compartiendo las reglas de negocio. |
 | RC04 | Integración simulada con la empresa de agua | En esta primera etapa, los suministros, lecturas, tarifas y recibos deben obtenerse mediante una API simulada que represente al sistema de la empresa. La conexión real quedará para una etapa posterior. |

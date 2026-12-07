@@ -7,7 +7,9 @@ estaban sin commit durante la compilación. El APK no se atribuye a un árbol
 limpio de `ed9da2f` ni a un commit posterior que todavía no existía.
 
 **Android queda validado para la presentación en el alcance observado.**
-El bloque 5 continúa con la distribución Windows. El diseño final sigue siendo
+La distribución Windows, prevista al realizar esta prueba, fue retirada
+después por decisión del responsable. Véase [ajuste Android](ajuste-solo-android.md).
+Esta evidencia conserva el APK original y no valida el APK ajustado. El diseño final sigue siendo
 el bloque 6 y no se cierra con esta comprobación.
 
 ## Artefacto y firma

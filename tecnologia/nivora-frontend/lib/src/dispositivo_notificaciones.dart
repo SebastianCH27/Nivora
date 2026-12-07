@@ -20,21 +20,7 @@ class DispositivoNotificacionesNativo implements DispositivoNotificaciones {
       return await canal
           .invokeMethod<T>(metodo)
           .timeout(const Duration(minutes: 2));
-    } on PlatformException catch (error) {
-      final detalles = error.details;
-      if (error.code == 'WINDOWS_NOTIFICACIONES' && detalles is Map) {
-        final etapa = detalles['etapa'];
-        final codigo = detalles['hresult'];
-        if (etapa is String &&
-            codigo is String &&
-            RegExp(r'^[A-Z_]{1,40}$').hasMatch(etapa) &&
-            RegExp(r'^0x[0-9A-F]{8}$').hasMatch(codigo)) {
-          throw FalloApi(
-            'Windows no pudo completar la configuración. '
-            'Referencia: $etapa/$codigo.',
-          );
-        }
-      }
+    } on PlatformException {
       throw const FalloApi(
         'No pudimos consultar la configuración del dispositivo. Vuelve a intentarlo.',
       );

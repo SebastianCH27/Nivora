@@ -1,5 +1,8 @@
 # Registro de cierre de los recorridos puntuales
 
+> **Alcance actualizado:** Nivora se entrega solo para celulares Android. Los resultados de Windows de este documento son antecedentes de una plataforma retirada; no son instrucciones ni validaciones de la versión actual. Véase [ADR-006](../decisiones/ADR-006-solo-android.md).
+
+
 Corte: 3 de diciembre de 2026, America/Lima. Fuentes revisadas: `796ce4e`.
 La revisión funcional acordada con el responsable queda cerrada. Se conservó la
 evidencia existente y se realizó únicamente la comprobación física que faltaba.

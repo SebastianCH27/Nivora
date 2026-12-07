@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 
 import 'api_nivora.dart';
 import 'recepcion_android.dart';
-import 'recepcion_windows.dart';
 import 'dispositivo_notificaciones.dart';
 
 class ControladorConsulta extends ChangeNotifier {
@@ -13,7 +12,6 @@ class ControladorConsulta extends ChangeNotifier {
     DateTime Function()? reloj,
     this.dispositivo,
     this.recepcionAndroid,
-    this.recepcionWindows,
   }) : reloj = reloj ?? DateTime.now;
   final ServicioNivora api;
   final RecepcionAndroid? recepcionAndroid;
@@ -35,25 +33,6 @@ class ControladorConsulta extends ChangeNotifier {
       puedeRegistrarRecepcionAndroid &&
       estadoRecepcionAndroid?.registrada == true &&
       estadoRecepcionAndroid?.servicioDisponible == true;
-  final RecepcionWindows? recepcionWindows;
-  EstadoRecepcionWindows? estadoRecepcionWindows;
-  bool ocupadaRecepcionWindows = false;
-  String? errorRecepcionWindows;
-  String? mensajeRecepcionWindows;
-  bool get admiteRecepcionWindows =>
-      recepcionWindows != null && api is ServicioRecepcionWindows;
-  bool get puedeRegistrarRecepcionWindows =>
-      admiteRecepcionWindows &&
-      !ocupadaRecepcionWindows &&
-      !configurandoNotificaciones &&
-      !saliendo &&
-      configuracionConfirmada &&
-      preferenciaNotificaciones?.habilitadas == true &&
-      permisoDispositivo == PermisoNotificaciones.concedido;
-  bool get puedeProbarRecepcionWindows =>
-      puedeRegistrarRecepcionWindows &&
-      estadoRecepcionWindows?.registrada == true &&
-      estadoRecepcionWindows?.servicioDisponible == true;
   final DispositivoNotificaciones? dispositivo;
   PreferenciaNotificaciones? preferenciaNotificaciones;
   PermisoNotificaciones? permisoDispositivo;
@@ -155,7 +134,6 @@ class ControladorConsulta extends ChangeNotifier {
         await configurarNotificaciones();
         if (sesion != null && _configuracionVigente(version, sesion!)) {
           await _renovarRecepcionAndroid(version, sesion!);
-          await _renovarRecepcionWindows(version, sesion!);
         }
       }
     }
@@ -365,7 +343,6 @@ class ControladorConsulta extends ChangeNotifier {
         saliendo ||
         configurandoNotificaciones ||
         ocupadaRecepcionAndroid ||
-        ocupadaRecepcionWindows ||
         dispositivoActual == null) {
       return;
     }
@@ -420,16 +397,6 @@ class ControladorConsulta extends ChangeNotifier {
         }
         if (!_configuracionVigente(version, actual)) return;
       }
-      if (admiteRecepcionWindows && !nueva.habilitadas) {
-        try {
-          await recepcionWindows!.guardarLocal(actual.suministro, false);
-        } on FalloApi catch (e) {
-          if (_configuracionVigente(version, actual)) {
-            errorRecepcionWindows = e.mensaje;
-          }
-        }
-        if (!_configuracionVigente(version, actual)) return;
-      }
       if (habilitar != null || solicitar) {
         mensajeConfiguracion = solicitar
             ? switch (permiso) {
@@ -472,7 +439,6 @@ class ControladorConsulta extends ChangeNotifier {
     }
     if (configurandoNotificaciones ||
         ocupadaRecepcionAndroid ||
-        ocupadaRecepcionWindows ||
         _revisionPermiso != null) {
       _revisarPermisoAlTerminar = true;
     } else {
@@ -567,8 +533,7 @@ class ControladorConsulta extends ChangeNotifier {
         !admiteRecepcionAndroid ||
         saliendo ||
         configurandoNotificaciones ||
-        ocupadaRecepcionAndroid ||
-        ocupadaRecepcionWindows) {
+        ocupadaRecepcionAndroid) {
       return;
     }
     if ([registrar, retirar, probar].where((opcion) => opcion).length > 1) {
@@ -633,107 +598,7 @@ class ControladorConsulta extends ChangeNotifier {
     }
   }
 
-  Future<void> _renovarRecepcionWindows(
-    int version,
-    SesionConsulta actual,
-  ) async {
-    if (!admiteRecepcionWindows || !puedeRegistrarRecepcionWindows) return;
-    try {
-      final local = await recepcionWindows!.habilitadaLocal(actual.suministro);
-      if (!_configuracionVigente(version, actual) || !local) return;
-      await operarRecepcionWindows(registrar: true);
-    } on FalloApi catch (e) {
-      if (_configuracionVigente(version, actual)) {
-        errorRecepcionWindows = e.mensaje;
-        notifyListeners();
-      }
-    }
-  }
-
-  Future<void> operarRecepcionWindows({
-    bool registrar = false,
-    bool retirar = false,
-    bool probar = false,
-  }) async {
-    verificarVencimiento();
-    final actual = sesion;
-    final id = idDispositivo;
-    if (_cerrado ||
-        actual == null ||
-        id == null ||
-        !admiteRecepcionWindows ||
-        saliendo ||
-        configurandoNotificaciones ||
-        ocupadaRecepcionAndroid ||
-        ocupadaRecepcionWindows) {
-      return;
-    }
-    if ([registrar, retirar, probar].where((opcion) => opcion).length > 1) {
-      return;
-    }
-    if (registrar && !puedeRegistrarRecepcionWindows) return;
-    if (probar && !puedeProbarRecepcionWindows) return;
-    final version = _version;
-    bool vigente() =>
-        _configuracionVigente(version, actual) && idDispositivo == id;
-    final servicio = api as ServicioRecepcionWindows;
-    ocupadaRecepcionWindows = true;
-    errorRecepcionWindows = mensajeRecepcionWindows = null;
-    notifyListeners();
-    try {
-      if (registrar) {
-        final canal = await recepcionWindows!.prepararCanal();
-        if (!vigente() ||
-            !configuracionConfirmada ||
-            preferenciaNotificaciones?.habilitadas != true) {
-          return;
-        }
-        await servicio.registrarRecepcionWindows(actual, id, canal);
-        if (!vigente()) return;
-        await recepcionWindows!.guardarLocal(actual.suministro, true);
-        if (!vigente()) return;
-        estadoRecepcionWindows = null;
-        mensajeRecepcionWindows = 'Recepción Windows registrada. Comprueba un aviso nuevo en este dispositivo.';
-      } else if (probar) {
-        await servicio.probarRecepcionWindows(actual, id);
-        if (!vigente()) return;
-        mensajeRecepcionWindows = 'Microsoft WNS aceptó el aviso de prueba. Revisa las notificaciones de Windows; la aceptación no confirma que haya aparecido en pantalla.';
-      } else if (retirar) {
-        await recepcionWindows!.guardarLocal(actual.suministro, false);
-        if (!vigente()) return;
-        await servicio.retirarRecepcionWindows(actual, id);
-        if (!vigente()) return;
-        estadoRecepcionWindows = null;
-        mensajeRecepcionWindows = 'Recepción retirada de este dispositivo y suministro. La bandeja sigue disponible.';
-      } else {
-        final estado = await servicio.consultarRecepcionWindows(actual, id);
-        if (!vigente()) return;
-        estadoRecepcionWindows = estado;
-      }
-    } on FalloApi catch (e) {
-      if (!vigente()) return;
-      if (e.estado == 401) {
-        _limpiar('Tu sesión terminó. Vuelve a ingresar.');
-      } else {
-        estadoRecepcionWindows = null;
-        errorRecepcionWindows = e.mensaje;
-      }
-    } finally {
-      if (vigente()) {
-        ocupadaRecepcionWindows = false;
-        notifyListeners();
-        if (_revisarPermisoAlTerminar) {
-          _revisarPermisoAlTerminar = false;
-          revisarPermisoAlVolver();
-        }
-      }
-    }
-  }
-
   void _limpiarConfiguracion() {
-    estadoRecepcionWindows = null;
-    ocupadaRecepcionWindows = false;
-    errorRecepcionWindows = mensajeRecepcionWindows = null;
     estadoRecepcionAndroid = null;
     ocupadaRecepcionAndroid = false;
     errorRecepcionAndroid = mensajeRecepcionAndroid = null;

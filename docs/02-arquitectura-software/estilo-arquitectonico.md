@@ -1,6 +1,6 @@
 # Estilo arquitectónico: monolito modular
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 El backend propio de Nivora es un monolito modular: una aplicación Java 21,
 Spring Boot 4.1.2 y MySQL, desplegada como un JAR. Contiene las funciones de
@@ -9,14 +9,14 @@ consulta, administración, sincronización y notificación.
 La Empresa de Agua es un servicio simulado separado, también Java/Spring Boot
 y MySQL. Representa al proveedor externo de suministros, lecturas, tarifas y
 recibos. Tener ese simulador separado no convierte cada módulo de Nivora en
-un microservicio. Flutter es el cliente para Android y Windows.
+un microservicio. Flutter es el cliente para Android.
 
 | Módulo o apoyo | Paquete Java del backend | Responsabilidad |
 | --- | --- | --- |
 | Acceso y suministros | `acceso` | Validación, sesiones, cuentas, permisos y registros de acceso. |
 | Lecturas, consumo e historial | `lecturas` | Incorporación, recuperación, consumo, historial y estadísticas. |
 | Tarifas, costos y proyecciones | `tarifas` | Tarifas y vigencias, costos estimados, comparación y proyección. |
-| Alertas y notificaciones | `notificaciones` | Avisos, preferencias, receptores y entrega FCM/WNS/Web Push. |
+| Alertas y notificaciones | `notificaciones` | Avisos, preferencias, receptores y entrega FCM/Web Push. |
 | Recibos | `recibos` | Incorporación, consulta, supervisión y avisos de disponibilidad. |
 | Periodos | `periodos` | Calendario utilizado por los cálculos mensuales. |
 | Integración y elementos compartidos | `integracion`, `compartido` | Incidencias, reintentos, transporte y coordinación programada. |
@@ -49,7 +49,7 @@ proviene del recibo de la empresa.
 El despliegue local usa HTTP de bucle local; la comunicación pública requiere
 la configuración HTTPS documentada. La API de identidad usa APIsPERU como
 intermediario, no una conexión directa con RENIEC. Los avisos de Android usan
-FCM y los de Windows WNS, con sus configuraciones y permisos.
+FCM, con su configuración y permisos.
 
 Las pruebas de carga anteriores conservan su versión, entorno y alcance.
 Este cambio documental no acredita otra carga de 5.000 usuarios ni un

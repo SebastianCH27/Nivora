@@ -25,8 +25,7 @@ junto con el código.
 
 **Nivora: Sistema para el monitoreo del consumo de agua potable.**
 
-Nivora permitirá consultar el consumo de agua desde celulares, laptops,
-computadoras y otros dispositivos. Mostrará el consumo acumulado,
+Nivora permitirá consultar el consumo de agua desde celulares Android. Mostrará el consumo acumulado,
 su costo estimado, una proyección mensual, el historial y las estadísticas.
 
 También permitirá consultar los recibos mensuales y recibir notificaciones
@@ -56,12 +55,17 @@ Sus instrucciones se encuentran en
 El [backend propio de Nivora](tecnologia/nivora-backend/README.md) también
 está implementado con Java 21, Spring Boot y MySQL. Incorpora sesiones de
 consulta y administrativas, almacenamiento local, cálculos de consumo,
-tarifas, proyecciones, recibos, alertas y entrega por Web Push, FCM y WNS.
+tarifas, proyecciones, recibos, alertas y entrega por FCM. Conserva también
+el adaptador independiente Web Push del backend; no se entrega un cliente web.
 
-La [aplicación Flutter](tecnologia/nivora-frontend/README.md) para Android y
-Windows ya está implementada, con las vistas de consulta y administración.
+La [aplicación Flutter](tecnologia/nivora-frontend/README.md) se entrega solo
+para celulares Android, con las vistas de consulta y administración. El alcance
+se registra en [ADR-006](docs/decisiones/ADR-006-solo-android.md).
 El responsable comprobó la recepción técnica en Samsung/Windows y el recorrido
 administrativo, incluida la conservación de sesión con Atrás en el Samsung.
+
+Los resultados que siguen pertenecen a versiones anteriores al retiro de Windows.
+No se atribuyen al APK Android ajustado.
 
 La revisión integrada del 3 de diciembre de 2026 sobre `796ce4e` aprobó:
 
@@ -139,8 +143,9 @@ El [bloque 5 de distribución](docs/07-distribucion/README.md) ya cuenta con un 
 Android release con firma propia y conexión HTTPS por ngrok para la presentación.
 La [validación Android](docs/07-distribucion/validacion-android-ed9da2f.md)
 registra su compilación en Windows, instalación, funcionamiento y avisos visibles
-con la app abierta y después de retirarla de Recientes. El bloque 5 sigue en
-curso: falta la distribución Windows. El diseño final conserva su etapa posterior.
+con la app abierta y después de retirarla de Recientes. La entrega Windows se retira por decisión del responsable. Falta verificar
+el ajuste Android, compilar el APK 1.0.1+2 con la misma firma y comprobarlo en
+el celular. El diseño final conserva su etapa posterior.
 
 
 ## Dependencias del laboratorio inicial (histórico)

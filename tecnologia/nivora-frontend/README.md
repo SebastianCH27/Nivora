@@ -1,4 +1,4 @@
-# Nivora: aplicación para Android y Windows
+# Nivora: aplicación para celulares Android
 
 Frontend con acceso mediante código de suministro y DNI, consumo actual,
 historial mensual, costos estimados, proyección mensual, comparación de meses,
@@ -85,17 +85,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File herramientas\IniciarCelular.
 `Bypass` se aplica solamente a ese proceso de PowerShell. Para un dispositivo USB
 se puede pasar su identificador en lugar de la dirección IP.
 
-## Probar en Windows
-
-Con el backend local disponible:
-
-```cmd
-flutter run -d windows
-```
-
-La interfaz se adapta al ancho de la ventana. El código de suministro se mantiene
-como texto para conservar sus ceros iniciales. El DNI debe tener ocho dígitos.
-
 ## Comportamiento y contrato
 
 - `POST /api/v1/acceso/consulta/sesiones`: crea la sesión con suministro y DNI.
@@ -178,7 +167,7 @@ Las reglas del resumen y la lectura de las barras se describen en
 [Estadísticas y gráfico mensual](documentacion/estadisticas.md).
 Los tipos de avisos, la lectura compartida y sus comprobaciones se describen en
 [Bandeja de notificaciones](documentacion/notificaciones.md).
-El permiso de Android/Windows, la identidad por instalación y las pruebas locales
+El permiso de Android, la identidad por instalación y las pruebas locales
 se describen en [Configuración de notificaciones](documentacion/configuracion-notificaciones.md).
 
 El HTTP de desarrollo se limita a direcciones locales. Android permite tráfico en
@@ -191,7 +180,9 @@ La presentación por Internet utiliza ngrok hacia el backend local en 8082.
 La [validación del APK de entrega](../../docs/07-distribucion/validacion-android-ed9da2f.md)
 confirma compilación en Windows, firma, instalación y avisos visibles en el
 Android elegido, con la app abierta y después de retirarla de Recientes.
-La distribución Windows sigue pendiente dentro del bloque 5.
+La distribución es exclusivamente Android. Esta revisión usa versión 1.0.1+2
+y requiere volver a verificar, compilar e instalar como actualización con la
+misma firma. Véase [ajuste de alcance](../../docs/07-distribucion/ajuste-solo-android.md).
 
 ## Alcance de esta entrega
 
@@ -203,8 +194,8 @@ el de Flutter; el nombre visible de la aplicación ahora es Nivora.
 
 Las pruebas usan respuestas controladas, incluidas peticiones HTTP locales reales.
 La comprobación contra MySQL, la empresa de agua y la fuente de identidad debe
-realizarse con los servicios del entorno local. No se requiere modificar el backend
-para aplicar estos archivos.
+realizarse con los servicios del entorno local. El ajuste a Android también retira WNS del backend: es necesario volver a
+compilarlo y reiniciarlo con el ayudante Android.
 La bandeja utiliza los scripts existentes 14, 15 y 16 del backend; si aún no se
 aplicaron en un entorno, consulta su documentación antes de probarla.
 
@@ -214,16 +205,10 @@ La integración FCM y su configuración se describen en
 [recepcion-nativa.md](documentacion/recepcion-nativa.md). Requiere proyecto Firebase,
 configuración Android y la nueva migración del backend.
 
-## Recepción nativa Windows
-
-Ver [recepcion-windows.md](documentacion/recepcion-windows.md) para la integración
-WNS, migración 25, compilación del receptor y prueba con Nivora cerrada.
-El receptor aislado y el bundle integrado se compilaron en el PC. La prueba
-integrada `c0a63d3a` apareció con ambos procesos cerrados antes del envío. La
-apertura por clic y la retirada también se confirmaron; la evidencia está en
-[validacion-recepcion-windows.md](documentacion/validacion-recepcion-windows.md).
-
 ## Interfaz administrativa
+
+La administración continúa disponible en Android. Los recorridos de escritorio
+que se citan a continuación son históricos, anteriores al cambio de alcance.
 
 El acceso inicial incorpora **Acceso de administración**, con sesiones propias,
 cambio obligatorio de clave y secciones según permisos. Incluye cuentas/auditoría,
@@ -259,7 +244,7 @@ usar Atrás. El cierre posterior solo registra ese resultado en documentación; 
 requiere otro APK ni cambia el backend.
 Consulta [correccion-boton-atras.md](documentacion/correccion-boton-atras.md).
 
-## Validación final integrada
+## Validación integrada anterior al cambio de alcance
 
 La auditoría de `796ce4e` vuelve a aprobar **674 pruebas Flutter**, con análisis
 limpio y cobertura de líneas LCOV **94,54 %**. Las fuentes, pruebas y dependencias

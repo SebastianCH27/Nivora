@@ -1,6 +1,6 @@
 # Patrones de diseño presentes en Nivora
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 Se describen mecanismos observables en el código Java. La estructura general
 es un monolito modular organizado con Clean Architecture; estas dos decisiones

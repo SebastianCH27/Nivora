@@ -33,12 +33,13 @@ void main() {
           api: ApiNivora(Uri.parse('http://127.0.0.1:8082'), desarrollo: true),
         ),
       );
-      await t.ensureVisible(find.text('Acceso de administración'));
-      await t.tap(find.text('Acceso de administración'));
+      await t.ensureVisible(find.text('Soy administrador'));
+      await t.tap(find.text('Soy administrador'));
       await t.pumpAndSettle();
       expect(find.text('Administración de Nivora'), findsOneWidget);
       expect(campoAdmin('Clave administrativa'), findsOneWidget);
-      await t.tap(find.text('Volver a consulta de suministro'));
+      await t.ensureVisible(find.text('Volver a consulta'));
+      await t.tap(find.text('Volver a consulta'));
       await t.pumpAndSettle();
       expect(find.text('Consulta tu suministro'), findsOneWidget);
       await t.pumpWidget(const SizedBox.shrink());

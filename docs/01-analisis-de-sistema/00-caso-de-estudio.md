@@ -3,7 +3,9 @@
 ## Descripción
 
 Nivora es un sistema para el monitoreo del consumo de agua potable,
-accesible desde celulares, laptops, computadoras y otros dispositivos.
+accesible desde celulares Android. Este alcance sustituye la propuesta inicial
+multiplataforma por decisión del responsable; véase
+[ADR-006](../decisiones/ADR-006-solo-android.md).
 
 Permitirá conocer el consumo durante el mes, anticipar el gasto,
 consultar recibos y recibir notificaciones relacionadas con el suministro.

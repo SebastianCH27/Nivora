@@ -1,5 +1,8 @@
 # Balance de validación integrada: 796ce4e
 
+> **Alcance actualizado:** Nivora se entrega solo para celulares Android. Los resultados de Windows de este documento son antecedentes de una plataforma retirada; no son instrucciones ni validaciones de la versión actual. Véase [ADR-006](../decisiones/ADR-006-solo-android.md).
+
+
 Fecha: 3 de diciembre de 2026, America/Lima.
 Versión: `796ce4ed13fecac54c93d6f9c1a0119608810744`.
 La regresión técnica y la revisión funcional acordada con el responsable quedan

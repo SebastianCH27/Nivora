@@ -5,12 +5,13 @@ import 'controlador_administracion.dart';
 import 'pantalla_administracion.dart';
 import 'navegacion_retroceso.dart';
 import 'recepcion_android.dart';
-import 'recepcion_windows.dart';
 
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 
 import 'dispositivo_notificaciones.dart';
+import 'diseno_nivora.dart';
+import 'grafico_mensual.dart';
 import 'controlador_consulta.dart';
 import 'formatos_consulta.dart';
 import 'pantalla_costos.dart';
@@ -20,9 +21,9 @@ import 'pantalla_recibos.dart';
 import 'pantalla_estadisticas.dart';
 import 'pantalla_notificaciones.dart';
 
-const _azul = Color(0xFF123D59);
-const _turquesa = Color(0xFF087F8C);
-const _fondo = Color(0xFFF3F7F8);
+const _azul = azulNivora;
+const _turquesa = turquesaNivora;
+const _fondo = fondoNivora;
 
 class NivoraApp extends StatefulWidget {
   const NivoraApp({
@@ -30,36 +31,68 @@ class NivoraApp extends StatefulWidget {
     required this.api,
     this.dispositivo,
     this.recepcionAndroid,
-    this.recepcionWindows,
+    this.mostrarBienvenida = false,
   });
   final DispositivoNotificaciones? dispositivo;
   final RecepcionAndroid? recepcionAndroid;
-  final RecepcionWindows? recepcionWindows;
   final ServicioNivora api;
+  final bool mostrarBienvenida;
 
   @override
   State<NivoraApp> createState() => _NivoraAppState();
 }
 
-class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
+class _NivoraAppState extends State<NivoraApp>
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
   late final ControladorConsulta controlador;
   ControladorAdministracion? administracion;
   bool modoAdministracion = false;
+  bool _cambiandoAcceso = false;
+  bool _haciaAdmin = false;
+  late bool _bienvenida;
+  late final AnimationController _ola;
+
+  void _cambiarAcceso(BuildContext context, bool haciaAdmin) {
+    if (_cambiandoAcceso || modoAdministracion == haciaAdmin) return;
+    FocusScope.of(context).unfocus();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      setState(() => modoAdministracion = haciaAdmin);
+      return;
+    }
+    setState(() {
+      _haciaAdmin = haciaAdmin;
+      _cambiandoAcceso = true;
+    });
+    _ola.forward(from: 0);
+  }
 
   @override
   void initState() {
     super.initState();
+    _bienvenida = widget.mostrarBienvenida;
+    _ola =
+        AnimationController(
+            vsync: this,
+            duration: const Duration(milliseconds: 480),
+          )
+          ..addListener(() {
+            if (_cambiandoAcceso &&
+                _ola.value >= .5 &&
+                modoAdministracion != _haciaAdmin) {
+              setState(() => modoAdministracion = _haciaAdmin);
+            }
+          })
+          ..addStatusListener((estado) {
+            if (estado == AnimationStatus.completed) {
+              setState(() => _cambiandoAcceso = false);
+            }
+          });
     controlador = ControladorConsulta(
       widget.api,
       recepcionAndroid:
           widget.recepcionAndroid ??
           (defaultTargetPlatform == TargetPlatform.android
               ? const RecepcionAndroidNativa()
-              : null),
-      recepcionWindows:
-          widget.recepcionWindows ??
-          (defaultTargetPlatform == TargetPlatform.windows
-              ? const RecepcionWindowsNativa()
               : null),
       dispositivo:
           widget.dispositivo ?? const DispositivoNotificacionesNativo(),
@@ -86,6 +119,7 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _ola.dispose();
     administracion?.dispose();
     controlador.dispose();
     super.dispose();
@@ -99,6 +133,11 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
       fontFamily: 'Roboto',
       colorScheme: ColorScheme.fromSeed(seedColor: _turquesa),
       scaffoldBackgroundColor: _fondo,
+      cardTheme: CardThemeData(
+        color: Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
       inputDecorationTheme: const InputDecorationTheme(
         border: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(14)),
@@ -118,68 +157,57 @@ class _NivoraAppState extends State<NivoraApp> with WidgetsBindingObserver {
         ),
       ),
     ),
-    home: ListenableBuilder(
-      listenable: Listenable.merge([controlador, ?administracion]),
-      builder: (context, _) {
-        final admin = administracion;
-        if (modoAdministracion && admin != null) {
-          return admin.sesion == null
-              ? AccesoAdministrativo(
-                  controlador: admin,
-                  volver: () => setState(() => modoAdministracion = false),
-                )
-              : PanelAdministracion(controlador: admin);
-        }
-        return controlador.sesion == null
-            ? Acceso(
-                controlador: controlador,
-                abrirAdministracion: admin == null
-                    ? null
-                    : () => setState(() => modoAdministracion = true),
-              )
-            : ResumenConsumo(controlador: controlador);
-      },
-    ),
-  );
-}
-
-class Marca extends StatelessWidget {
-  const Marca({super.key, this.clara = false});
-  final bool clara;
-  @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: clara ? Colors.white.withValues(alpha: .14) : _turquesa,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: const Icon(
-          Icons.water_drop_outlined,
-          color: Colors.white,
-          size: 28,
-        ),
-      ),
-      const SizedBox(width: 12),
-      Flexible(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(
-            'Nivora',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -.8,
-              color: clara ? Colors.white : _azul,
+    home: _bienvenida
+        ? BienvenidaNivora(
+            alTerminar: () => setState(() => _bienvenida = false),
+          )
+        : ListenableBuilder(
+            listenable: Listenable.merge([controlador, ?administracion]),
+            builder: (context, _) => Stack(
+              fit: StackFit.expand,
+              children: [
+                AbsorbPointer(
+                  absorbing: _cambiandoAcceso,
+                  child: _pantalla(context),
+                ),
+                if (_cambiandoAcceso)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: AnimatedBuilder(
+                        animation: _ola,
+                        builder: (context, _) => CustomPaint(
+                          painter: OlaAccesoPainter(
+                            progreso: _ola.value,
+                            haciaAdmin: _haciaAdmin,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
-        ),
-      ),
-    ],
   );
+
+  Widget _pantalla(BuildContext context) {
+    final admin = administracion;
+    if (modoAdministracion && admin != null) {
+      return admin.sesion == null
+          ? AccesoAdministrativo(
+              controlador: admin,
+              volver: () => _cambiarAcceso(context, false),
+            )
+          : PanelAdministracion(controlador: admin);
+    }
+    return controlador.sesion == null
+        ? Acceso(
+            controlador: controlador,
+            abrirAdministracion: admin == null
+                ? null
+                : () => _cambiarAcceso(context, true),
+          )
+        : ResumenConsumo(controlador: controlador);
+  }
 }
 
 class Acceso extends StatefulWidget {
@@ -222,32 +250,27 @@ class _AccesoState extends State<Acceso> {
   @override
   Widget build(BuildContext context) {
     final control = widget.controlador;
-    final ancho = MediaQuery.sizeOf(context).width >= 900;
     final bloqueado = control.ingresando || control.segundosEspera > 0;
-    final campos = Padding(
-      padding: EdgeInsets.all(ancho ? 44 : 24),
-      child: Form(
+    return MarcoAcceso(
+      administracion: false,
+      accionSecundaria: widget.abrirAdministracion == null
+          ? null
+          : TextButton(
+              onPressed: bloqueado ? null : widget.abrirAdministracion,
+              child: const Text('Soy administrador'),
+            ),
+      formulario: Form(
         key: formulario,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!ancho) ...[const Marca(), const SizedBox(height: 36)],
             Text(
               'Consulta tu suministro',
-              style: Theme.of(context).textTheme.headlineMedium
+              style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(color: _azul, fontWeight: FontWeight.w700),
             ),
-            const SizedBox(height: 12),
-            const Text(
-              'Ingresa tus datos para conocer tu consumo de agua.',
-              style: TextStyle(
-                fontSize: 16,
-                height: 1.5,
-                color: Color(0xFF536976),
-              ),
-            ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 16),
             TextFormField(
               controller: suministro,
               enabled: !control.ingresando,
@@ -265,7 +288,7 @@ class _AccesoState extends State<Acceso> {
                   ? null
                   : 'Ingresa entre 1 y 20 dígitos.',
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 14),
             TextFormField(
               controller: dni,
               enabled: !control.ingresando,
@@ -320,112 +343,10 @@ class _AccesoState extends State<Acceso> {
                   : Text(
                       control.segundosEspera > 0
                           ? 'Intenta en ${control.segundosEspera} s'
-                          : 'Ingresar',
+                          : 'Consultar mi suministro',
                     ),
-            ),
-            if (widget.abrirAdministracion != null) ...[
-              const SizedBox(height: 12),
-              TextButton(
-                onPressed: bloqueado ? null : widget.abrirAdministracion,
-                child: const Text('Acceso de administración'),
-              ),
-            ],
-            const SizedBox(height: 22),
-            const Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.lock_outline, size: 17, color: _turquesa),
-                SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Usamos tu DNI para validar la consulta. '
-                    'No necesitas crear una cuenta.',
-                    style: TextStyle(
-                      fontSize: 12,
-                      height: 1.5,
-                      color: Color(0xFF536976),
-                    ),
-                  ),
-                ),
-              ],
             ),
           ],
-        ),
-      ),
-    );
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(ancho ? 40 : 16),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1080),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(28),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x0C123D59),
-                      blurRadius: 40,
-                      offset: Offset(0, 12),
-                    ),
-                  ],
-                ),
-                child: ancho
-                    ? IntrinsicHeight(
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                padding: const EdgeInsets.all(44),
-                                decoration: const BoxDecoration(
-                                  color: _azul,
-                                  borderRadius: BorderRadius.horizontal(
-                                    left: Radius.circular(28),
-                                  ),
-                                ),
-                                child: const Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Marca(clara: true),
-                                    SizedBox(height: 64),
-                                    Icon(
-                                      Icons.waves_rounded,
-                                      size: 72,
-                                      color: Color(0xFF72D7CF),
-                                    ),
-                                    SizedBox(height: 24),
-                                    Text(
-                                      'Conoce el agua\nque consumes.',
-                                      style: TextStyle(
-                                        fontSize: 38,
-                                        height: 1.15,
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    SizedBox(height: 20),
-                                    Text(
-                                      'Información clara para cuidar tu consumo, día a día.',
-                                      style: TextStyle(
-                                        fontSize: 17,
-                                        height: 1.6,
-                                        color: Color(0xFFCBDFE8),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Expanded(child: campos),
-                          ],
-                        ),
-                      )
-                    : campos,
-              ),
-            ),
-          ),
         ),
       ),
     );
@@ -451,14 +372,39 @@ class Aviso extends StatelessWidget {
 
 enum _VistaConsulta {
   actual,
+  analisis,
   historial,
   costos,
   proyeccion,
   comparacion,
   recibos,
   estadisticas,
-  notificaciones,
+  notificaciones;
+
+  bool get detalleAnalisis => switch (this) {
+    historial || costos || proyeccion || comparacion || estadisticas => true,
+    _ => false,
+  };
+
+  int get pestana => switch (this) {
+    actual => 0,
+    recibos => 2,
+    notificaciones => 3,
+    _ => 1,
+  };
 }
+
+const _opcionesAnalisis = [
+  (
+    _VistaConsulta.historial,
+    'Historial mensual',
+    Icons.calendar_month_outlined,
+  ),
+  (_VistaConsulta.costos, 'Costos estimados', Icons.payments_outlined),
+  (_VistaConsulta.proyeccion, 'Proyección mensual', Icons.trending_up),
+  (_VistaConsulta.comparacion, 'Comparación', Icons.compare_arrows),
+  (_VistaConsulta.estadisticas, 'Estadísticas', Icons.bar_chart),
+];
 
 class ResumenConsumo extends StatefulWidget {
   const ResumenConsumo({super.key, required this.controlador});
@@ -472,245 +418,267 @@ class _ResumenConsumoState extends State<ResumenConsumo> {
   _VistaConsulta vista = _VistaConsulta.actual;
   ControladorConsulta get controlador => widget.controlador;
 
+  void abrir(_VistaConsulta destino) {
+    if (controlador.saliendo || vista == destino) return;
+    FocusScope.of(context).unfocus();
+    setState(() => vista = destino);
+    switch (destino) {
+      case _VistaConsulta.actual:
+        break;
+      case _VistaConsulta.historial:
+        if (controlador.historial == null &&
+            controlador.errorHistorial == null) {
+          controlador.cargarHistorial();
+        }
+      case _VistaConsulta.costos:
+        if (controlador.costos == null && controlador.errorCostos == null) {
+          controlador.cargarCostos();
+        }
+      case _VistaConsulta.proyeccion:
+        if (controlador.proyeccion == null &&
+            controlador.errorProyeccion == null) {
+          controlador.cargarProyeccion();
+        }
+      case _VistaConsulta.comparacion:
+        if (controlador.actualComparacion == null &&
+            controlador.comparacion == null &&
+            controlador.errorComparacion == null) {
+          controlador.cargarComparacion();
+        }
+      case _VistaConsulta.analisis:
+      case _VistaConsulta.estadisticas:
+        if (controlador.estadisticas == null &&
+            controlador.errorEstadisticas == null) {
+          controlador.cargarEstadisticas();
+        }
+      case _VistaConsulta.recibos:
+        if (controlador.recibos == null && controlador.errorRecibos == null) {
+          controlador.cargarRecibos();
+        }
+      case _VistaConsulta.notificaciones:
+        if (controlador.notificaciones == null &&
+            controlador.errorNotificaciones == null) {
+          controlador.cargarNotificaciones();
+        }
+        if (!controlador.configuracionAbierta) {
+          controlador.configurarNotificaciones();
+        }
+    }
+  }
+
   bool retroceder() {
     if (controlador.saliendo) return true;
     if (vista == _VistaConsulta.actual) return false;
-    FocusScope.of(context).unfocus();
-    setState(() => vista = _VistaConsulta.actual);
+    abrir(
+      vista.detalleAnalisis ? _VistaConsulta.analisis : _VistaConsulta.actual,
+    );
     return true;
   }
 
   @override
   Widget build(BuildContext context) {
-    final sesion = controlador.sesion!;
-    final consumo = controlador.consumo;
     final pantalla = Scaffold(
       appBar: AppBar(
-        title: const Marca(),
+        title: const MarcaNivora(),
         backgroundColor: _fondo,
-        toolbarHeight: 80,
         actions: [
           IconButton(
             tooltip: 'Cerrar sesión',
             onPressed: controlador.saliendo ? null : controlador.salir,
             icon: const Icon(Icons.logout),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
+        top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          key: ValueKey(vista),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1000),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const SizedBox(height: 12),
-                  Text(
-                    'Hola, ${sesion.nombre}',
-                    style: Theme.of(context).textTheme.headlineSmall
-                        ?.copyWith(color: _azul, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Suministro ${sesion.suministro}',
-                    style: const TextStyle(color: _turquesa, fontSize: 16),
-                  ),
-                  const SizedBox(height: 28),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
+              constraints: const BoxConstraints(maxWidth: 850),
+              child: SizedBox(
+                width: double.infinity,
+                child: EntradaPanel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ChoiceChip(
-                        label: const Text('Consumo actual'),
-                        selected: vista == _VistaConsulta.actual,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(() => vista = _VistaConsulta.actual);
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Historial mensual'),
-                        selected: vista == _VistaConsulta.historial,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(
-                                  () => vista = _VistaConsulta.historial,
-                                );
-                                if (controlador.historial == null &&
-                                    controlador.errorHistorial == null) {
-                                  controlador.cargarHistorial();
-                                }
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Costos estimados'),
-                        selected: vista == _VistaConsulta.costos,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(() => vista = _VistaConsulta.costos);
-                                if (controlador.costos == null &&
-                                    controlador.errorCostos == null) {
-                                  controlador.cargarCostos();
-                                }
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Proyección mensual'),
-                        selected: vista == _VistaConsulta.proyeccion,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(
-                                  () => vista = _VistaConsulta.proyeccion,
-                                );
-                                if (controlador.proyeccion == null &&
-                                    controlador.errorProyeccion == null) {
-                                  controlador.cargarProyeccion();
-                                }
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Comparación'),
-                        selected: vista == _VistaConsulta.comparacion,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(
-                                  () => vista = _VistaConsulta.comparacion,
-                                );
-                                if (controlador.actualComparacion == null &&
-                                    controlador.comparacion == null &&
-                                    controlador.errorComparacion == null) {
-                                  controlador.cargarComparacion();
-                                }
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Estadísticas'),
-                        selected: vista == _VistaConsulta.estadisticas,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(
-                                  () => vista = _VistaConsulta.estadisticas,
-                                );
-                                if (controlador.estadisticas == null &&
-                                    controlador.errorEstadisticas == null) {
-                                  controlador.cargarEstadisticas();
-                                }
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Notificaciones'),
-                        selected: vista == _VistaConsulta.notificaciones,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(
-                                  () => vista = _VistaConsulta.notificaciones,
-                                );
-                                if (controlador.notificaciones == null &&
-                                    controlador.errorNotificaciones == null) {
-                                  controlador.cargarNotificaciones();
-                                }
-                              },
-                      ),
-                      ChoiceChip(
-                        label: const Text('Recibos'),
-                        selected: vista == _VistaConsulta.recibos,
-                        onSelected: controlador.saliendo
-                            ? null
-                            : (_) {
-                                setState(() => vista = _VistaConsulta.recibos);
-                                if (controlador.recibos == null &&
-                                    controlador.errorRecibos == null) {
-                                  controlador.cargarRecibos();
-                                }
-                              },
-                      ),
+                      if (controlador.saliendo) const LinearProgressIndicator(),
+                      if (vista.detalleAnalisis)
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            onPressed: controlador.saliendo
+                                ? null
+                                : () => abrir(_VistaConsulta.analisis),
+                            icon: const Icon(Icons.arrow_back),
+                            label: const Text('Volver a Análisis'),
+                          ),
+                        ),
+                      contenido(),
                     ],
                   ),
-                  const SizedBox(height: 24),
-                  if (vista == _VistaConsulta.notificaciones)
-                    PantallaNotificaciones(controlador: controlador)
-                  else if (vista == _VistaConsulta.estadisticas)
-                    PantallaEstadisticas(controlador: controlador)
-                  else if (vista == _VistaConsulta.recibos)
-                    PantallaRecibos(controlador: controlador)
-                  else if (vista == _VistaConsulta.comparacion)
-                    PantallaComparacion(controlador: controlador)
-                  else if (vista == _VistaConsulta.proyeccion)
-                    PantallaProyeccion(controlador: controlador)
-                  else if (vista == _VistaConsulta.costos)
-                    PantallaCostos(controlador: controlador)
-                  else if (vista == _VistaConsulta.historial)
-                    _HistorialMensual(controlador: controlador)
-                  else ...[
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 16,
-                      runSpacing: 12,
-                      children: [
-                        const Text(
-                          'Tu consumo actual',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            color: _azul,
-                          ),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed:
-                              controlador.consultando || controlador.saliendo
-                              ? null
-                              : controlador.actualizar,
-                          icon: const Icon(Icons.refresh),
-                          label: const Text('Actualizar'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    if (controlador.saliendo) const LinearProgressIndicator(),
-                    if (controlador.consultando) ...[
-                      const LinearProgressIndicator(),
-                      const SizedBox(height: 16),
-                      const Text('Consultando tus lecturas…'),
-                      const SizedBox(height: 16),
-                    ],
-                    if (controlador.errorConsumo != null) ...[
-                      Aviso(texto: controlador.errorConsumo!),
-                      const SizedBox(height: 16),
-                      if (consumo != null)
-                        const Padding(
-                          padding: EdgeInsets.only(bottom: 16),
-                          child: Text(
-                            'Se muestran los últimos datos consultados.',
-                          ),
-                        ),
-                    ],
-                    if (consumo != null) _TarjetaConsumo(consumo: consumo),
-                    const SizedBox(height: 24),
-                    const Text(
-                      'El consumo se calcula con las lecturas disponibles del suministro. '
-                      'Puede actualizarse cuando se incorporen nuevas mediciones.',
-                      style: TextStyle(color: Color(0xFF536976), height: 1.6),
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),
         ),
       ),
+      bottomNavigationBar: NavigationBar(
+        height: 68,
+        backgroundColor: Colors.white,
+        indicatorColor: const Color(0xFFD2EEEB),
+        selectedIndex: vista.pestana,
+        onDestinationSelected: (indice) => abrir(
+          const [
+            _VistaConsulta.actual,
+            _VistaConsulta.analisis,
+            _VistaConsulta.recibos,
+            _VistaConsulta.notificaciones,
+          ][indice],
+        ),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.water_drop_outlined),
+            label: 'Consumo',
+          ),
+          NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Análisis'),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            label: 'Recibos',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.notifications_none),
+            label: 'Avisos',
+          ),
+        ],
+      ),
     );
     return NavegacionRetroceso(retroceder: retroceder, child: pantalla);
+  }
+
+  Widget contenido() => switch (vista) {
+    _VistaConsulta.actual => _ConsumoDelMes(controlador: controlador),
+    _VistaConsulta.analisis => _AnalisisConsulta(
+      controlador: controlador,
+      abrir: abrir,
+    ),
+    _VistaConsulta.historial => _HistorialMensual(controlador: controlador),
+    _VistaConsulta.costos => PantallaCostos(controlador: controlador),
+    _VistaConsulta.proyeccion => PantallaProyeccion(controlador: controlador),
+    _VistaConsulta.comparacion => PantallaComparacion(controlador: controlador),
+    _VistaConsulta.recibos => PantallaRecibos(controlador: controlador),
+    _VistaConsulta.estadisticas => PantallaEstadisticas(
+      controlador: controlador,
+    ),
+    _VistaConsulta.notificaciones => PantallaNotificaciones(
+      controlador: controlador,
+    ),
+  };
+}
+
+class _ConsumoDelMes extends StatelessWidget {
+  const _ConsumoDelMes({required this.controlador});
+  final ControladorConsulta controlador;
+
+  @override
+  Widget build(BuildContext context) {
+    final sesion = controlador.sesion!;
+    final consumo = controlador.consumo;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Hola, ${sesion.nombre}',
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(color: _azul, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Suministro ${sesion.suministro}',
+          style: const TextStyle(color: _turquesa),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          children: [
+            const Text(
+              'Tu consumo actual',
+              style: TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
+                color: _azul,
+              ),
+            ),
+            TextButton.icon(
+              onPressed: controlador.consultando || controlador.saliendo
+                  ? null
+                  : controlador.actualizar,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Actualizar'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (controlador.consultando) ...[
+          const LinearProgressIndicator(),
+          const SizedBox(height: 12),
+          const Text('Consultando tus lecturas…'),
+          const SizedBox(height: 12),
+        ],
+        if (controlador.errorConsumo != null) ...[
+          Aviso(texto: controlador.errorConsumo!),
+          const SizedBox(height: 12),
+          if (consumo != null)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: Text('Se muestran los últimos datos consultados.'),
+            ),
+        ],
+        if (consumo != null) _TarjetaConsumo(consumo: consumo),
+      ],
+    );
+  }
+}
+
+class _AnalisisConsulta extends StatelessWidget {
+  const _AnalisisConsulta({required this.controlador, required this.abrir});
+  final ControladorConsulta controlador;
+  final ValueChanged<_VistaConsulta> abrir;
+
+  @override
+  Widget build(BuildContext context) {
+    final serie = controlador.estadisticas?.serie;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Análisis de consumo',
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(color: _azul, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 14),
+        CuadriculaPanel(
+          children: [
+            for (final (destino, titulo, icono) in _opcionesAnalisis)
+              OpcionPanel(
+                icono: icono,
+                titulo: titulo,
+                onTap: controlador.saliendo ? null : () => abrir(destino),
+              ),
+          ],
+        ),
+        if (serie != null && serie.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          GraficoMensual(
+            periodos: serie.reversed.take(3).toList().reversed.toList(),
+          ),
+        ],
+      ],
+    );
   }
 }
 
@@ -956,80 +924,115 @@ class _TarjetaConsumo extends StatelessWidget {
       'INCOMPATIBLE' => 'Lecturas pendientes de revisión',
       _ => 'Aún no hay suficientes lecturas',
     };
-    final explicacion = switch (consumo.estado) {
-      'PARCIAL' =>
-        'Este valor corresponde únicamente al tramo con lecturas disponibles.',
-      'INCOMPATIBLE' =>
-        'No podemos calcular un consumo confiable con las lecturas actuales.',
-      'SIN_DATOS' =>
-        'El consumo aparecerá cuando existan lecturas suficientes.',
-      _ => 'Consumo registrado en el mes hasta la última medición disponible.',
+    final estadoActualizacion = switch (consumo.actualizacion) {
+      'CORTE_CONFIRMADO' => null,
+      'CON_INCIDENCIAS' => 'La actualización presenta incidencias.',
+      'SIN_LECTURAS' => 'Todavía no se recibieron lecturas del suministro.',
+      _ => 'Hay lecturas pendientes de confirmación por la fuente.',
     };
-    return Container(
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            nombreMes(consumo.periodo),
-            style: const TextStyle(
-              color: _turquesa,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
+    final inicio = consumo.desde;
+    final fin = consumo.hasta;
+    final ultima = consumo.ultimaLectura;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: degradadoNivora,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Stack(
+            children: [
+              const Positioned.fill(
+                child: IgnorePointer(child: AguaDecorativa()),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      nombreMes(consumo.periodo),
+                      style: const TextStyle(
+                        color: Color(0xFFC4EFEC),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      consumo.metrosCubicos == null
+                          ? 'Sin valor disponible'
+                          : '${consumo.metrosCubicos!.replaceAll('.', ',')} m³',
+                      style: const TextStyle(
+                        fontSize: 34,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (consumo.litros != null)
+                      Text(
+                        '${consumo.litros} litros',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFFE1F5F4),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Lecturas del mes',
+                  style: TextStyle(
+                    color: _azul,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  etiqueta,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: _azul,
+                  ),
+                ),
+                if (consumo.estado == 'PARCIAL')
+                  const Text(
+                    'Este valor corresponde únicamente al tramo con lecturas disponibles.',
+                  ),
+                if (inicio != null && fin != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tramo medido: ${fechaLima(inicio)} a ${fechaLima(fin)}',
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Text(
+                  ultima == null
+                      ? 'Última lectura: no disponible'
+                      : 'Última lectura: ${fechaLima(ultima)}',
+                ),
+                if (estadoActualizacion != null) ...[
+                  const SizedBox(height: 8),
+                  Text(estadoActualizacion),
+                ],
+              ],
             ),
           ),
-          const SizedBox(height: 22),
-          const Icon(Icons.water_drop_outlined, color: _turquesa, size: 38),
-          const SizedBox(height: 14),
-          Text(
-            consumo.metrosCubicos == null
-                ? 'Sin valor disponible'
-                : '${consumo.metrosCubicos!.replaceAll('.', ',')} m³',
-            style: const TextStyle(
-              fontSize: 34,
-              color: _azul,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (consumo.litros != null)
-            Text(
-              '${consumo.litros} litros',
-              style: const TextStyle(fontSize: 16, color: Color(0xFF536976)),
-            ),
-          const SizedBox(height: 22),
-          Text(
-            etiqueta,
-            style: const TextStyle(fontWeight: FontWeight.w700, color: _azul),
-          ),
-          const SizedBox(height: 8),
-          Text(explicacion, style: const TextStyle(height: 1.5)),
-          if (consumo.desde != null && consumo.hasta != null) ...[
-            const SizedBox(height: 16),
-            Text(
-              'Tramo medido: ${fechaLima(consumo.desde!)} a ${fechaLima(consumo.hasta!)}',
-            ),
-          ],
-          const Divider(height: 40),
-          Text(
-            consumo.ultimaLectura == null
-                ? 'Última lectura: no disponible'
-                : 'Última lectura: ${fechaLima(consumo.ultimaLectura!)}',
-          ),
-          const SizedBox(height: 10),
-          Text(switch (consumo.actualizacion) {
-            'CORTE_CONFIRMADO' =>
-              'La fuente confirmó la actualización de las lecturas.',
-            'CON_INCIDENCIAS' => 'La actualización presenta incidencias. Puedes volver a consultar más tarde.',
-            'SIN_LECTURAS' =>
-              'Todavía no se recibieron lecturas del suministro.',
-            _ => 'Hay lecturas pendientes de confirmación por la fuente.',
-          }, style: const TextStyle(color: Color(0xFF536976), height: 1.5)),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

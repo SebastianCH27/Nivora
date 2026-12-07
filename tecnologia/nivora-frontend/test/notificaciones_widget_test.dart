@@ -18,12 +18,12 @@ Future<void> abrirBandeja(WidgetTester tester, ServicioPrueba api) async {
   );
   await tester.enterText(find.byType(TextFormField).at(0), '0013100390');
   await tester.enterText(find.byType(TextFormField).at(1), '01234567');
-  await tester.ensureVisible(find.text('Ingresar'));
-  await tester.tap(find.text('Ingresar'));
+  await tester.ensureVisible(find.text('Consultar mi suministro'));
+  await tester.tap(find.text('Consultar mi suministro'));
   await tester.pumpAndSettle();
   expect(api.consultasNotificaciones, 0);
-  await tester.ensureVisible(find.text('Notificaciones'));
-  await tester.tap(find.text('Notificaciones'));
+  await tester.ensureVisible(find.text('Avisos'));
+  await tester.tap(find.text('Avisos'));
   await tester.pumpAndSettle();
 }
 
@@ -67,11 +67,11 @@ void main() {
       );
       expect(api.marcasNotificaciones, isEmpty);
       expect(find.textContaining('S/'), findsNothing);
-      await tester.ensureVisible(find.text('Consumo actual'));
-      await tester.tap(find.text('Consumo actual'));
+      await tester.ensureVisible(find.text('Consumo'));
+      await tester.tap(find.text('Consumo'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Notificaciones'));
-      await tester.tap(find.text('Notificaciones'));
+      await tester.ensureVisible(find.text('Avisos'));
+      await tester.tap(find.text('Avisos'));
       await tester.pumpAndSettle();
       expect(api.consultasNotificaciones, 1);
       await tester.pumpWidget(const SizedBox.shrink());

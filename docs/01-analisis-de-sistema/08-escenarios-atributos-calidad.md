@@ -160,12 +160,12 @@ deberá verificarse al implementar esas conexiones.
 | Elemento | Descripción |
 |---|---|
 | **Atributo de calidad** | Usabilidad — AC08. |
-| **Fuente** | Persona que utiliza Nivora desde un celular o una computadora. |
+| **Fuente** | Persona que utiliza Nivora desde un celular Android. |
 | **Estímulo** | Necesita consultar y comprender el consumo, costo estimado, proyección, recibos y avisos de un suministro, o interpretar un mensaje de error de acceso. |
 | **Artefacto** | Interfaz de acceso, panel de consulta, recibos, notificaciones y mensajes de error. |
-| **Entorno** | Prueba con datos ficticios, tareas previamente definidas y participantes que utilizan la interfaz sin instrucciones sobre los pasos a seguir. Se evalúan vistas de celular de 390 × 844 píxeles y escritorio de 1440 × 1000 píxeles. |
+| **Entorno** | Prueba con datos ficticios, tareas previamente definidas y participantes que utilizan la interfaz sin instrucciones sobre los pasos a seguir. Se evalúan vistas de celulares Android de distintos tamaños, con referencia inicial de 390 × 844 píxeles. |
 | **Respuesta esperada** | La interfaz presenta información legible, unidades y fechas identificables, y controles accesibles en ambas vistas. Permite distinguir el consumo, el costo estimado, la proyección y el importe definitivo del recibo. Los mensajes explican los errores de datos y los fallos de comunicación. |
-| **Medida** | Como propuesta inicial, al menos 4 de 5 participantes deben completar las tareas definidas sin ayuda del observador e interpretar correctamente los importes y mensajes evaluados. En ambas vistas deben permanecer visibles o accesibles todos los controles necesarios, sin contenido esencial cortado ni desplazamiento horizontal de la página. |
+| **Medida** | Como propuesta inicial, al menos 4 de 5 participantes deben completar las tareas definidas sin ayuda del observador e interpretar correctamente los importes y mensajes evaluados. En las vistas evaluadas deben permanecer visibles o accesibles todos los controles necesarios, sin contenido esencial cortado ni desplazamiento horizontal de la página. |
 | **Verificación** | Solicitar que los participantes accedan, consulten el consumo, distingan los importes, localicen un recibo y su vencimiento, y consulten un aviso. Presentar casos de datos inválidos y fallos de comunicación. Registrar tareas completadas, ayudas solicitadas, interpretaciones y dificultades en cada vista. |
 | **Estado** | Revisión funcional realizada por el responsable en PC y Samsung. El 3 de diciembre decidió no incorporar a esta revisión la evaluación propuesta con cinco participantes. No se acredita una tasa 4/5 ni una prueba con participantes completada; las medidas originales se conservan. Ver [balance integrado](../05-validacion-final/revision-796ce4e.md). |
 | **Trazabilidad** | AC08; RC01; RF01, RF02, RF11, RF16, RF18, RF25 y RF28. |
@@ -180,13 +180,13 @@ Los resultados se registrarán junto con las tareas y dispositivos utilizados.
 |---|---|
 | **Atributo de calidad** | Consistencia entre dispositivos — AC09. |
 | **Fuente** | Usuarios que consultan el mismo suministro desde distintos dispositivos. |
-| **Estímulo** | Realizan consultas de consumo, costos, proyección, historial o recibos desde un celular y una computadora. |
+| **Estímulo** | Realizan consultas de consumo, costos, proyección, historial o recibos desde dos celulares Android compatibles. |
 | **Artefacto** | API REST propia, reglas de cálculo del backend e interfaces de consulta. |
 | **Entorno** | Sesiones válidas asociadas al mismo suministro. Las comparaciones utilizan el mismo periodo, versión de lecturas, versión tarifaria y fecha de cálculo controlada. |
 | **Respuesta esperada** | La API propia proporciona resultados calculados con las mismas reglas de negocio. Las interfaces muestran valores equivalentes de consumo, costos, proyecciones y recibos para las condiciones comparadas. |
 | **Medida** | El 100 % de los casos definidos debe mostrar resultados equivalentes entre los dispositivos evaluados. Debe haber cero diferencias en los valores comparados después de normalizar las unidades y aplicar las mismas reglas de redondeo. Los periodos y fechas de lectura mostrados deben coincidir con los datos utilizados por el backend. |
 | **Verificación** | Consultar el mismo suministro desde ambos dispositivos y registrar las respuestas de la API y los valores mostrados. Comparar consumo, costos, proyección, historial y recibos, identificando sus versiones y fechas. Comprobar la equivalencia entre litros y metros cúbicos cuando se utilicen unidades distintas. |
-| **Estado** | [Equivalencia de respuestas de la API entre sesiones independientes](../../tecnologia/nivora-backend/documentacion/verificacion-contratos-api.md) verificada con los mismos datos y reloj. La comparación visual en celular y computadora corresponde a la evaluación de sus interfaces. |
+| **Estado** | [Equivalencia de respuestas de la API entre sesiones independientes](../../tecnologia/nivora-backend/documentacion/verificacion-contratos-api.md) verificada con los mismos datos y reloj. Las pruebas históricas de equivalencia no acreditan una nueva evaluación visual entre celulares Android. |
 | **Trazabilidad** | AC09; DA06; RC01 y RC03; RF12, RF14, RF15, RF17, RF19 y RF28. |
 
 Cada comparación identificará la versión de los datos y la fecha

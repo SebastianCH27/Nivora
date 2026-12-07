@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api_nivora.dart';
 import 'controlador_consulta.dart';
+import 'diseno_nivora.dart';
 import 'formatos_consulta.dart';
 
 const _azul = Color(0xFF123D59);
@@ -27,13 +28,7 @@ class PantallaRecibos extends StatelessWidget {
             color: _azul,
           ),
         ),
-        const SizedBox(height: 12),
-        const Text(
-          'Consulta los recibos emitidos por la empresa de agua para tu suministro. '
-          'Cada recibo muestra su importe definitivo y fecha de vencimiento.',
-          style: TextStyle(height: 1.5),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 14),
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -115,10 +110,11 @@ class PantallaRecibos extends StatelessWidget {
               style: const TextStyle(color: Color(0xFF536976)),
             ),
             const SizedBox(height: 12),
-            for (final recibo in datos.recibos) ...[
+            for (final (indice, recibo) in datos.recibos.indexed) ...[
               _TarjetaRecibo(
                 key: ValueKey('recibo-${recibo.numero}'),
                 recibo: recibo,
+                destacado: corte == null && indice == 0,
               ),
               const SizedBox(height: 12),
             ],
@@ -150,14 +146,20 @@ class PantallaRecibos extends StatelessWidget {
 }
 
 class _TarjetaRecibo extends StatelessWidget {
-  const _TarjetaRecibo({super.key, required this.recibo});
+  const _TarjetaRecibo({
+    super.key,
+    required this.recibo,
+    required this.destacado,
+  });
+  final bool destacado;
   final ReciboEmitido recibo;
 
   @override
   Widget build(BuildContext context) => Card(
-    color: Colors.white,
+    color: destacado ? const Color(0xFFE5F4F2) : Colors.white,
     clipBehavior: Clip.antiAlias,
     child: ExpansionTile(
+      key: PageStorageKey('detalle-${recibo.numero}'),
       title: Text(
         nombreMes(recibo.periodo),
         style: const TextStyle(fontWeight: FontWeight.w700, color: _azul),
@@ -167,6 +169,16 @@ class _TarjetaRecibo extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (destacado) ...[
+              const Text(
+                'Último recibo',
+                style: TextStyle(
+                  color: turquesaNivora,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 6),
+            ],
             Text('Recibo ${recibo.numero}'),
             const SizedBox(height: 8),
             const Text(

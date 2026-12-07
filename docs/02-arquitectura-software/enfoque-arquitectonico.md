@@ -1,6 +1,6 @@
 # Enfoque arquitectónico: Clean Architecture
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 Nivora organiza su backend Java por módulos y, dentro de ellos, por dominio,
 aplicación, infraestructura y presentación. El cliente Flutter es otra
@@ -46,11 +46,11 @@ además del estado de actualización de las lecturas.
 La recuperación utiliza `RecuperarLecturasConCorte`, sus contratos y los
 adaptadores HTTP/JDBC. La confirmación persiste lecturas, incidencias y avance
 del cursor dentro de una transacción. Las tareas programadas y la entrega
-FCM, WNS o Web Push pertenecen al mismo backend desplegable.
+FCM o Web Push pertenecen al mismo backend desplegable.
 
 Flutter presenta los resultados y administra la interacción con el dispositivo.
 Las reglas de consumo, tarifas, proyección y generación de avisos permanecen
-en el backend. El código nativo Android y Windows gestiona sus capacidades
+en el backend. El código nativo Android gestiona sus capacidades
 de plataforma; no cambia esa dirección de dependencias del backend.
 
 ## Evidencia y documentos relacionados

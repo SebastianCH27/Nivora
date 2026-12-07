@@ -144,7 +144,7 @@ con contexto y progreso persistidos. `RepositorioRecuperacionLecturasJdbc`
 confirma lecturas, incidencias y avance en una transacción. Tarifas y recibos
 tienen sus casos de sincronización. Las consultas utilizan MySQL de Nivora.
 
-Los despachos FCM, WNS y Web Push usan sus repositorios y reintentos. Las
+Los despachos FCM y Web Push usan sus repositorios y reintentos. Las
 tareas son del backend Spring Boot. Se conserva la separación entre consulta,
 actualización y entrega definida en este ADR. JSON, `server.js` y los callbacks
 del boilerplate no describen la persistencia vigente.

@@ -12,6 +12,7 @@ void main() {
   );
   runApp(
     NivoraApp(
+      mostrarBienvenida: true,
       api: ApiNivora(Uri.tryParse(direccion) ?? Uri(), desarrollo: kDebugMode),
     ),
   );

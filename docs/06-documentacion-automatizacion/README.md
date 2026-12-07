@@ -21,6 +21,10 @@ automática causada por SCM y terminada en SUCCESS. El bloque 4 queda cerrado.
 | 5. Distribución | Etapa posterior. |
 | 6. Diseño final | Etapa posterior: logo, icono definitivo y presentación general. |
 
+La aplicación de entrega pasa a ser solo Android según [ADR-006](../decisiones/ADR-006-solo-android.md).
+La etiqueta `windows` de Jenkins identifica el PC servidor de pruebas.
+Los resultados anteriores conservan su corte y no validan este reajuste.
+
 ## Qué se aprovecha y qué se completa
 
 La base revisada ya tenía README de los tres componentes, OpenAPI, arquitectura,

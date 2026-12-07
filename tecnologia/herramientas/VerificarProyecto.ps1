@@ -4,8 +4,7 @@ param(
     [ValidateSet('Todo', 'Empresa', 'Backend', 'Frontend')]
     [string]$Componente = 'Todo',
     [switch]$SoloComprobar,
-    [switch]$GenerarApk,
-    [switch]$GenerarWindows
+    [switch]$GenerarApk
 )
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
@@ -101,7 +100,7 @@ function Get-CoberturaJavaNivora {
 }
 
 function Start-VerificacionNivora {
-    param([string]$Raiz, [string]$Seleccion, [bool]$Comprobar, [bool]$Apk, [bool]$Windows)
+    param([string]$Raiz, [string]$Seleccion, [bool]$Comprobar, [bool]$Apk)
     $salida = Join-Path $Raiz 'tecnologia/resultados/verificacion'
     New-Item -ItemType Directory -Force -Path $salida | Out-Null
     $informe = Join-Path $salida 'resumen.json'
@@ -114,10 +113,9 @@ function Start-VerificacionNivora {
         alcance = 'Verificacion tecnica; no inicia servicios ni prueba recepcion fisica o distribucion.'
     }
     try {
-        if (($Apk -or $Windows) -and $Seleccion -notin @('Todo', 'Frontend')) {
+        if ($Apk -and $Seleccion -notin @('Todo', 'Frontend')) {
             throw 'Las opciones de compilacion requieren Todo o Frontend.'
         }
-        if ($Windows -and $env:OS -ne 'Windows_NT') { throw 'El bundle Windows requiere un agente Windows.' }
         $javaIncluido = $Seleccion -in @('Todo', 'Empresa', 'Backend')
         $flutterIncluido = $Seleccion -in @('Todo', 'Frontend')
         $git = (Get-Command git -ErrorAction Stop).Source
@@ -180,7 +178,6 @@ function Start-VerificacionNivora {
             Invoke-PasoNivora $contexto 'Flutter test con cobertura' $carpeta $flutter @('test', '--no-pub', '--coverage')
             $resultado.cobertura_dart = Get-CoberturaNivora $lcov
             if ($Apk) { Invoke-PasoNivora $contexto 'APK debug' $carpeta $flutter @('build', 'apk', '--debug', '--no-pub') }
-            if ($Windows) { Invoke-PasoNivora $contexto 'Windows debug' $carpeta $flutter @('build', 'windows', '--debug', '--no-pub') }
         }
         $resultado.estado = 'APROBADO'
         Write-Host 'Verificacion terminada correctamente.'
@@ -201,7 +198,7 @@ function Start-VerificacionNivora {
 if ($MyInvocation.InvocationName -ne '.') {
     $raizProyecto = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
     try {
-        Start-VerificacionNivora $raizProyecto $Componente ([bool]$SoloComprobar) ([bool]$GenerarApk) ([bool]$GenerarWindows)
+        Start-VerificacionNivora $raizProyecto $Componente ([bool]$SoloComprobar) ([bool]$GenerarApk)
         exit 0
     } catch { exit 1 }
 }

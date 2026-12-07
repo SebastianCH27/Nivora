@@ -26,17 +26,17 @@ skinparam linetype ortho
 skinparam nodesep 40
 skinparam ranksep 60
 title Nivora · Componentes del backend
-rectangle "Flutter\nAndroid y Windows" as UI #DCEBFA
+rectangle "Flutter\nAndroid" as UI #DCEBFA
 package "Backend de Nivora · Java / Spring Boot · un JAR" {
  rectangle "API REST y seguridad\nPresentación / sesiones / permisos" as Entrada #DCEBFA
  rectangle "Casos de aplicación\nAcceso · Lecturas · Tarifas\nRecibos · Notificaciones\nApoyos: periodos e integración" as Casos #E9E6FA
  rectangle "Reglas y contratos\nDominio Java" as Dominio #FAEFD5
  rectangle "Tareas programadas\nSincronización y despachos" as Tareas #E9E6FA
  rectangle "Repositorios JDBC\nDatos, sesiones y transacciones" as Repo #E4F1E8
- rectangle "Adaptadores externos\nAgua · Identidad · FCM/WNS/Web Push" as Adap #E4F1E8
+ rectangle "Adaptadores externos\nAgua · Identidad · FCM/Web Push" as Adap #E4F1E8
 }
 database "MySQL\nBase nivora" as DB
-rectangle "Proveedores\nEmpresa simulada / APIsPERU\nFCM / WNS / Web Push" as Ext
+rectangle "Proveedores\nEmpresa simulada / APIsPERU\nFCM / Web Push" as Ext
 UI -down-> Entrada
 Entrada -down-> Casos
 Tareas -down-> Casos

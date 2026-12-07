@@ -1,6 +1,8 @@
 # ADR-005: documentar la implementación Java, MySQL y Flutter
 
-- **Estado:** Aceptado; corresponde al código implementado.
+- **Estado:** Aceptado para el stack; el alcance Android/Windows de esta decisión
+  fue sustituido por [ADR-006: solo Android](ADR-006-solo-android.md).
+  La tabla siguiente describe el corte original, no las plataformas de entrega actuales.
 - **Fecha del registro:** 2026-12-05.
 - **Base revisada:** `b3a0df55e46a988a59bcdb9496adfcd149746c51`.
 

@@ -1,0 +1,64 @@
+{
+  "esquema": 1,
+  "revision_base": "d4d68ba0c5bc3b24cbbf3a9bf8e1e9c762139b64",
+  "estado": "PREPARADO_PENDIENTE_VERIFICACION_COMPLETA_EN_PC",
+  "version_android_propuesta": "1.0.1+2",
+  "controles": {
+    "compilacion_java_produccion": {
+      "estado": "APROBADO",
+      "fuentes": 246,
+      "jdk": "21.0.13.1",
+      "alcance": "javac con dependencias extraidas del JAR previo; no es Maven verify ni ejecucion de tests"
+    },
+    "sintaxis_formato_dart": {
+      "estado": "APROBADO",
+      "archivos": 82,
+      "alcance": "dart format sin cambios; no sustituye flutter analyze ni flutter test"
+    },
+    "openapi": {
+      "estado": "APROBADO",
+      "operaciones": 46,
+      "rutas": 36,
+      "esquemas": 106,
+      "referencias_internas": 555,
+      "tipos_java_compilados": 81
+    },
+    "orquestador": {
+      "estado": "APROBADO",
+      "casos": 22,
+      "herramientas": "falsas"
+    },
+    "aplicador_con_respaldo": {
+      "estado": "APROBADO",
+      "casos": 13,
+      "entorno": "PowerShell 7.4.6 Linux; pendiente uso real en Windows PowerShell 5.1"
+    },
+    "flujo_entrega_android": {
+      "estado": "APROBADO",
+      "casos": 22,
+      "herramientas": "falsas; no genera un APK real"
+    },
+    "diagramas": {
+      "estado": "APROBADO",
+      "formatos": [
+        "PNG",
+        "SVG"
+      ],
+      "motor": "PlantUML local 1.2026.6"
+    },
+    "aplicacion_paquete_completo": {
+      "estado": "APROBADO",
+      "archivos": 72,
+      "rutas_retiradas": 30,
+      "escenario": "Copia de d4d68ba con el ZIP Windows anterior y una salida build/windows de ejemplo; verificacion de huellas finales, respaldo y conservacion de resultados Android y target. No ejecutado en el PC del responsable."
+    }
+  },
+  "pendientes": [
+    "VerificarProyecto.ps1 completo en PC",
+    "Compilacion APK release con firma existente",
+    "Instalacion como actualizacion y comprobacion fisica Android",
+    "Nueva ejecucion Jenkins tras publicar"
+  ],
+  "limite_entorno": "Dependencias Maven y paquetes Flutter no disponibles completamente; descargas externas sin conexion desde el ejecutor. No se atribuye aprobacion de suites reales.",
+  "datos": "No se ejecuta SQL ni se retiran datos de las bases; firma privada y credenciales externas conservadas."
+}

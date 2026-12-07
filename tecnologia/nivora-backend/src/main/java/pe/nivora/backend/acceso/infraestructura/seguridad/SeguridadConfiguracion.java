@@ -25,10 +25,6 @@ public class SeguridadConfiguracion {
         return sinEstado(http.securityMatcher("/api/v1/acceso/consulta/**"))
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.POST, "/api/v1/acceso/consulta/sesiones").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-windows/prueba").hasRole("CONSULTA")
-                .requestMatchers(HttpMethod.GET, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-windows").hasRole("CONSULTA")
-                .requestMatchers(HttpMethod.PUT, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-windows").hasRole("CONSULTA")
-                .requestMatchers(HttpMethod.DELETE, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-windows").hasRole("CONSULTA")
                 .requestMatchers(HttpMethod.POST, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-android/prueba").hasRole("CONSULTA")
                 .requestMatchers(HttpMethod.GET, "/api/v1/acceso/consulta/notificaciones/dispositivos/*/recepcion-android").hasRole("CONSULTA")
                 .requestMatchers(HttpMethod.GET, "/api/v1/acceso/consulta/sesion",

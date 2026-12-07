@@ -127,9 +127,6 @@ exit 99
     Probar-Caso 'Compilacion APK explicita' '' @('-Componente','Frontend','-GenerarApk') 0 'APROBADO'
     Afirmar ($llamadas -match 'build apk --debug --no-pub') 'No ejecuto la compilacion elegida.'
     Probar-Caso 'Rechaza compilacion en componente ajeno' '' @('-Componente','Empresa','-GenerarApk') 1 'FALLIDO'
-    if (-not $windows) {
-        Probar-Caso 'Rechaza bundle Windows en Linux' '' @('-Componente','Frontend','-GenerarWindows') 1 'FALLIDO'
-    }
     Write-Host ('RESULTADO: ' + $casos + ' casos correctos con herramientas falsas.')
 } finally {
     $env:PATH = $pathPrevio

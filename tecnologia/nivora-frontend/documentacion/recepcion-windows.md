@@ -1,5 +1,8 @@
 # Recepción Windows integrada con Nivora
 
+> **Alcance actualizado:** Nivora se entrega solo para celulares Android. Los resultados de Windows de este documento son antecedentes de una plataforma retirada; no son instrucciones ni validaciones de la versión actual. Véase [ADR-006](../../../docs/decisiones/ADR-006-solo-android.md).
+
+
 Entrega de código para la base `16da9e7`. El receptor aislado ya apareció en el
 panel Win+A del PC del usuario (prueba **373b3018**, ID **8409**). Esta integración
 une Flutter, la API autenticada y el receptor nativo. Su compilación Windows y la

@@ -1,6 +1,6 @@
 # Componentes arquitectónicos de Nivora
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 ![Componentes de Nivora](../img/componentes-nivora.png)
 
@@ -12,14 +12,14 @@ interna por capas se explica en [Clean Architecture](enfoque-arquitectonico.md).
 
 | Componente | Implementación actual | Función |
 | --- | --- | --- |
-| Cliente | `tecnologia/nivora-frontend/`, Flutter/Dart | Consulta y administración en Android y Windows. |
+| Cliente | `tecnologia/nivora-frontend/`, Flutter/Dart | Consulta y administración en Android. |
 | Entrada REST y seguridad | Paquetes `presentacion` y `acceso/infraestructura/seguridad` | Interpretar solicitudes y controlar sesiones Bearer y permisos. |
 | Casos de aplicación | Paquetes `aplicacion` del backend | Coordinar acceso, consultas, administración, sincronización y avisos. |
 | Reglas y contratos | Paquetes `dominio` | Validar, calcular y declarar operaciones requeridas del exterior. |
 | Persistencia | Adaptadores JDBC y transacciones | Conservar suministros, sesiones, lecturas, tarifas, recibos, avisos, receptores, accesos e incidencias. |
 | Fuente de agua | Adaptadores HTTP y servicio `empresa-agua` | Verificar suministros y obtener datos paginados, cortes, inventarios, tarifas y recibos. |
 | Identidad | `FuenteIdentidadApisPeru` | Consultar DNI mediante APIsPERU y traducir respuestas/errores al contrato. |
-| Entrega de avisos | `EmisorFcmHttp`, `EmisorWnsHttp`, `EmisorWebPushHttp` | Solicitar entregas y registrar resultados para controlar reintentos. |
+| Entrega de avisos | `EmisorFcmHttp`, `EmisorWebPushHttp` | Solicitar entregas y registrar resultados para controlar reintentos. |
 | Tareas | Sincronización y despachos del backend | Incorporar datos y procesar avisos sin depender de mantener abierta una pantalla. |
 
 ## Colaboraciones

@@ -7,13 +7,13 @@ Clean Architecture.
 ## Documentacion de la API
 
 La [guia de la API](documentacion/api.md) centraliza autenticacion, permisos,
-formatos, paginacion, errores y el inventario de 49 operaciones de negocio
-y una consulta de salud (50 operaciones en 38 rutas). El contrato importable esta en
+formatos, paginacion, errores y el inventario de 45 operaciones de negocio
+y una consulta de salud (46 operaciones en 36 rutas). El contrato importable esta en
 [OpenAPI 3.1](documentacion/openapi.json).
 Los [controles de documentacion](documentacion/verificacion-documentacion-api.md)
 comparan las rutas, parametros y DTO reales con la especificacion versionada.
 
-## Revisión final de requisitos
+## Resultados históricos anteriores al retiro de Windows
 
 El [balance del bloque 9](documentacion/verificacion-final-backend.md)
 conserva las 562 pruebas de ese corte y la evidencia de carga. La ampliación de
@@ -56,7 +56,7 @@ El puerto 8080 esta ocupado por Jenkins en el equipo de desarrollo.
 | `acceso` | Acceso y suministros | Suministros, consulta de DNI mediante APIsPERU, sesiones de consulta y administrativas, gestion de cuentas y supervision protegida. |
 | `lecturas` | Lecturas, consumo e historial | Recuperación con corte e inventario persistidos; consumo acumulado, historial, estadísticas y supervisión local. Suma de intervalos con validación de cobertura y superposiciones. |
 | `tarifas` | Tarifas, costos y proyecciones | Incorporación y refresco automáticos con calendario persistido, historial versionado, vigencias, costos estimados, comparación de consumo/costos entre periodos y proyección mensual. |
-| `notificaciones` | Alertas y notificaciones | Alertas, bandeja, marcas de lectura, preferencias por dispositivo y entrega Web Push con reintentos. |
+| `notificaciones` | Alertas y notificaciones | Alertas, bandeja, marcas de lectura, preferencias por dispositivo, FCM Android y adaptador Web Push con reintentos. |
 | `recibos` | Recibos | Importación, sincronización automática y consulta de recibos por suministro. |
 | `integracion` | Supervisión de integración | Consulta de incidencias y programación administrativa de reintentos de lecturas y recibos por suministro. |
 | `periodos` | Calendario mensual | Publicación de reglas futuras para consumo, comparaciones, alertas y contexto de los recibos. |
@@ -878,14 +878,6 @@ descrito en su documentacion utiliza un progreso persistido y separado.
 
 Ver [recepcion-android.md](documentacion/recepcion-android.md) para FCM, contrato,
 migración 23 y configuración. No requiere configurar el Web Push del navegador.
-
-## Recepción nativa Windows
-
-Ver [recepcion-windows.md](documentacion/recepcion-windows.md) para WNS, contrato
-autenticado, migración 25 y arranque que conserva FCM Android.
-El receptor aislado y el bundle integrado se compilaron en el PC. La prueba
-integrada `c0a63d3a` apareció con ambos procesos cerrados antes del envío. La
-apertura por clic y la retirada también quedaron confirmadas.
 
 ## Interfaz de administración Flutter
 

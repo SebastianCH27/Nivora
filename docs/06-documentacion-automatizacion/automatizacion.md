@@ -38,7 +38,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tecnologia\herramientas\Veri
 | 4 | Flutter: `pub get --enforce-lockfile`. |
 | 5 | Flutter: `analyze --no-pub`. |
 | 6 | Flutter: `test --no-pub --coverage`. |
-| 7 | Solo si se solicita: APK y/o bundle Windows debug. |
+| 7 | Solo si se solicita: APK Android debug. |
 
 Ejecución consecutiva para reducir memoria. Ante un comando fallido se detiene,
 conserva su código y sale con código 1. `APROBADO` requiere completar todo lo
@@ -60,7 +60,6 @@ solo las líneas y archivos incluidos en LCOV.
 | `-Componente Backend` | Preparación Java y pruebas del backend. |
 | `-Componente Frontend` | Preparación Flutter, análisis y pruebas. |
 | `-GenerarApk` | Añade `flutter build apk --debug --no-pub`. |
-| `-GenerarWindows` | Añade `flutter build windows --debug --no-pub`; requiere Windows/C++. |
 | `-SoloComprobar` | Preparación sin suites ni compilaciones. |
 
 La compilación requiere selección `Todo` o `Frontend`. Con `-SoloComprobar` no
@@ -79,8 +78,7 @@ conserva los resultados y su alcance. La configuración utilizada fue:
 2. Asignar la etiqueta `windows` al nodo Windows que ejecutará el trabajo.
    En el equipo del responsable se configuró un ejecutor.
    Debe estar activo y tener ejecutor disponible. Su usuario necesita Git,
-   JDK 21 y Flutter en PATH; para builds opcionales, Android SDK y/o Visual
-   Studio C++. Windows PowerShell 5.1 basta.
+   JDK 21 y Flutter en PATH; para builds opcionales, Android SDK. Windows PowerShell 5.1 basta.
 3. Crear un trabajo **Pipeline**, por ejemplo `Nivora-verificacion`.
 4. Elegir **Pipeline script from SCM**, SCM **Git**, repositorio
    `https://github.com/SebastianCH27/Nivora.git`, rama `*/main` y **Script Path**
@@ -89,13 +87,13 @@ conserva los resultados y su alcance. La configuración utilizada fue:
 5. Conservar el workspace que asigna Jenkins. No configurarlo sobre
    `C:\Users\HP\Desktop\Nivora`: el pipeline limpia informes de su propio
    workspace para no publicar resultados viejos.
-6. Guardar y ejecutar la primera construcción con `GENERAR_APK` y
-   `GENERAR_WINDOWS` desactivados. Revisar **Obtener código**, **Comprobar
+6. Guardar y ejecutar la primera construcción con `GENERAR_APK`
+   desactivado. Revisar **Obtener código**, **Comprobar
    herramientas**, **Verificar proyecto**, consola y estado final.
 
 Usa el mismo script que la CMD. Los booleanos se leen como variables de proceso;
 no interpola texto libre dentro de comandos. Las pruebas controladas no necesitan
-contraseñas MySQL, token de identidad ni secretos FCM/WNS; no registrarlos en
+contraseñas MySQL, token de identidad ni secretos FCM; no registrarlos en
 este trabajo. El usuario/PATH de Jenkins puede diferir del de la CMD personal.
 
 ### Configuración del nodo del responsable
@@ -139,8 +137,8 @@ de informes tras un fallo no transforma el trabajo en correcto.
 
 El Jenkinsfile añade `triggers { pollSCM('H/5 * * * *') }`. Tras publicar
 esta entrega, ejecutar una vez **Construir ahora** para que el trabajo cargue
-el Jenkinsfile y registre el seguimiento. Mantener las opciones de APK y Windows
-desactivadas en esta comprobación. En el equipo del responsable esta carga
+el Jenkinsfile y registre el seguimiento. Mantener la opción de APK
+desactivada en esta comprobación. En el equipo del responsable esta carga
 ya se realizó: la [ejecución sobre `26eb510`](validacion-jenkins-26eb510.md)
 terminó SUCCESS con esquema 2, cobertura Java/Dart y 1.580 pruebas.
 La [comprobación del disparo por SCM](cierre-bloque4-7776cbb.md) también se
@@ -174,8 +172,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tecnologia\herramientas\prue
 Crean un proyecto temporal con rutas que contienen espacios y herramientas
 falsas. Comprueban selección, corte ante fallos, códigos nativos, preparación
 sin suites e informes antiguos/inválidos. No compilan Nivora ni usan proveedores.
-Linux incluye el rechazo de build Windows: por eso su total de casos difiere
-del ejecutado en Windows.
+El conjunto actual contiene 22 casos con herramientas falsas; no acredita
+las suites reales de Java o Flutter.
 
 ## Cierre inicial del punto 4 (histórico)
 

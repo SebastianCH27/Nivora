@@ -1,6 +1,6 @@
 # Nivel 3 · Componentes del backend
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 ![Componentes del backend Java](../img/nivel3-componentes-nivora.png)
 
@@ -24,7 +24,7 @@ Las rutas siguientes parten de
 | Alertas y bandeja | `notificaciones/aplicacion` | Generar avisos, gestionar preferencias y consultar la bandeja. |
 | Recuperación y tareas | `RecuperarLecturasConCorte`, `SincronizarLecturas`, infraestructura programada | Recorrer fuentes y confirmar datos/progreso con reintentos. |
 | Repositorios JDBC | Adaptadores `*Jdbc` en infraestructura | Implementar contratos de datos y transacciones. |
-| Adaptadores externos | HTTP de agua e identidad; emisores FCM/WNS/Web Push | Transformar solicitudes/respuestas y conservar el significado de los contratos. |
+| Adaptadores externos | HTTP de agua e identidad; emisores FCM/Web Push | Transformar solicitudes/respuestas y conservar el significado de los contratos. |
 
 La presentación llama casos de uso. Estos utilizan contratos y reglas del
 núcleo. La composición Spring conecta repositorios, fuentes, reloj y casos.

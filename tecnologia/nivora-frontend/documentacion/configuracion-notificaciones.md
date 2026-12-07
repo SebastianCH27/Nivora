@@ -1,5 +1,8 @@
 # Configuración de notificaciones por dispositivo y suministro
 
+> **Alcance actualizado:** Nivora se entrega solo para celulares Android. Los resultados de Windows de este documento son antecedentes de una plataforma retirada; no son instrucciones ni validaciones de la versión actual. Véase [ADR-006](../../../docs/decisiones/ADR-006-solo-android.md).
+
+
 Base de esta entrega: `249be0eaea44c23bead4569ddd07060bec97351e` de `main`.
 
 En **Notificaciones → Configurar notificaciones**, la app muestra el permiso

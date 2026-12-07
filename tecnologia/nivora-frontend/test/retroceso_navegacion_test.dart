@@ -81,8 +81,8 @@ Future<ServicioPrueba> ingresarConsulta(WidgetTester t) async {
   addTearDown(() => t.pumpWidget(const SizedBox.shrink()));
   await t.enterText(find.byType(TextFormField).at(0), '0013100390');
   await t.enterText(find.byType(TextFormField).at(1), '01234567');
-  await t.ensureVisible(find.text('Ingresar'));
-  await t.tap(find.text('Ingresar'));
+  await t.ensureVisible(find.text('Consultar mi suministro'));
+  await t.tap(find.text('Consultar mi suministro'));
   await t.pumpAndSettle();
   return api;
 }
@@ -293,8 +293,8 @@ void main() {
         ),
       );
       addTearDown(() => t.pumpWidget(const SizedBox.shrink()));
-      await t.ensureVisible(find.text('Acceso de administración'));
-      await t.tap(find.text('Acceso de administración'));
+      await t.ensureVisible(find.text('Soy administrador'));
+      await t.tap(find.text('Soy administrador'));
       await t.pumpAndSettle();
       await atras(t);
       expect(find.text('Consulta tu suministro'), findsOneWidget);
@@ -303,18 +303,24 @@ void main() {
   );
 
   pruebaRetroceso(
-    'Atras en consulta vuelve al consumo actual sin ingresar otra vez',
+    'Atrás pasa por Análisis y vuelve a Consumo sin cerrar sesión',
     (t) async {
       final api = await ingresarConsulta(t);
+      await t.tap(find.text('Análisis'));
+      await t.pumpAndSettle();
       await t.ensureVisible(find.text('Historial mensual'));
       await t.tap(find.text('Historial mensual'));
       await t.pumpAndSettle();
       expect(find.text('Tus meses anteriores'), findsOneWidget);
       await atras(t);
+      expect(find.text('Análisis de consumo'), findsOneWidget);
+      await atras(t);
       expect(find.text('Tu consumo actual'), findsOneWidget);
       expect(api.ingresos, 1);
       expect(api.salidas, 0);
       expect(salidasSistema, 0);
+      await t.tap(find.text('Análisis'));
+      await t.pumpAndSettle();
       await t.ensureVisible(find.text('Historial mensual'));
       await t.tap(find.text('Historial mensual'));
       await t.pumpAndSettle();

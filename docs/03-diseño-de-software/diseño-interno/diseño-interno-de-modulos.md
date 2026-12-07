@@ -1,6 +1,6 @@
 # Diseño interno de los módulos
 
-**Corte documental:** 5 de diciembre de 2026. Código base: `b3a0df5`.
+**Alcance actualizado:** Android, sobre la base `d4d68ba`; decisión [ADR-006](../decisiones/ADR-006-solo-android.md).
 
 El código de producción se encuentra en `tecnologia/nivora-backend/`,
 `tecnologia/empresa-agua/` y `tecnologia/nivora-frontend/`. Los archivos del
@@ -63,7 +63,7 @@ Java llamada `ConsultarPanel`.
 | Acceso | Sesiones de consulta y administrativas; `CodigoSuministro`, `Dni` | Validación, cuentas, permisos y registro de accesos. |
 | Tarifas | `ConsultarCostosConsumo`, `ConsultarProyeccionMensual`, `ConsultarComparacionCostos` | Cálculos centralizados con tarifas y periodos identificados. |
 | Recibos | `IncorporarRecibos`, `SincronizarRecibos`, `ConsultarRecibos` | Conservar y mostrar recibos proporcionados por la empresa. |
-| Notificaciones | `EvaluarAlertaConsumo`, `GenerarAvisosRecibo`, `DespacharFcm`, `DespacharWns`, `DespacharWebPush` | Generación, preferencias, bandeja, receptores y entrega con reintentos. |
+| Notificaciones | `EvaluarAlertaConsumo`, `GenerarAvisosRecibo`, `DespacharFcm`, `DespacharWebPush` | Generación, preferencias, bandeja, receptores y entrega con reintentos. |
 | Integración/periodos | `ConsultarIncidenciasIntegracion`, `GestionarPeriodosMensuales` | Supervisión y configuración del calendario. |
 
 ## Fronteras de datos y pruebas
